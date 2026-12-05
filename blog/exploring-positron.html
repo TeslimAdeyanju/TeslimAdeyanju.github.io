@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4DHPYHV2EH"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-4DHPYHV2EH');
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Turn Data Exploration Into Repeatable Finance Code | Teslim Adeyanju</title>
+  <meta name="description" content="Explore data visually, then keep the steps as Python so your finance numbers can be checked and run again." />
+  <meta name="author" content="Teslim Adeyanju" />
+  <meta property="og:title" content="Turn Data Exploration Into Repeatable Finance Code" />
+  <meta property="og:description" content="Explore data visually, then keep the steps as Python so your finance numbers can be checked and run again." />
+  <meta property="og:url" content="https://adeyanjuteslim.co.uk/blog/exploring-positron.html" />
+  <meta property="og:image" content="https://adeyanjuteslim.co.uk/assets/img/og-card.png" />
+  <meta property="og:type" content="article" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://adeyanjuteslim.co.uk/blog/exploring-positron.html" />
+  <link rel="icon" href="../favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="96x96" href="../assets/img/icons/icon-96.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="../assets/img/icons/icon-48.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/icons/icon-32.png" />
+  <link rel="apple-touch-icon" href="../assets/img/icons/apple-touch-icon.png" />
+  <script>(function(){var t=localStorage.getItem('theme')||'light';document.documentElement.setAttribute('data-theme',t);})();</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Turn Data Exploration Into Repeatable Finance Code",
+  "description": "Explore data visually, then keep the steps as Python so your finance numbers can be checked and run again.",
+  "url": "https://adeyanjuteslim.co.uk/blog/exploring-positron.html",
+  "datePublished": "2026-12-05",
+  "author": { "@type": "Person", "name": "Teslim Adeyanju", "url": "https://adeyanjuteslim.co.uk" }
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261118b" />
+  <style>
+    .gdpr-banner { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(30,30,30,0.95); color: #fff; padding: 20px; text-align: center; z-index: 9999; font-size: 14px; }
+    .gdpr-banner a { color: #60A5FA; text-decoration: none; margin: 0 5px; }
+    .gdpr-banner button { background: #3B82F6; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; margin-left: 15px; font-size: 14px; }
+    .gdpr-banner button:hover { background: #2563EB; }
+  </style>
+  <script>
+    if (!localStorage.getItem('gdpr-consent')) {
+      document.addEventListener('DOMContentLoaded', function() {
+        const banner = document.createElement('div');
+        banner.className = 'gdpr-banner';
+        banner.innerHTML = `We use analytics to understand your experience. By continuing, you accept our privacy policy. <button onclick="document.querySelector('.gdpr-banner').remove(); localStorage.setItem('gdpr-consent', 'true');">Got it</button>`;
+        document.body.appendChild(banner);
+      });
+    }
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- ══ NAV ══ -->
+  <header class="nav" id="site-header">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo" aria-label="Teslim Adeyanju, home"><span class="nl-name">Teslim Adeyanju</span></a>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu">☰</button>
+      <nav class="nav-links" id="nav-links">
+        <div class="nav-item">
+          <button type="button" class="nav-top" aria-expanded="false" aria-controls="nav-panel-about">About<svg class="nav-chev" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav-panel" id="nav-panel-about"><div class="nav-panel-in">
+            <div class="nav-col"><p class="nav-col-hd">Get to know me</p>
+              <a href="../index.html#about">About me</a>
+              <a href="../about.html">My full story</a>
+              <a href="../index.html#skills">Tools</a>
+              <a href="../index.html#experience">Experience</a>
+              <a href="../index.html#certifications">Certifications</a>
+              <a href="../index.html#education">Education</a>
+            </div>
+          </div></div>
+        </div>
+        <div class="nav-item">
+          <button type="button" class="nav-top" aria-expanded="false" aria-controls="nav-panel-projects">Projects<svg class="nav-chev" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav-panel" id="nav-panel-projects"><div class="nav-panel-in">
+            <div class="nav-col"><p class="nav-col-hd">Featured case studies</p>
+              <a href="../projects/fda-toolkit.html">FDA Toolkit</a>
+              <a href="../projects/nhs-financial-analytics.html">NHS Trust Financial Analytics</a>
+              <a href="../projects/financial-report-intelligence-system.html">Financial Report Intelligence System</a>
+              <a href="../projects/hmrc-tax-rag-assistant.html">HMRC Tax RAG Assistant</a>
+              <a href="../projects/financial-forecasting-variance.html">Financial Forecasting &amp; Variance Analysis</a>
+            </div>
+            <div class="nav-col"><p class="nav-col-hd">More case studies</p>
+              <a href="../projects/stock-market-analysis.html">Stock Market Risk Analysis</a>
+              <a href="../projects/advanced-sql-analytics.html">Advanced SQL Analytics</a>
+              <a href="../projects/financial-performance-analytics-powerbi.html">Financial Performance Analytics Model</a>
+              <a href="../projects/superstore-sales-prediction.html">Superstore Sales &amp; Profit Prediction</a>
+              <a href="../projects/nhs-waiting-list-analytics.html">NHS Waiting List Analytics</a>
+            </div>
+            <div class="nav-col"><p class="nav-col-hd">Explore</p>
+              <a href="../index.html#projects">All featured projects</a>
+              <a href="../portfolio.html">Full portfolio</a>
+            </div>
+          </div></div>
+        </div>
+        <div class="nav-item">
+          <button type="button" class="nav-top" aria-expanded="false" aria-controls="nav-panel-blog">Blog<svg class="nav-chev" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav-panel" id="nav-panel-blog"><div class="nav-panel-in">
+            <div class="nav-col"><p class="nav-col-hd">Subjects</p>
+              <a href="../blog.html">All posts</a>
+              <a href="../blog.html#power-bi">Power BI &amp; DAX</a>
+              <a href="../blog.html#sql">SQL &amp; Databases</a>
+              <a href="../blog.html#python">Python &amp; Automation</a>
+              <a href="../blog.html#finance">Finance &amp; Accounting</a>
+              <a href="../blog.html#notes">Study notes</a>
+            </div>
+            <div class="nav-col"><p class="nav-col-hd">Latest post</p>
+              <a href="../blog/exploring-positron.html" aria-current="page">Turn Data Exploration Into Repeatable Finance Code</a>
+            </div>
+          </div></div>
+        </div>
+        <a href="../index.html#connect">Contact</a>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle colour theme"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"/></svg></button>
+    </div>
+  </header>
+
+  <!-- ══ HERO ══ -->
+  <section class="about-hero">
+    <div class="container">
+      <div class="hero-content hero-content-center fade-in">
+        <div class="post-tags"><span class="blog-tag" style="--ac:#F59E0B">Python</span><span class="blog-tag" style="--ac:#F59E0B">Finance</span></div>
+        <h1 class="hero-title">Turn Data Exploration Into Repeatable Finance Code</h1>
+        <p class="hero-subtitle">Explore data visually, then keep the steps as Python so your finance numbers can be checked and run again.</p>
+        <p class="post-meta">By Teslim Adeyanju · <time datetime="2026-12-05">5 December 2026</time> · <span data-read-time>3 min read</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ POST ══ -->
+  <section class="about-section" id="main">
+    <div class="post-wrap">
+      <article class="post-article">
+        <div class="post-summary">
+          <p>Visual filtering is quick for finding a problem, but it leaves a weak audit trail. This note shows why the steps belong in code, using overdue invoices.</p>
+        </div>
+
+        <div data-toc></div>
+
+        <h2>The idea</h2>
+        <p>On The Real Python Podcast, Isabel Zimmerman of Posit explained that the Data Explorer in the Positron editor can turn visual filters into Python. The steps can then be saved, reviewed and run again.</p>
+
+        <h2>Worked example</h2>
+        <p>Here is the same idea applied to a sales ledger. This code is my own illustration.</p>
+<pre><code>import pandas as pd
+
+# Load the sales ledger and read the due date as a date
+ledger = pd.read_csv("sales_ledger.csv", parse_dates=["due_date"])
+
+# Fix the reporting date so a rerun gives the same answer
+as_at = pd.Timestamp("2026-11-30")
+
+# Keep invoices that still have a balance and are past due
+overdue = ledger[(ledger["balance"] &gt; 0) &amp; (ledger["due_date"] &lt; as_at)]
+
+# Total the overdue balance by customer, largest first
+summary = overdue.groupby("customer")["balance"].sum().sort_values(ascending=False)
+print(summary)</code></pre>
+        <div class="callout warning"><p>This assumes your ledger extract holds the balances as they stood on the reporting date.</p></div>
+
+        <div class="post-takeaways">
+          <ul>
+            <li>Explore by clicking, but report from code.</li>
+            <li>Fix the reporting date inside the script.</li>
+          </ul>
+        </div>
+
+        <p>Source: <a href="https://realpython.com/podcasts/rpp/321/" target="_blank" rel="noopener">The Real Python Podcast, episode 321</a></p>
+      </article>
+
+      <div class="post-share" aria-label="Share this post">
+        <span>Share this post</span>
+        <a class="gh-pill" data-share="linkedin" href="#" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="gh-pill" data-share="facebook" href="#" target="_blank" rel="noopener">Facebook</a>
+        <button class="gh-pill" data-share="copy" type="button">Copy link</button>
+      </div>
+
+      <aside class="post-author">
+        <strong>Teslim Adeyanju</strong>
+        <p>Financial Data Analyst and Associate Chartered Accountant, building Power BI, SQL and Python solutions for finance teams. I share short technical notes like this one on LinkedIn.</p>
+        <p><a href="../blog.html">More posts</a> · <a href="../index.html#connect">Get in touch</a></p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="connect" class="section connect-end">
+    <div class="container">
+      <div class="connect-hd">
+        <p class="eyebrow">Get In Touch</p>
+        <h2 class="s-title">Let's Build Better Analytics Together</h2>
+        <p class="s-sub">Interested in discussing Finance Analytics, Data Engineering, Power BI implementation, or Python-based financial solutions? I'm based in the UK and available for immediate engagement.</p>
+        <a href="mailto:info@adeyanjuteslim.co.uk" class="btn btn-primary btn-lg">Start a Conversation</a>
+      </div>
+      <nav class="social-line" aria-label="Contact links">
+        <a href="https://www.linkedin.com/in/adeyanjuteslimuthman" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/TeslimAdeyanju" target="_blank" rel="noopener">GitHub</a>
+        <a href="../assets/files/Teslim_Adeyanju_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+        <a href="mailto:info@adeyanjuteslim.co.uk">Email</a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ══ -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>© 2026 Teslim Adeyanju · Associate Chartered Accountant &amp; Financial Data Analyst</span>
+    </div>
+  </footer>
+
+
+  <script>
+    const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -100px 0px' };
+    const observer = new IntersectionObserver(function(entries) {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+    document.querySelectorAll('.fade-in-up, .fade-in').forEach(el => observer.observe(el));
+
+    const menuToggle = document.getElementById('menu-toggle');
+    const navLinks = document.getElementById('nav-links');
+    if (menuToggle) {
+      menuToggle.addEventListener('click', function() { navLinks.classList.toggle('active'); });
+      navLinks.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', function() { navLinks.classList.remove('active'); });
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      const header = document.getElementById('site-header');
+      window.addEventListener('scroll', function() {
+        if (window.scrollY > 0) header.classList.add('scrolled');
+        else header.classList.remove('scrolled');
+      });
+    });
+
+    const themeToggle = document.getElementById('theme-toggle');
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      if (themeToggle) themeToggle.innerHTML = theme === 'dark' ? '<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"/></svg>' : '<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg>';
+    }
+    if (themeToggle) {
+      themeToggle.addEventListener('click', function() {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        localStorage.setItem('theme', next);
+        applyTheme(next);
+      });
+      applyTheme(document.documentElement.getAttribute('data-theme') || 'light');
+    }
+  </script>
+
+  <script src="../assets/js/blog-post.js?v=20261118b"></script>
+  <script src="../assets/js/network-bg.js?v=20261118b"></script>
+  <script src="../assets/js/nav-menu.js?v=20261118b"></script>
+</body>
+</html>

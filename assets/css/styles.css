@@ -3940,8 +3940,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
 /* ── Blog key points and justified writing ── */
 .bl-points { list-style: none; margin: 0 0 10px; padding: 0; }
-.bl-points li { position: relative; padding-left: 14px; font-size: .83rem; line-height: 1.5; color: var(--gray-600, #52606d); margin-bottom: 2px; }
-.bl-points li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 5px; height: 5px; border-radius: 50%; background: var(--accent, #e8590c); }
+.bl-points li { padding-left: 0; font-size: .83rem; line-height: 1.5; color: var(--gray-600, #52606d); margin-bottom: 2px; }
 .bl-grid:not(.is-list) .bl-points { display: none; }
 [data-theme="dark"] .bl-points li { color: var(--gray-400, #9aa5b1); }
 @media (min-width: 701px) {

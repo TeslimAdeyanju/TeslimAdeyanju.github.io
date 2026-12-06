@@ -3987,3 +3987,12 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .bl-grid.is-list .bl-date + .bl-arrow::before { content: "|"; color: var(--gray-400, #9aa5b1); font-weight: 400; margin: 0 12px; }
 .bl-grid.is-list .bl-date:empty { display: none; }
 .bl-grid.is-list .bl-date:empty + .bl-arrow::before { content: none; }
+
+/* justified on phones too, with hyphenation to keep word gaps even */
+@media (max-width: 700px) {
+  .post-article p, .post-article li, .post-summary p, .post-takeaways li, .callout p,
+  .ab-text p, .proj-desc, .xp-li, .readme-content p, .readme-content li,
+  .content-block p, .content-block li, .bl-points, .bl-desc, .bl-intro p, .ap-card p {
+    text-align: justify; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word;
+  }
+}

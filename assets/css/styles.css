@@ -4107,3 +4107,8 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 [data-theme="dark"] .bs-item { --rc: #93C5FD; }
 [data-theme="dark"] .bs-item[data-cat="finance"] { --rc: #86EFAC; }
 [data-theme="dark"] .bs-item[data-cat="career"] { --rc: #F9A8D4; }
+
+/* homepage blog: quieter "See all posts" link */
+.bs-all { margin: 20px 0 0; font-size: .9rem; }
+.bs-all a { font-family: var(--font); font-size: .9rem; font-weight: 700; color: var(--blue-d, #2563EB); }
+.bs-section { padding-bottom: 36px; }

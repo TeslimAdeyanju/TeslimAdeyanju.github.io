@@ -4112,3 +4112,4 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .bs-all { margin: 20px 0 0; font-size: .9rem; }
 .bs-all a { font-family: var(--font); font-size: .9rem; font-weight: 700; color: var(--blue-d, #2563EB); }
 .bs-section { padding-bottom: 36px; }
+.bs-item:last-child, [data-theme="dark"] .bs-item:last-child { border-bottom: 0; }

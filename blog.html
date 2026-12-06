@@ -33,7 +33,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261206c" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261206d" />
   <!-- GDPR Cookie Banner -->
   <style>
     .gdpr-banner { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(30,30,30,0.95); color: #fff; padding: 20px; text-align: center; z-index: 9999; font-size: 14px; }
@@ -127,6 +127,7 @@
       <symbol id="art-power-query" viewBox="0 0 200 120"><g><rect x="16" y="28" width="68" height="64" rx="7" fill="#FFFFFF" stroke="#B45309" stroke-width="3"/><path d="M16 35a7 7 0 0 1 7-7h54a7 7 0 0 1 7 7v11H16z" fill="#F59E0B"/><path d="M39 46v46M62 46v46M16 62h68M16 77h68" stroke="#B45309" stroke-width="2.5"/><path d="M20 50h16v9H20zM66 65h16v9H66z" fill="#FCA5A5" opacity=".0"/></g><path d="M95 60h16M104 51l9 9-9 9" fill="none" stroke="#92400E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(100 0)"><rect x="16" y="28" width="68" height="64" rx="7" fill="#FFFFFF" stroke="#B45309" stroke-width="3"/><path d="M16 35a7 7 0 0 1 7-7h54a7 7 0 0 1 7 7v11H16z" fill="#F59E0B"/><path d="M39 46v46M62 46v46M16 62h68M16 77h68" stroke="#B45309" stroke-width="2.5"/><g fill="#FDE68A"><rect x="19" y="49" width="17" height="10"/><rect x="42" y="64" width="17" height="10"/><rect x="65" y="79" width="16" height="10"/></g><path d="M22 54l3 3 5-6" fill="none" stroke="#92400E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g></symbol>
       <symbol id="art-python" viewBox="0 0 200 120"><g fill="none" stroke="#047857" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M72 36 L46 60 L72 84"/><path d="M128 36 L154 60 L128 84"/></g><path d="M110 30 L90 92" stroke="#10B981" stroke-width="9" stroke-linecap="round"/></symbol>
       <symbol id="art-finance" viewBox="0 0 200 120"><path d="M30 96 H170" stroke="#6D28D9" stroke-width="3" stroke-linecap="round"/><path d="M36 84 L70 62 L98 72 L134 38 L166 28" fill="none" stroke="#7C3AED" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="150" cy="70" r="20" fill="#DDD6FE" stroke="#7C3AED" stroke-width="4"/><text x="150" y="78" text-anchor="middle" font-family="Georgia,serif" font-size="24" font-weight="700" fill="#5B21B6">£</text></symbol>
+      <symbol id="art-career" viewBox="0 0 200 120"><rect x="52" y="40" width="96" height="58" rx="8" fill="#FFFFFF" stroke="#BE123C" stroke-width="4"/><path d="M82 40v-8a6 6 0 0 1 6-6h24a6 6 0 0 1 6 6v8" fill="none" stroke="#BE123C" stroke-width="4"/><path d="M52 66h96" stroke="#BE123C" stroke-width="4"/><rect x="92" y="60" width="16" height="12" rx="3" fill="#FB7185" stroke="#BE123C" stroke-width="3"/></symbol>
       <symbol id="art-notes" viewBox="0 0 200 120"><rect x="58" y="16" width="84" height="88" rx="8" fill="#FFFFFF" stroke="#0F766E" stroke-width="4"/><path d="M58 34 H142" stroke="#0F766E" stroke-width="4"/><g stroke="#14B8A6" stroke-width="5" stroke-linecap="round"><path d="M74 54 H126"/><path d="M74 68 H126"/><path d="M74 82 H108"/></g><g fill="#0F766E"><circle cx="70" cy="25" r="3"/><circle cx="82" cy="25" r="3"/><circle cx="94" cy="25" r="3"/></g></symbol>
     </defs>
   </svg>
@@ -143,6 +144,7 @@
         <button type="button" class="bl-pill" data-filter="sql" aria-pressed="false">SQL &amp; Databases</button>
         <button type="button" class="bl-pill" data-filter="python" aria-pressed="false">Python &amp; Automation</button>
         <button type="button" class="bl-pill" data-filter="finance" aria-pressed="false">Finance &amp; Accounting</button>
+        <button type="button" class="bl-pill" data-filter="career" aria-pressed="false">Career &amp; Personal Brand</button>
         <button type="button" class="bl-pill" data-filter="notes" aria-pressed="false">Study Notes</button>
       </div>
 
@@ -160,9 +162,9 @@
       </div>
 
       <div class="bl-grid is-list" id="bl-grid">
-        <a href="blog/stop-applying-online-build-your-personal-brand.html" class="bl-card" data-cat="finance">
+        <a href="blog/stop-applying-online-build-your-personal-brand.html" class="bl-card" data-cat="career">
           <div class="bl-author"><img src="assets/img/photo.JPG" alt="" width="40" height="40" loading="lazy" /><span><strong>Teslim Adeyanju</strong><small>Financial Data Analyst</small></span></div>
-          <div class="bl-cover bl-cover-finance"><svg class="bl-art" viewBox="0 0 200 120" aria-hidden="true"><use href="#art-finance"/></svg><div class="bl-tags"><span class="bl-tag">Career</span><span class="bl-tag">Personal Brand</span></div></div>
+          <div class="bl-cover bl-cover-career"><svg class="bl-art" viewBox="0 0 200 120" aria-hidden="true"><use href="#art-career"/></svg><div class="bl-tags"><span class="bl-tag">Career</span><span class="bl-tag">Personal Brand</span></div></div>
           <div class="bl-body">
             <h2 class="bl-title">Stop Applying Online and Build Your Personal Brand</h2>
             <p class="bl-desc">Why mass online applications fail, and how referrals and a personal brand build trust before the interview.</p>

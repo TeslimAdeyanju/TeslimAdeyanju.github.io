@@ -3730,6 +3730,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .bl-cover-sql { background: linear-gradient(135deg, #DBEAFE, #BFDBFE); }
 .bl-cover-python { background: linear-gradient(135deg, #D1FAE5, #A7F3D0); }
 .bl-cover-finance { background: linear-gradient(135deg, #EDE9FE, #DDD6FE); }
+.bl-cover-career { background: linear-gradient(135deg, #FFE4E6, #FECDD3); }
 .bl-art { position: relative; z-index: 1; width: 62%; height: auto; }
 .bl-tags { position: absolute; z-index: 2; right: 10px; bottom: 10px; display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
 .bl-tag { background: rgba(255,255,255,.92); color: var(--dark); font-size: .8rem; padding: 3px 9px; border-radius: 3px; }
@@ -3785,12 +3786,12 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 [data-theme="dark"] .bl-divider { background: linear-gradient(90deg, transparent, #334155, transparent); }
 
 /* ── Blog cards: black and white covers, compact on phones ── */
-.bl-cover, .bl-cover-power-bi, .bl-cover-sql, .bl-cover-python, .bl-cover-finance, .bl-cover-notes { background: linear-gradient(135deg, #F8FAFC, #E2E8F0); }
+.bl-cover, .bl-cover-power-bi, .bl-cover-sql, .bl-cover-python, .bl-cover-finance, .bl-cover-career, .bl-cover-notes { background: linear-gradient(135deg, #F8FAFC, #E2E8F0); }
 .bl-cover::before { background: rgba(255,255,255,.7); }
 .bl-cover::after { background: rgba(15,23,42,.05); }
 .bl-art { filter: grayscale(1) contrast(1.15); }
 .bl-tag { border: 1px solid #CBD5E1; }
-[data-theme="dark"] .bl-cover, [data-theme="dark"] .bl-cover-power-bi, [data-theme="dark"] .bl-cover-sql, [data-theme="dark"] .bl-cover-python, [data-theme="dark"] .bl-cover-finance, [data-theme="dark"] .bl-cover-notes { background: linear-gradient(135deg, #334155, #1E293B); }
+[data-theme="dark"] .bl-cover, [data-theme="dark"] .bl-cover-power-bi, [data-theme="dark"] .bl-cover-sql, [data-theme="dark"] .bl-cover-python, [data-theme="dark"] .bl-cover-finance, [data-theme="dark"] .bl-cover-career, [data-theme="dark"] .bl-cover-notes { background: linear-gradient(135deg, #334155, #1E293B); }
 [data-theme="dark"] .bl-cover::before { background: rgba(255,255,255,.08); }
 [data-theme="dark"] .bl-cover::after { background: rgba(0,0,0,.2); }
 [data-theme="dark"] .bl-art { filter: grayscale(1) invert(.92) contrast(1.05); }

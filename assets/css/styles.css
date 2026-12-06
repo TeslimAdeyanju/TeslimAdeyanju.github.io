@@ -3789,6 +3789,20 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 [data-theme="dark"] .bl-cover::before { background: rgba(255,255,255,.08); }
 [data-theme="dark"] .bl-cover::after { background: rgba(0,0,0,.2); }
 [data-theme="dark"] .bl-art { filter: grayscale(1) invert(.92) contrast(1.05); }
+/* Blog cards: compact view so a long list stays tidy */
+.bl-grid { grid-template-columns: repeat(auto-fill, minmax(236px, 1fr)); gap: 16px; }
+.bl-card { border-radius: 8px; }
+.bl-author { padding: 10px 14px; gap: 10px; }
+.bl-author img { width: 32px; height: 32px; }
+.bl-author strong { font-size: .88rem; }
+.bl-author small { font-size: .76rem; }
+.bl-cover { aspect-ratio: 21 / 8; }
+.bl-art { width: 34%; transform: translateY(-8px); }
+.bl-tags { right: 8px; bottom: 8px; gap: 4px; }
+.bl-tag { font-size: .72rem; padding: 2px 7px; }
+.bl-body { padding: 12px 14px 12px; }
+.bl-title { font-size: 1.02rem; line-height: 1.28; margin-bottom: 6px; }
+.bl-desc { font-size: .86rem; line-height: 1.5; margin-bottom: 10px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 @media (max-width: 700px) {
   .bl-grid { gap: 14px; }
   .bl-author { padding: 10px 14px; gap: 10px; }

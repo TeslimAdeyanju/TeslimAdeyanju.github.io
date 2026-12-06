@@ -4048,3 +4048,12 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .post-author, [data-theme="dark"] .post-author { background: none; border: 0; border-top: 1px solid var(--gray-200); border-radius: 0; padding: 22px 0 0; }
 [data-theme="dark"] .post-author { border-color: #334155; }
 @media (max-width: 700px) { .about-hero .hero-content-center .hero-title { font-size: 1.35rem; } .post-article h2 { font-size: 1.15rem; } }
+
+/* post hero tags: each tag its own colour so they read apart */
+.post-tags .blog-tag { font-weight: 700; }
+.post-tags .blog-tag:nth-child(1) { color: #2563EB; }
+.post-tags .blog-tag:nth-child(2) { color: #7C3AED; }
+.post-tags .blog-tag:nth-child(3) { color: #0E9F6E; }
+[data-theme="dark"] .post-tags .blog-tag:nth-child(1) { color: #93C5FD; }
+[data-theme="dark"] .post-tags .blog-tag:nth-child(2) { color: #C4B5FD; }
+[data-theme="dark"] .post-tags .blog-tag:nth-child(3) { color: #86EFAC; }

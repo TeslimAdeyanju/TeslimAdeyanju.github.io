@@ -3846,6 +3846,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 [data-theme="dark"] .bl-grid .bl-card { border-bottom-color: #334155; }
 .bl-grid .bl-card:hover, [data-theme="dark"] .bl-grid .bl-card:hover { transform: none; box-shadow: none; background: transparent; }
 .bl-grid .bl-card:hover .bl-title { color: var(--blue); }
+.bl-grid .bl-card[hidden], .bl-grid.is-list .bl-card[hidden] { display: none; }
 .bl-grid .bl-author { display: none; }
 .bl-grid .bl-body { padding-left: 0; padding-right: 0; }
 .bl-grid.is-list { grid-template-columns: 1fr; gap: 0; max-width: 820px; margin-left: auto; margin-right: auto; }

@@ -3996,3 +3996,11 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
     text-align: justify; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word;
   }
 }
+
+/* list view: plain block text so justification applies on every browser (no line clamp box) */
+.bl-grid.is-list .bl-desc, .bl-grid.is-list .bl-points { display: block; -webkit-line-clamp: unset; overflow: visible; text-align: justify; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto; }
+.bl-grid.is-list .bl-points li { display: inline; text-align: inherit; }
+.bl-grid.is-list .bl-body { min-width: 0; }
+.ap-card li, .ap-card .ap-facts li, .post-article td { text-align: justify; hyphens: auto; }
+.bl-grid.is-list .bl-points { line-height: 1.55; font-size: .86rem; }
+.bl-grid.is-list .bl-points li { line-height: inherit; }

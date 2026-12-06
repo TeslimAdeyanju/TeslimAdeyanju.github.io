@@ -33,7 +33,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261206b" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261206c" />
   <!-- GDPR Cookie Banner -->
   <style>
     .gdpr-banner { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(30,30,30,0.95); color: #fff; padding: 20px; text-align: center; z-index: 9999; font-size: 14px; }
@@ -148,12 +148,18 @@
 
       <hr class="bl-divider" />
 
+      <div class="bl-views" role="group" aria-label="Choose list or grid view">
+        <span>View</span>
+        <button type="button" class="bl-view" data-view="list" aria-pressed="true">List</button>
+        <button type="button" class="bl-view" data-view="grid" aria-pressed="false">Grid</button>
+      </div>
+
       <div class="bl-intro">
         <p>Welcome to my blog for finance teams, analysts and anyone building data skills.</p>
         <p>Pick a subject tab to read short, practical posts on Power BI, SQL, Python and finance analytics. Open the Study Notes tab for my learning journals, my Notion study library and my podcast clips.</p>
       </div>
 
-      <div class="bl-grid" id="bl-grid">
+      <div class="bl-grid is-list" id="bl-grid">
         <a href="blog/stop-applying-online-build-your-personal-brand.html" class="bl-card" data-cat="finance">
           <div class="bl-author"><img src="assets/img/photo.JPG" alt="" width="40" height="40" loading="lazy" /><span><strong>Teslim Adeyanju</strong><small>Financial Data Analyst</small></span></div>
           <div class="bl-cover bl-cover-finance"><svg class="bl-art" viewBox="0 0 200 120" aria-hidden="true"><use href="#art-finance"/></svg><div class="bl-tags"><span class="bl-tag">Career</span><span class="bl-tag">Personal Brand</span></div></div>
@@ -511,6 +517,21 @@
     }
   </script>
 
+  <script>
+    (function () {
+      var grid = document.getElementById('bl-grid');
+      var btns = document.querySelectorAll('.bl-view[data-view]');
+      function setView(v) {
+        grid.classList.toggle('is-list', v === 'list');
+        btns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-view') === v ? 'true' : 'false'); });
+        try { localStorage.setItem('bl-view', v); } catch (e) {}
+      }
+      var saved = 'list';
+      try { saved = localStorage.getItem('bl-view') || 'list'; } catch (e) {}
+      setView(saved === 'grid' ? 'grid' : 'list');
+      btns.forEach(function (b) { b.addEventListener('click', function () { setView(b.getAttribute('data-view')); }); });
+    })();
+  </script>
   <script src="assets/js/network-bg.js?v=20261118b"></script>
   <script src="assets/js/nav-menu.js?v=20261118b"></script>
 </body>

@@ -3824,6 +3824,34 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 }
 [data-theme="dark"] .bl-desc, [data-theme="dark"] .bl-author small { color: #A8B5C7; }
 
+/* Blog list view: one post per row, the default for a long list */
+.bl-views { display: flex; justify-content: center; align-items: center; gap: 6px; margin: -8px 0 22px; }
+.bl-views span { font-size: .85rem; color: var(--gray-500); margin-right: 4px; }
+.bl-view { min-height: 34px; padding: 0 14px; border: 1px solid var(--gray-200); border-radius: 6px; background: var(--white); color: var(--dark); font: 600 .85rem var(--font); cursor: pointer; }
+.bl-view[aria-pressed="true"] { background: var(--blue-d); border-color: var(--blue-d); color: #fff; }
+[data-theme="dark"] .bl-view { background: #1E293B; border-color: #334155; color: #E2E8F0; }
+[data-theme="dark"] .bl-view[aria-pressed="true"] { background: #2563EB; border-color: #2563EB; color: #fff; }
+.bl-grid.is-list { grid-template-columns: 1fr; gap: 10px; max-width: 900px; margin-left: auto; margin-right: auto; }
+.bl-grid.is-list .bl-card { display: grid; grid-template-columns: 150px 1fr; border-radius: 8px; }
+.bl-grid.is-list .bl-card:hover { transform: none; }
+.bl-grid.is-list .bl-author { display: none; }
+.bl-grid.is-list .bl-cover { aspect-ratio: auto; min-height: 100%; }
+.bl-grid.is-list .bl-art { width: 52%; transform: none; }
+.bl-grid.is-list .bl-tags { right: 6px; bottom: 6px; }
+.bl-grid.is-list .bl-tag { font-size: .66rem; padding: 1px 5px; }
+.bl-grid.is-list .bl-tags .bl-tag:nth-child(n+2) { display: none; }
+.bl-grid.is-list .bl-body { padding: 12px 18px; justify-content: center; }
+.bl-grid.is-list .bl-title { font-size: 1.05rem; margin-bottom: 4px; }
+.bl-grid.is-list .bl-desc { -webkit-line-clamp: 2; margin-bottom: 8px; }
+.bl-grid.is-list .bl-foot { margin-top: 0; gap: 14px; justify-content: flex-start; }
+.bl-grid.is-list .bl-arrow { margin-left: auto; }
+@media (max-width: 700px) {
+  .bl-grid.is-list .bl-card { grid-template-columns: 96px 1fr; }
+  .bl-grid.is-list .bl-body { padding: 10px 12px; }
+  .bl-grid.is-list .bl-desc { display: none; }
+  .bl-grid.is-list .bl-title { font-size: 1rem; }
+}
+
 /* ── Nav dropdowns: click a menu item to open its panel ── */
 .nav-links > .nav-item { position: static; animation: navLinkIn .5s ease both; }
 .nav-top {

@@ -4004,3 +4004,12 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .ap-card li, .ap-card .ap-facts li, .post-article td { text-align: justify; hyphens: auto; }
 .bl-grid.is-list .bl-points { line-height: 1.55; font-size: .86rem; }
 .bl-grid.is-list .bl-points li { line-height: inherit; }
+
+/* ── Blog header on phones: smaller title, one swipeable row of subject tabs ── */
+@media (max-width: 700px) {
+  .bl-h1 { font-size: 1.6rem; line-height: 1.2; }
+  .bl-pills { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; gap: 8px; margin: 0 -16px 18px; padding: 0 16px 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .bl-pills::-webkit-scrollbar { display: none; }
+  .bl-pill { flex: 0 0 auto; min-height: 38px; padding: 0 14px; font-size: .85rem; white-space: nowrap; }
+}
+@media (max-width: 700px) { .bl-h1 { text-align: center; } }

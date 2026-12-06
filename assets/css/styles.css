@@ -4178,3 +4178,12 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .ap-chips::-webkit-scrollbar { display: none; }
   .ap-chip { flex: 0 0 auto; padding: 0 12px; font-size: .85rem; }
 }
+
+/* ── Portfolio cards: plain | tags like the homepage, title level with the GitHub button ── */
+.ap-card-hd { align-items: center; }
+.ap-card-hd .ap-card-title { padding-top: 0; }
+.ap-card .ptags { display: flex; flex-wrap: wrap; gap: 4px 0; align-items: center; }
+.ap-card .ptags .ptag { background: none !important; padding: 0 10px 0 0; margin-right: 10px; border-radius: 0; font-size: .8rem; line-height: 1.4; position: relative; white-space: nowrap; }
+.ap-card .ptags .ptag:not(:last-child)::after { content: "|"; position: absolute; right: -3px; color: var(--gray-300, #cbd2d9); font-weight: 400; }
+.ap-card .ptags .ptag:last-child { margin-right: 0; padding-right: 0; }
+.ap-main { padding-bottom: 36px; }

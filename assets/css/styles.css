@@ -3949,3 +3949,11 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
 .bl-grid.is-list .bl-cover { display: none; }
 .bl-grid.is-list .bl-card, .bl-grid.is-list .bl-card { grid-template-columns: 1fr; }
+
+/* key points flow as one justified paragraph */
+.bl-points { max-width: none; }
+.bl-points li { display: inline; margin: 0; }
+.bl-points li::after { content: " "; }
+@media (min-width: 701px) {
+  .bl-intro p { text-align: justify; text-justify: inter-word; hyphens: auto; }
+}

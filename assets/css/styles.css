@@ -4154,3 +4154,11 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .proj-card:not(.proj-more) .ptags .ptag { background: none !important; padding: 0 10px 0 0; margin-right: 10px; border-radius: 0; font-size: .8rem; line-height: 1.4; position: relative; white-space: nowrap; }
 .proj-card:not(.proj-more) .ptags .ptag:not(:last-child)::after { content: "|"; position: absolute; right: -3px; color: var(--gray-300, #cbd2d9); font-weight: 400; }
 .proj-card:not(.proj-more) .ptags .ptag:last-child { margin-right: 0; padding-right: 0; }
+
+/* ── Project pages: Key Results, smaller and black ── */
+.impact-metric { font-size: clamp(1.1rem, 1vw + .8rem, 1.35rem); font-weight: 700; color: #0B1220; margin-bottom: 4px; line-height: 1.25; white-space: normal; overflow-wrap: anywhere; }
+.impact-card .impact-desc, [data-theme="light"] .impact-desc { font-size: .8rem; line-height: 1.4; color: #111827; }
+.impact-card { padding: 16px 12px; }
+[data-theme="dark"] .impact-metric { color: #F8FAFC; }
+[data-theme="dark"] .impact-card .impact-desc { color: #E2E8F0; }
+@media (max-width: 700px) { .impact-metric { font-size: 1.05rem; } .impact-card .impact-desc { font-size: .76rem; } }

@@ -4135,3 +4135,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .proj-featured .proj-top-links { flex-wrap: nowrap; gap: 6px; }
   .proj-featured .proj-top-links .gh-pill { padding: 4px 9px; font-size: .78rem; gap: 5px; white-space: nowrap; }
 }
+
+/* featured card: PyPI and GitHub buttons share one width */
+.proj-featured .proj-top-links { display: grid; grid-template-columns: 1fr 1fr; width: auto; }
+.proj-featured .proj-top-links .gh-pill { width: 100%; justify-content: center; white-space: nowrap; }

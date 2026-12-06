@@ -3963,3 +3963,19 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .bl-grid.is-list .bl-arrow { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border: 1.5px solid currentColor; border-radius: 999px; transition: background .2s, color .2s; }
 .bl-card:hover .bl-arrow { background: var(--accent, #e8590c); color: #fff; border-color: var(--accent, #e8590c); }
 .bl-grid.is-list .bl-foot { margin-top: 6px; }
+
+/* read button colour follows the subject */
+.bl-card { --rc: #2563EB; }
+.bl-card[data-cat="power-bi"] { --rc: #B7791F; }
+.bl-card[data-cat="sql"] { --rc: #0E7490; }
+.bl-card[data-cat="python"] { --rc: #2563EB; }
+.bl-card[data-cat="finance"] { --rc: #15803D; }
+.bl-card[data-cat="career"] { --rc: #BE185D; }
+[data-theme="dark"] .bl-card[data-cat="power-bi"] { --rc: #F6C453; }
+[data-theme="dark"] .bl-card[data-cat="sql"] { --rc: #67E8F9; }
+[data-theme="dark"] .bl-card[data-cat="python"] { --rc: #93C5FD; }
+[data-theme="dark"] .bl-card[data-cat="finance"] { --rc: #86EFAC; }
+[data-theme="dark"] .bl-card[data-cat="career"] { --rc: #F9A8D4; }
+.bl-grid .bl-card .bl-arrow { color: var(--rc); }
+.bl-grid .bl-card:hover .bl-arrow { background: var(--rc); border-color: var(--rc); color: #fff; }
+[data-theme="dark"] .bl-grid .bl-card:hover .bl-arrow { color: #0f172a; }

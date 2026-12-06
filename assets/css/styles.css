@@ -3861,7 +3861,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .bl-grid.is-list .bl-foot { margin-top: 0; justify-content: flex-start; gap: 14px; }
 .bl-grid.is-list .bl-arrow { margin-left: 0; }
 @media (max-width: 700px) {
-  .bl-grid.is-list .bl-card { padding: 16px 0; grid-template-columns: 1fr 76px; column-gap: 14px; }
+  .bl-grid.is-list .bl-card { padding: 16px 0; grid-template-columns: 1fr; column-gap: 14px; }
   .bl-grid.is-list .bl-tags { display: none; }
   .bl-grid.is-list .bl-title { font-size: 1.1rem; }
 }
@@ -3946,3 +3946,6 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 @media (min-width: 701px) {
   .ab-text p, .proj-desc, .xp-li, .readme-content p, .readme-content li, .content-block p, .content-block li, .bl-points li, .bl-desc, .pf-desc, .ap-card p { text-align: justify; text-justify: inter-word; hyphens: auto; }
 }
+
+.bl-grid.is-list .bl-cover { display: none; }
+.bl-grid.is-list .bl-card, .bl-grid.is-list .bl-card { grid-template-columns: 1fr; }

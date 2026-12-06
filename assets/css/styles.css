@@ -4148,3 +4148,9 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 }
 @media (min-width: 701px) { .proj-featured .proj-desc { flex: 0 0 auto; } }
 .bs-title { font-weight: 400; }
+
+/* ── Homepage project cards: one line of plain tags separated by | ── */
+.proj-card:not(.proj-more) .ptags { display: flex; flex-wrap: wrap; gap: 4px 0; align-items: center; }
+.proj-card:not(.proj-more) .ptags .ptag { background: none !important; padding: 0 10px 0 0; margin-right: 10px; border-radius: 0; font-size: .8rem; line-height: 1.4; position: relative; white-space: nowrap; }
+.proj-card:not(.proj-more) .ptags .ptag:not(:last-child)::after { content: "|"; position: absolute; right: -3px; color: var(--gray-300, #cbd2d9); font-weight: 400; }
+.proj-card:not(.proj-more) .ptags .ptag:last-child { margin-right: 0; padding-right: 0; }

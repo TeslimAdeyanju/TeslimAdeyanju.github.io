@@ -3826,12 +3826,21 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 [data-theme="dark"] .bl-desc, [data-theme="dark"] .bl-author small { color: #A8B5C7; }
 
 /* Blog list view: one post per row, the default for a long list */
-.bl-views { display: flex; justify-content: center; align-items: center; gap: 6px; margin: -8px 0 22px; }
-.bl-views span { font-size: .85rem; color: var(--gray-500); margin-right: 4px; }
-.bl-view { min-height: 34px; padding: 0 14px; border: 1px solid var(--gray-200); border-radius: 6px; background: var(--white); color: var(--dark); font: 600 .85rem var(--font); cursor: pointer; }
-.bl-view[aria-pressed="true"] { background: var(--blue-d); border-color: var(--blue-d); color: #fff; }
-[data-theme="dark"] .bl-view { background: #1E293B; border-color: #334155; color: #E2E8F0; }
-[data-theme="dark"] .bl-view[aria-pressed="true"] { background: #2563EB; border-color: #2563EB; color: #fff; }
+.bl-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; max-width: 820px; margin: 0 auto 6px; padding-bottom: 12px; border-bottom: 1px solid var(--gray-200); }
+.bl-bar[hidden] { display: none; }
+.bl-count { margin: 0; font-size: .92rem; color: var(--gray-500); }
+.bl-views { display: inline-flex; padding: 3px; gap: 2px; border: 1px solid var(--gray-200); border-radius: 10px; background: var(--white); }
+.bl-view { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 0 14px; border: 0; border-radius: 7px; background: transparent; color: var(--gray-500); font: 600 .88rem var(--font); cursor: pointer; transition: background .2s, color .2s; }
+.bl-view:hover { color: var(--dark); }
+.bl-view[aria-pressed="true"] { background: var(--dark); color: #fff; }
+.bl-view:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+[data-theme="dark"] .bl-bar { border-bottom-color: #334155; }
+[data-theme="dark"] .bl-views { background: #1E293B; border-color: #334155; }
+[data-theme="dark"] .bl-view { color: #94A3B8; }
+[data-theme="dark"] .bl-view:hover { color: #E2E8F0; }
+[data-theme="dark"] .bl-view[aria-pressed="true"] { background: #2563EB; color: #fff; }
+@media (max-width: 700px) { .bl-view span { display: none; } .bl-view { padding: 0 12px; } }
+
 /* Blog posts: no boxes, just text with a divider between entries */
 .bl-grid .bl-card, [data-theme="dark"] .bl-grid .bl-card { background: transparent; border: 0; border-bottom: 1px solid var(--gray-200); border-radius: 0; box-shadow: none; }
 [data-theme="dark"] .bl-grid .bl-card { border-bottom-color: #334155; }

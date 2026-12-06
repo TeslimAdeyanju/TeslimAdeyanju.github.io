@@ -33,7 +33,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261206e" />
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261206f" />
   <!-- GDPR Cookie Banner -->
   <style>
     .gdpr-banner { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(30,30,30,0.95); color: #fff; padding: 20px; text-align: center; z-index: 9999; font-size: 14px; }
@@ -150,15 +150,17 @@
 
       <hr class="bl-divider" />
 
-      <div class="bl-views" role="group" aria-label="Choose list or grid view">
-        <span>View</span>
-        <button type="button" class="bl-view" data-view="list" aria-pressed="true">List</button>
-        <button type="button" class="bl-view" data-view="grid" aria-pressed="false">Grid</button>
-      </div>
-
       <div class="bl-intro">
         <p>Welcome to my blog for finance teams, analysts and anyone building data skills.</p>
         <p>Pick a subject tab to read short, practical posts on Power BI, SQL, Python and finance analytics. Open the Study Notes tab for my learning journals, my Notion study library and my podcast clips.</p>
+      </div>
+
+      <div class="bl-bar" id="bl-bar">
+        <p class="bl-count" id="bl-count" aria-live="polite"></p>
+        <div class="bl-views" role="group" aria-label="Choose list or grid view">
+          <button type="button" class="bl-view" data-view="list" aria-pressed="true" aria-label="List view"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>List</span></button>
+          <button type="button" class="bl-view" data-view="grid" aria-pressed="false" aria-label="Grid view"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="5.5" height="5.5" rx="1"/><rect x="11.5" y="3" width="5.5" height="5.5" rx="1"/><rect x="3" y="11.5" width="5.5" height="5.5" rx="1"/><rect x="11.5" y="11.5" width="5.5" height="5.5" rx="1"/></g></svg><span>Grid</span></button>
+        </div>
       </div>
 
       <div class="bl-grid is-list" id="bl-grid">
@@ -401,6 +403,8 @@
         var isNotes = f === 'notes';
         grid.hidden = isNotes; notes.hidden = !isNotes;
         empty.hidden = isNotes || n > 0;
+        var bar = document.getElementById('bl-bar'); if (bar) bar.hidden = isNotes;
+        var cnt = document.getElementById('bl-count'); if (cnt) cnt.textContent = n + (n === 1 ? ' post' : ' posts');
         history.replaceState(null, '', f === 'all' ? location.pathname : '#' + f);
       }
       pills.forEach(function (p) { p.addEventListener('click', function () { show(p.getAttribute('data-filter')); }); });
@@ -412,7 +416,7 @@
         if (h === 'study-notes') h = 'notes';
         if (!h) show('all'); else if (document.querySelector('.bl-pill[data-filter="' + h + '"]')) show(h);
       }
-      if (location.hash) fromHash();
+      if (location.hash) fromHash(); else show('all');
       window.addEventListener('hashchange', fromHash);
     })();
   </script>

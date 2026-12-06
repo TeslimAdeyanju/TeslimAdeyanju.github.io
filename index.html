@@ -635,5 +635,31 @@
   <script src="assets/js/script.js?v=20261118b"></script>
   <script src="assets/js/network-bg.js?v=20261118b"></script>
   <script src="assets/js/nav-menu.js?v=20261118b"></script>
+  <script>
+    /* Latest from the blog: reads the newest cards from blog.html, so new posts appear here automatically */
+    (function () {
+      var box = document.querySelector('#blog-latest .bs-list');
+      if (!box || !window.fetch || !window.DOMParser) return;
+      fetch('blog.html', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.text() : Promise.reject(); }).then(function (t) {
+        var doc = new DOMParser().parseFromString(t, 'text/html');
+        var cards = Array.prototype.slice.call(doc.querySelectorAll('#bl-grid .bl-card')).slice(0, 3);
+        if (!cards.length) return;
+        var html = '';
+        cards.forEach(function (c) {
+          function q(sel) { var e = c.querySelector(sel); return e ? e.textContent.trim() : ''; }
+          function esc(x) { return x.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
+          var cat = c.getAttribute('data-cat') || '';
+          var tag = q('.bl-tag');
+          var date = q('.bl-date');
+          var href = c.getAttribute('href');
+          html += '<a href="' + esc(href) + '" class="bs-item" data-cat="' + esc(cat) + '">' +
+            '<p class="bs-meta"><span class="bs-cat">' + esc(tag) + '</span>' + (date ? '<span class="bs-sep">|</span><time>' + esc(date) + '</time>' : '') + '</p>' +
+            '<h3 class="bs-title">' + esc(q('.bl-title')) + '</h3>' +
+            '<p class="bs-desc">' + esc(q('.bl-desc')) + '</p></a>';
+        });
+        box.innerHTML = html;
+      }).catch(function () { /* keep the built in list */ });
+    })();
+  </script>
 </body>
 </html>

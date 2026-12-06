@@ -538,11 +538,8 @@
       function setView(v) {
         grid.classList.toggle('is-list', v === 'list');
         btns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-view') === v ? 'true' : 'false'); });
-        try { localStorage.setItem('bl-view', v); } catch (e) {}
       }
-      var saved = 'list';
-      try { saved = localStorage.getItem('bl-view') || 'list'; } catch (e) {}
-      setView(saved === 'grid' ? 'grid' : 'list');
+      setView('list'); // list is always the opening view
       btns.forEach(function (b) { b.addEventListener('click', function () { setView(b.getAttribute('data-view')); }); });
     })();
   </script>

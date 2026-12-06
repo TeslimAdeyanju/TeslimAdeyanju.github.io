@@ -4113,3 +4113,14 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .bs-all a { font-family: var(--font); font-size: .9rem; font-weight: 700; color: var(--blue-d, #2563EB); }
 .bs-section { padding-bottom: 36px; }
 .bs-item:last-child, [data-theme="dark"] .bs-item:last-child { border-bottom: 0; }
+
+/* ── Project cards on phones: compact PyPI / GitHub links ── */
+@media (max-width: 700px) {
+  .proj-top-links, .proj-links { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 8px; }
+  .proj-top-links a, .proj-links a, .proj-links a.gh-pill, .proj-top-links a.gh-pill { flex: 0 0 auto; width: auto; min-height: 34px; padding: 4px 14px; font-size: .82rem; }
+  .proj-top-links a svg, .proj-links a svg { width: 16px; height: 16px; }
+}
+@media (max-width: 700px) {
+  .proj-featured .proj-top-links { display: flex; width: auto; justify-content: flex-start; gap: 8px; }
+  .proj-featured .proj-top-links .gh-pill { width: auto; justify-content: center; min-height: 34px; padding: 4px 16px; }
+}

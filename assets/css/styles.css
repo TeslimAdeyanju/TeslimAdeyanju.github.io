@@ -4124,3 +4124,14 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .proj-featured .proj-top-links { display: flex; width: auto; justify-content: flex-start; gap: 8px; }
   .proj-featured .proj-top-links .gh-pill { width: auto; justify-content: center; min-height: 34px; padding: 4px 16px; }
 }
+@media (max-width: 700px) {
+  .proj-featured .proj-top { flex-direction: row; align-items: center; justify-content: space-between; gap: 10px; }
+  .proj-featured .proj-top-links { margin-left: auto; justify-content: flex-end; }
+  .proj-featured .proj-top-links .gh-pill { padding: 4px 12px; }
+}
+@media (max-width: 400px) {
+  .proj-featured .proj-top { flex-wrap: nowrap; }
+  .proj-featured .pypi-badge { font-size: .7rem; padding: 4px 10px; white-space: nowrap; }
+  .proj-featured .proj-top-links { flex-wrap: nowrap; gap: 6px; }
+  .proj-featured .proj-top-links .gh-pill { padding: 4px 9px; font-size: .78rem; gap: 5px; white-space: nowrap; }
+}

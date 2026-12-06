@@ -4139,3 +4139,11 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 /* featured card: PyPI and GitHub buttons share one width */
 .proj-featured .proj-top-links { display: grid; grid-template-columns: 1fr 1fr; width: auto; }
 .proj-featured .proj-top-links .gh-pill { width: 100%; justify-content: center; white-space: nowrap; }
+
+/* featured card (desktop): content flows together instead of leaving a gap */
+@media (min-width: 701px) {
+  .proj-featured > div:first-child { justify-content: flex-start; gap: 16px; }
+  .proj-featured .proj-desc { font-size: 1.02rem; line-height: 1.7; }
+  .proj-featured .proj-facts, .proj-featured .ptags { margin-top: 0; }
+}
+@media (min-width: 701px) { .proj-featured .proj-desc { flex: 0 0 auto; } }

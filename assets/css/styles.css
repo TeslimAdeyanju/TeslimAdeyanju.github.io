@@ -3649,6 +3649,11 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .post-article figure img, .post-article > img { display: block; max-width: 100%; height: auto; margin: 0 auto; border-radius: 8px; box-shadow: 0 4px 20px rgba(15,23,42,.08); }
 .post-article figcaption { text-align: center; font-size: .88rem; color: var(--gray-500); margin-top: 8px; }
 .post-article blockquote { border-left: 3px solid var(--blue); background: rgba(59,130,246,.05); border-radius: 0 8px 8px 0; margin: 0 0 20px; padding: 10px 18px; }
+/* Blog posts: justified text (tablet and desktop); left aligned on phones where lines are short */
+@media (min-width: 701px) {
+  .post-article p, .post-article li, .post-summary p, .post-takeaways li, .callout p { text-align: justify; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto; }
+  .bl-desc { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+}
 .post-article blockquote p:last-child { margin-bottom: 0; }
 .post-article hr { border: none; border-top: 1px solid var(--gray-200); margin: 34px 0; }
 /* Summary, callouts, key takeaways */

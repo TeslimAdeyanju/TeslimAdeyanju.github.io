@@ -4028,3 +4028,23 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .bl-pills { flex-wrap: wrap; justify-content: center; overflow: visible; margin: 0 0 14px; padding: 0; }
   .bl-pill { min-height: 32px; padding: 0 9px; font-size: .8rem; }
 }
+
+/* ── Blog post pages: light, plain style (no boxes, | separators) ── */
+.about-hero .hero-content-center .hero-title { font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.1rem); line-height: 1.25; font-weight: 600; margin-bottom: 10px; }
+.about-hero .hero-content-center .hero-subtitle { font-size: 1rem; line-height: 1.55; }
+.post-tags { gap: 0; align-items: center; margin-bottom: 10px; }
+.post-tags .blog-tag { background: none; border: 0; border-radius: 0; padding: 0 10px; font-size: .8rem; letter-spacing: .06em; color: var(--ac, #2563EB); }
+.post-tags .blog-tag + .blog-tag { border-left: 1px solid var(--gray-300, #cbd2d9); }
+.post-meta { font-size: .85rem; }
+.post-article, [data-theme="dark"] .post-article { background: transparent; border: 0; box-shadow: none; }
+.post-article h2 { font-size: 1.3rem; margin-top: 34px; }
+.post-toc, [data-theme="dark"] .post-toc { border: 0; border-bottom: 1px solid var(--gray-200); border-radius: 0; background: none; padding: 4px 0 14px; }
+[data-theme="dark"] .post-toc { border-color: #334155; }
+.post-summary, .callout, .post-takeaways { background: none; border-left: 3px solid var(--gray-300, #cbd2d9); border-radius: 0; padding: 4px 0 4px 16px; }
+.post-share { gap: 0; }
+.post-share span { margin-right: 12px; }
+.post-share .gh-pill, .post-share button.gh-pill { background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0 12px; min-height: 0; color: var(--blue-d, #2563EB); }
+.post-share .gh-pill + .gh-pill { border-left: 1px solid var(--gray-300, #cbd2d9); }
+.post-author, [data-theme="dark"] .post-author { background: none; border: 0; border-top: 1px solid var(--gray-200); border-radius: 0; padding: 22px 0 0; }
+[data-theme="dark"] .post-author { border-color: #334155; }
+@media (max-width: 700px) { .about-hero .hero-content-center .hero-title { font-size: 1.35rem; } .post-article h2 { font-size: 1.15rem; } }

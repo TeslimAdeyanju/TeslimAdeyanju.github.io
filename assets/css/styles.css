@@ -4068,3 +4068,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 [data-theme="dark"] .bl-intro .bl-how { color: #A8B5C7; }
 [data-theme="dark"] .bl-intro .bl-welcome { color: #93C5FD; }
 @media (max-width: 700px) { .bl-intro .bl-lead { font-size: 1.05rem; } .bl-intro .bl-how { font-size: .9rem; } }
+
+/* grid view: more room around each divider */
+.bl-grid:not(.is-list) { row-gap: 36px; column-gap: 28px; }
+.bl-grid:not(.is-list) .bl-card { padding-bottom: 20px; }

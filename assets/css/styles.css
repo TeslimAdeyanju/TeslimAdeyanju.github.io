@@ -3865,6 +3865,18 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .bl-grid.is-list .bl-card { padding: 16px 0; }
   .bl-grid.is-list .bl-title { font-size: 1.1rem; }
 }
+
+/* Blog entries with a branded image: grid shows it as the cover, list shows it as a thumbnail on the right */
+.bl-card > .bl-thumb { display: none; }
+.bl-card:has(> .bl-thumb) > .bl-thumb { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; object-fit: cover; border-radius: 6px; margin-top: 14px; }
+.bl-grid:not(.is-list) .bl-card:has(> .bl-thumb) > .bl-cover { display: none; }
+.bl-grid.is-list .bl-card:has(> .bl-thumb) { display: grid; grid-template-columns: 1fr 220px; column-gap: 26px; align-items: center; }
+.bl-grid.is-list .bl-card:has(> .bl-thumb) > .bl-thumb { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; }
+.bl-grid.is-list .bl-card:has(> .bl-thumb) > .bl-cover { grid-column: 1; grid-row: 1; align-self: end; }
+.bl-grid.is-list .bl-card:has(> .bl-thumb) > .bl-body { grid-column: 1; grid-row: 2; align-self: start; }
+@media (max-width: 700px) {
+  .bl-grid.is-list .bl-card:has(> .bl-thumb) { grid-template-columns: 1fr 104px; column-gap: 14px; }
+}
 }
 
 /* ── Nav dropdowns: click a menu item to open its panel ── */

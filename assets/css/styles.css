@@ -3957,3 +3957,9 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 @media (min-width: 701px) {
   .bl-intro p { text-align: justify; text-justify: inter-word; hyphens: auto; }
 }
+
+/* clear read prompt on each entry */
+.bl-arrow { font-weight: 700; font-size: .88rem; color: var(--accent, #e8590c); }
+.bl-grid.is-list .bl-arrow { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border: 1.5px solid currentColor; border-radius: 999px; transition: background .2s, color .2s; }
+.bl-card:hover .bl-arrow { background: var(--accent, #e8590c); color: #fff; border-color: var(--accent, #e8590c); }
+.bl-grid.is-list .bl-foot { margin-top: 6px; }

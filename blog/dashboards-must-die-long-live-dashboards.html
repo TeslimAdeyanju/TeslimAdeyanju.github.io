@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4DHPYHV2EH"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-4DHPYHV2EH');
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Start Every Dashboard With a User Story | Teslim Adeyanju</title>
+  <meta name="description" content="A detailed write-up of The Analytics Power Hour episode with Andy Cotgreave: what a dashboard is, user stories, prototyping with real data and when to retire one." />
+  <meta name="author" content="Teslim Adeyanju" />
+  <meta property="og:title" content="Start Every Dashboard With a User Story" />
+  <meta property="og:description" content="A detailed write-up of The Analytics Power Hour episode with Andy Cotgreave: what a dashboard is, user stories, prototyping with real data and when to retire one." />
+  <meta property="og:url" content="https://adeyanjuteslim.co.uk/blog/dashboards-must-die-long-live-dashboards.html" />
+  <meta property="og:image" content="https://adeyanjuteslim.co.uk/assets/img/blog/category-power-bi.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:type" content="article" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://adeyanjuteslim.co.uk/assets/img/blog/category-power-bi.png" />
+  <link rel="canonical" href="https://adeyanjuteslim.co.uk/blog/dashboards-must-die-long-live-dashboards.html" />
+  <link rel="icon" href="../favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="96x96" href="../assets/img/icons/icon-96.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="../assets/img/icons/icon-48.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/icons/icon-32.png" />
+  <link rel="apple-touch-icon" href="../assets/img/icons/apple-touch-icon.png" />
+  <script>(function(){var t=localStorage.getItem('theme')||'light';document.documentElement.setAttribute('data-theme',t);})();</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Start Every Dashboard With a User Story",
+  "description": "A detailed write-up of The Analytics Power Hour episode with Andy Cotgreave: what a dashboard is, user stories, prototyping with real data and when to retire one.",
+  "url": "https://adeyanjuteslim.co.uk/blog/dashboards-must-die-long-live-dashboards.html",
+  "datePublished": "2026-12-07",
+  "author": { "@type": "Person", "name": "Teslim Adeyanju", "url": "https://adeyanjuteslim.co.uk" }
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261207m" />
+  <style>
+    .gdpr-banner { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(30,30,30,0.95); color: #fff; padding: 20px; text-align: center; z-index: 9999; font-size: 14px; }
+    .gdpr-banner a { color: #60A5FA; text-decoration: none; margin: 0 5px; }
+    .gdpr-banner button { background: #3B82F6; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; margin-left: 15px; font-size: 14px; }
+    .gdpr-banner button:hover { background: #2563EB; }
+  </style>
+  <script>
+    if (!localStorage.getItem('gdpr-consent')) {
+      document.addEventListener('DOMContentLoaded', function() {
+        const banner = document.createElement('div');
+        banner.className = 'gdpr-banner';
+        banner.innerHTML = `We use analytics to understand your experience. By continuing, you accept our privacy policy. <button onclick="document.querySelector('.gdpr-banner').remove(); localStorage.setItem('gdpr-consent', 'true');">Got it</button>`;
+        document.body.appendChild(banner);
+      });
+    }
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- ══ NAV ══ -->
+  <header class="nav" id="site-header">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo" aria-label="Teslim Adeyanju, home"><span class="nl-name">Teslim Adeyanju</span></a>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu">☰</button>
+      <nav class="nav-links" id="nav-links">
+        <div class="nav-item">
+          <button type="button" class="nav-top" aria-expanded="false" aria-controls="nav-panel-about">About<svg class="nav-chev" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav-panel" id="nav-panel-about"><div class="nav-panel-in">
+            <div class="nav-col"><p class="nav-col-hd">Get to know me</p>
+              <a href="../index.html#about">About me</a>
+              <a href="../about.html">My full story</a>
+              <a href="../index.html#skills">Tools</a>
+              <a href="../index.html#experience">Experience</a>
+              <a href="../index.html#certifications">Certifications</a>
+              <a href="../index.html#education">Education</a>
+              <a href="../assets/files/Teslim_Adeyanju_Resume.pdf" target="_blank" rel="noopener">View resume</a>
+            </div>
+          </div></div>
+        </div>
+        <div class="nav-item">
+          <button type="button" class="nav-top" aria-expanded="false" aria-controls="nav-panel-projects">Projects<svg class="nav-chev" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav-panel" id="nav-panel-projects"><div class="nav-panel-in">
+            <div class="nav-col"><p class="nav-col-hd">Featured case studies</p>
+              <a href="../projects/fda-toolkit.html">FDA Toolkit</a>
+              <a href="../projects/nhs-financial-analytics.html">NHS Trust Financial Analytics</a>
+              <a href="../projects/financial-report-intelligence-system.html">Financial Report Intelligence System</a>
+              <a href="../projects/hmrc-tax-rag-assistant.html">HMRC Tax RAG Assistant</a>
+              <a href="../projects/financial-forecasting-variance.html">Financial Forecasting &amp; Variance Analysis</a>
+            </div>
+            <div class="nav-col"><p class="nav-col-hd">More case studies</p>
+              <a href="../projects/stock-market-analysis.html">Stock Market Risk Analysis</a>
+              <a href="../projects/advanced-sql-analytics.html">Advanced SQL Analytics</a>
+              <a href="../projects/financial-performance-analytics-powerbi.html">Financial Performance Analytics Model</a>
+              <a href="../projects/superstore-sales-prediction.html">Superstore Sales &amp; Profit Prediction</a>
+              <a href="../projects/nhs-waiting-list-analytics.html">NHS Waiting List Analytics</a>
+            </div>
+            <div class="nav-col"><p class="nav-col-hd">Explore</p>
+              <a href="../index.html#projects">All featured projects</a>
+              <a href="../portfolio.html">Full portfolio</a>
+            </div>
+          </div></div>
+        </div>
+        <div class="nav-item">
+          <button type="button" class="nav-top" aria-expanded="false" aria-controls="nav-panel-blog">Blog<svg class="nav-chev" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav-panel" id="nav-panel-blog"><div class="nav-panel-in">
+            <div class="nav-col"><p class="nav-col-hd">Subjects</p>
+              <a href="../blog.html">All posts</a>
+              <a href="../blog.html#power-bi">Power BI &amp; DAX</a>
+              <a href="../blog.html#sql">SQL &amp; Databases</a>
+              <a href="../blog.html#python">Python &amp; Automation</a>
+              <a href="../blog.html#finance">Finance &amp; Accounting</a>
+              <a href="../blog.html#notes">Study notes</a>
+            </div>
+            <div class="nav-col"><p class="nav-col-hd">Latest post</p>
+              <a href="../blog/dashboards-must-die-long-live-dashboards.html">Start Every Dashboard With a User Story</a>
+              <a href="../blog/stop-applying-online-build-your-personal-brand.html">Stop Applying Online and Build Your Personal Brand</a>
+              <a href="../blog/cash-flow-before-adjusted-earnings.html">Check Cash Flow Before Adjusted Earnings</a>
+              <a href="../blog/exploring-positron.html">Turn Data Exploration Into Repeatable Finance Code</a>
+            </div>
+          </div></div>
+        </div>
+        <a href="../index.html#connect">Contact</a>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle colour theme"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"/></svg></button>
+    </div>
+  </header>
+
+  <!-- ══ HERO ══ -->
+  <section class="about-hero">
+    <div class="container">
+      <div class="hero-content hero-content-center fade-in">
+        <div class="post-tags"><span class="blog-tag" style="--ac:#F59E0B">Power BI</span><span class="blog-tag" style="--ac:#F59E0B">Dashboards</span></div>
+        <h1 class="hero-title">Start Every Dashboard With a User Story</h1>
+        <p class="hero-subtitle">Andy Cotgreave on defining purpose, testing with real data and planning the retirement of every dashboard.</p>
+        <p class="post-meta">By Teslim Adeyanju · <time datetime="2026-12-07">7 December 2026</time> · <span data-read-time>3 min read</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ POST ══ -->
+  <section class="about-section" id="main">
+    <div class="post-wrap">
+      <article class="post-article">
+        <div class="post-summary">
+          <p>A full write-up of The Analytics Power Hour episode "#280: Dashboards Must Die! Long Live Dashboards!" with Andy Cotgreave. It covers what a dashboard is, who it serves, how to define its purpose with user stories, why to prototype with real data, when a narrative beats a dashboard, how to retire one, and where artificial intelligence helps and does not help. One practical rule for Power BI work: start every dashboard with a user story, not a layout.</p>
+        </div>
+
+        <div data-toc></div>
+
+        <h2>About the episode</h2>
+        <p>The episode is "#280: Dashboards Must Die! Long Live Dashboards! with Andy Cotgreave" from <strong>The Analytics Power Hour</strong>, published on 16 September 2025. Andy Cotgreave is the guest. Tim Wilson, Michael Helbling and Julie Hoyer take part in the conversation. The show notes describe the topic as one that gets analytics people fired up: are dashboards where data goes to die, or the essential key to self-service access to actionable insights, or both, and will an artificial intelligence chatbot soon replace them anyway?</p>
+        <p>Show notes point: Cotgreave co-wrote <em>The Big Book of Dashboards</em> in 2017, and the show notes describe a second book, <em>Dashboards That Deliver: How to Design, Develop, and Deploy Dashboards That Work</em>, as imminently releasing at the time of recording.</p>
+        <p>Show notes point: the episode's Measurement Bite, from show sponsor Recast, is a quick explanation of power analysis from Michael Kaminsky.</p>
+        <p>This is a summary of a podcast discussion based on my listening notes. It contains no code, so nothing here needed running.</p>
+
+        <h2>1. A dashboard is a broad, purpose driven tool</h2>
+        <p>Cotgreave said that in both books a dashboard is defined as a visual display of data used to monitor or facilitate understanding. He said the definition grew longer and longer while they tried to capture every caveat, and in the end they reduced it to almost nothing because the term is so vague. He noted that Stephen Few wrote a blog post of about 1,500 words taking that definition apart, with specific rules such as that a dashboard must fit on a single screen and must be interactive, and he argued that it is easy to show those rules are wrong.</p>
+        <p>He added a point about word origins: a dashboard was once a piece of wood or leather on a stagecoach that stopped water dashing onto the driver's legs, and the name was later borrowed for the front of the car. His conclusion is that it is a catch all term, so a chart, a collection of charts or even, very controversially, a single text table can count as a dashboard.</p>
+
+        <h2>2. Dashboards serve different user needs</h2>
+        <p>Cotgreave split the audience in two. Data analysts and engineers use their systems to explore data visually, ask questions and chase insights. Other people are not analysts, some are put off by data, and many do not have the time to learn it. He said he would love everyone to be skilled at exploring data, but has found that is not a real option.</p>
+        <p>For that second group, he described a dashboard as a window on a predefined, finite set of questions, which lets people explore the answers in a relatively narrow way.</p>
+
+        <h2>3. Tableau's "Who's Hot" dashboard helped sales reps prioritise leads</h2>
+        <p>As an example of a dashboard that was hugely used, Cotgreave described the "Who's Hot" dashboard built inside Tableau for its sales organisation. It showed individual people held in the customer relationship management system, with one row per person and a timeline of what each had done: website visits, training, logins and downloads, drawn as a dot plot.</p>
+        <p>A salesperson could look down an opportunity list, notice that a contact had watched all the training videos, and call that person to ask whether they should talk. Cotgreave called this a fundamental use of a dashboard: monitoring disaggregated data, visualised on one screen or several.</p>
+
+        <h2>4. Use user stories to define the purpose</h2>
+        <p>The hosts raised the question of who does the interpretation, and Cotgreave said it is brutally hard, partly because users may not share the same level of data literacy, which changes how you design. He said the framework in <em>Dashboards That Deliver</em> draws on application design and agile development, and centres on user stories.</p>
+        <p>His example of a user story was an account executive who needs to see who is active on the company website, so that they can make a call with a high chance of turning into a sale. The snip's takeaway is to capture user stories, narrow the scope, and translate stakeholder goals into specific, repeatable business questions before building. Cotgreave added that there is not a single answer to the question of what a dashboard should show.</p>
+
+        <h2>5. Dashboards are not always the right format</h2>
+        <p>Cotgreave argued that anyone building a data strategy should treat dashboards as one tool in a toolbox. He described work with the Cabinet Office, the part of the United Kingdom government that works under the prime minister. It has dashboard teams and also a team that builds data narratives. For big cabinet meetings and emergency crisis meetings, they build narratives of charts with explanation, because in that use case a dashboard is not the right thing.</p>
+        <p>He also said that during the COVID years in the White House there were dashboards and narrative builders, and that in the end the narrative builders were more favoured by the administration at that point.</p>
+
+        <h2>6. Build dashboards with a user centred process</h2>
+        <p>Cotgreave credited the framework largely to Amanda McCulloch, whom he described as a former executive director of the Data Visualization Society and an exceptional talent in process. In his telling, it starts with a spark, when someone decides the organisation needs a data asset and asks whether it should be a dashboard at all. Then comes discovery, which means talking to lots of users and gathering requirements, followed by prototyping with wireframes or with data. He said the approach borrows from the double diamond design approach.</p>
+        <p>Development is slightly circular because it is iterative. After that come user acceptance testing, release and adoption, which includes training users, and finally review or deprecation. Throughout, he stressed, users are part of the development team.</p>
+
+        <h2>7. Prototype with layouts, then validate with real data</h2>
+        <p>The hosts debated whether to wireframe a dashboard the way you would an application. Wilson said yes, without data. Cotgreave then told a story from a client visit in Rotterdam. A prospective Tableau customer had worked with a data designer, Jan Willem Tulp, on a prototype, and handed over a beautiful marker pen sketch of line charts, bar charts and scatter plots to be built in Tableau.</p>
+        <p>He built it, and he said it looked like garbage. The reason, he explained, is that a hand drawn line chart is smooth, a scatter plot shows a perfect regression and a bar chart looks tidy, but real data makes line charts jagged, scatter plots chaotic and bar charts dominated by one outlier. His lesson was that wireframing is amazing, but unlike a static website, where the interface does not change, the data drives how a dashboard looks. So align the layout without data, then test with real data.</p>
+
+        <h2>8. Plan dashboard lifecycles and deprecation</h2>
+        <p>Cotgreave's advice was to put an end date on a new dashboard at the start. The date could be tied to a campaign, to nobody looking at it, or to a review by the business owner in a year's time. At Tableau, he said, dashboards published internally are deprecated after two years if nobody is looking at them. The owner is warned and can refresh or delete the dashboard, and otherwise it is deleted.</p>
+        <p>He also described the peril: a dashboard that only one person opens once a year could still support a ten million dollar decision, and when it disappears the user will ask where it has gone. So retirement should involve reviewing ownership and usage, not only deleting by default.</p>
+
+        <h2>9. Use data to fuel conversations, not just numbers</h2>
+        <p>From speaking to thousands of customers, Cotgreave said he often hears that the first half of every meeting is spent arguing about the data. He tried to spin that positively: with a robust, trusted reporting system, the time could go on a data informed conversation rather than a data argument. His example was a system showing that average sales are going up while the mean and median are not doing the right thing.</p>
+        <p>He added that data is never clean, so it can never be a hundred percent informer of a decision, because human intuition, politics and ego also play a part. He gave an example of a European leader at Tableau who brought a brand new chart to every all hands meeting, prepared by a couple of people each month. His point was that when the same dashboard is shown every month, people stop paying attention, whereas visualising one fresh insight from it holds interest.</p>
+
+        <h2>10. Artificial intelligence cannot yet replace purposeful dashboards</h2>
+        <p>Cotgreave said he is lazy: if he asks the same question every week or month, he does not want to type it each time. He would rather open his phone, and he mentioned Tableau Pulse as good at this, to see whether his metrics are going up or down and move on. In his view, people still want at a glance ways to monitor and explore data.</p>
+        <p>His second point was context. He said the industry has tried to define business data through semantic layers for about fifty years without finishing the job. Using generative artificial intelligence as a data analyst, he said, runs into human processes: finding who has the data, getting a copy of a Google Sheet, connecting sources that do not match properly, and working out who owns another dataset. He described generative artificial intelligence as unreliable for data analysis, so far.</p>
+
+        <h2>11. Data problems are centuries old and technology alone does not solve them</h2>
+        <p>Cotgreave described an exercise he tried with customers: write down, as granularly as possible, everything that must be accurately defined for an artificial intelligence system to answer a question such as one about active users. He said the list is very long.</p>
+        <p>He then shared a quote, which the hosts guessed was from around 1968, saying that millions of dollars are spent every year collecting data on the assumption that having the data solves the problems. It comes from <em>Graphic Methods for Presenting Facts</em> by Willard Cope Brinton, printed in 1914. His conclusion was that there is always a frontier of what data and technology can do, and human ideas keep pushing past it, so we will always be a little frustrated.</p>
+
+        <h2>12. Apply artificial intelligence to augment, not replace, dashboard work</h2>
+        <p>Michael Helbling mapped artificial intelligence to the stages of the framework. In discovery, use it to pull together common themes from conversations with users. In prototyping, ask whether you are using the right kind of visualisation and what alternatives might suit the use case. In development, use it to extend your coding or data normalisation abilities.</p>
+        <p>He credited a friend, Donal Phipps, with the phrase "augmentation over automation", and said it is a useful framework for analysts: it is not going to replace what we do, but there are many places in the process where it helps.</p>
+
+        <h2>13. Closing banter</h2>
+        <p>The last snip is a light hearted wrap up. Hoyer joked that analytics do not work, Cotgreave recalled someone suggesting that the analytics say "go for it" in a competitive situation and found that reasoning lazy, and Wilson closed with the line that rock, flag and dashboards are not dead. Helbling called that the verdict.</p>
+
+        <h2>In practice for Power BI and finance work</h2>
+        <p>The clips point to one rule: start from the question a person needs answered, not from the layout. The finance examples below are my own illustrations of the ideas, not claims from the episode, and I have not tested them.</p>
+        <table>
+          <thead><tr><th>Instead of</th><th>Do this</th></tr></thead>
+          <tbody>
+            <tr><td>Starting with chart types and a page layout</td><td>Write a user story first, for example: as a budget holder, I need to see which cost centres are over budget this month so that I can act on the biggest variances</td></tr>
+            <tr><td>Wireframing with perfect dummy numbers and signing off the design</td><td>Agree the layout without data, then test the visuals with a real extract so outliers and odd shapes show early</td></tr>
+            <tr><td>Showing the same monthly pack every time</td><td>Lead with one fresh insight taken from the report and show it visually</td></tr>
+            <tr><td>Arguing about whose number is right</td><td>Agree the definitions and owners first, such as what counts as revenue or an active customer, so the meeting can discuss what the numbers mean</td></tr>
+            <tr><td>Using a dashboard for every audience</td><td>For high stakes meetings, consider a short narrative of charts with explanation</td></tr>
+            <tr><td>Publishing and forgetting</td><td>Set an owner and a review or end date when you publish, and warn the owner before removing unused reports</td></tr>
+          </tbody>
+        </table>
+
+        <div class="post-takeaways">
+          <ul>
+            <li>A dashboard is a visual display used to monitor or understand data, and the purpose decides the design.</li>
+            <li>Capture user stories and turn them into specific, repeatable business questions before building.</li>
+            <li>Dashboards are one tool among narratives, reports and data products. Choose the format to fit the use case.</li>
+            <li>Prototype layouts without data, then validate with real data before finalising the visuals.</li>
+            <li>Plan the end of a dashboard at the start, with owners, usage reviews and warnings before deletion.</li>
+            <li>Use trusted data to move meetings from arguing about numbers to debating what they imply, and bring one fresh insight each time.</li>
+            <li>Favour augmentation over automation: messy data, unclear ownership and human processes are still the bottleneck.</li>
+          </ul>
+        </div>
+
+        <h2>Source and credits</h2>
+        <p>This post is based on the podcast episode below. All ideas, discussion and spoken content belong to the people named here and to the podcast's owners and producers.</p>
+        <ul>
+          <li><strong>Podcast:</strong> The Analytics Power Hour</li>
+          <li><strong>Episode:</strong> #280: Dashboards Must Die! Long Live Dashboards! with Andy Cotgreave</li>
+          <li><strong>Owner and producer:</strong> the owners and producers of The Analytics Power Hour, as named on the show page (the episode show notes do not name a company)</li>
+          <li><strong>Hosts heard in the episode:</strong> Tim Wilson, Michael Helbling and Julie Hoyer</li>
+          <li><strong>Guest:</strong> Andy Cotgreave</li>
+          <li><strong>Published:</strong> 16 September 2025</li>
+          <li><strong>Sponsor segment:</strong> Measurement Bite from Recast, explained by Michael Kaminsky</li>
+          <li><strong>Original episode:</strong> <a href="https://share.snipd.com/episode/77097097-566d-4749-9dd5-4f2975885451" target="_blank" rel="noopener">Listen to the full episode</a></li>
+          <li><strong>Show notes:</strong> <a href="https://analyticshour.io/2025/09/16/280-dashboards-must-die-long-live-dashboards-with-andy-cotgreave/" target="_blank" rel="noopener">The Analytics Power Hour episode page</a>, which has the full show notes, links to items mentioned and a transcript</li>
+        </ul>
+        <div class="callout note"><p>This page is my own summary and learning notes, written in my own words for education. It is not the podcast, it contains no audio or transcript, and any short phrases quoted are credited to the speaker. All rights in the podcast and its content belong to their owners. I am not affiliated with or endorsed by the podcast, its speakers or its owners. Please listen to the original episode. If an owner would like a credit changed or this page removed, please contact me.</p></div>
+      </article>
+
+      <div class="post-share" aria-label="Share this post">
+        <span>Share this post</span>
+        <a class="gh-pill" data-share="linkedin" href="#" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="gh-pill" data-share="facebook" href="#" target="_blank" rel="noopener">Facebook</a>
+        <button class="gh-pill" data-share="copy" type="button">Copy link</button>
+      </div>
+
+      <aside class="post-author">
+        <strong>Teslim Adeyanju</strong>
+        <p>Financial Data Analyst and Associate Chartered Accountant, building Power BI, SQL and Python solutions for finance teams. I share short technical notes like this one on LinkedIn.</p>
+        <p><a href="../blog.html">More posts</a> · <a href="../index.html#connect">Get in touch</a></p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="connect" class="section connect-end">
+    <div class="container">
+      <div class="connect-hd">
+        <p class="eyebrow">Get In Touch</p>
+        <h2 class="s-title">Let's Build Better Analytics Together</h2>
+        <p class="s-sub">Interested in discussing Finance Analytics, Data Engineering, Power BI implementation, or Python-based financial solutions? I'm based in the UK and available for immediate engagement.</p>
+        <a href="mailto:info@adeyanjuteslim.co.uk" class="btn btn-primary btn-lg">Start a Conversation</a>
+      </div>
+      <nav class="social-line" aria-label="Contact links">
+        <a href="../blog.html">Blog</a>
+        <a href="https://www.linkedin.com/in/adeyanjuteslimuthman" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/TeslimAdeyanju" target="_blank" rel="noopener">GitHub</a>
+        <a href="../assets/files/Teslim_Adeyanju_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+        <a href="mailto:info@adeyanjuteslim.co.uk">Email</a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ══ -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>© 2026 Teslim Adeyanju · Associate Chartered Accountant &amp; Financial Data Analyst</span>
+    </div>
+  </footer>
+
+
+  <script>
+    const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -100px 0px' };
+    const observer = new IntersectionObserver(function(entries) {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+    document.querySelectorAll('.fade-in-up, .fade-in').forEach(el => observer.observe(el));
+
+    const menuToggle = document.getElementById('menu-toggle');
+    const navLinks = document.getElementById('nav-links');
+    if (menuToggle) {
+      menuToggle.addEventListener('click', function() { navLinks.classList.toggle('active'); });
+      navLinks.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', function() { navLinks.classList.remove('active'); });
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      const header = document.getElementById('site-header');
+      window.addEventListener('scroll', function() {
+        if (window.scrollY > 0) header.classList.add('scrolled');
+        else header.classList.remove('scrolled');
+      });
+    });
+
+    const themeToggle = document.getElementById('theme-toggle');
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      if (themeToggle) themeToggle.innerHTML = theme === 'dark' ? '<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"/></svg>' : '<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg>';
+    }
+    if (themeToggle) {
+      themeToggle.addEventListener('click', function() {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        localStorage.setItem('theme', next);
+        applyTheme(next);
+      });
+      applyTheme(document.documentElement.getAttribute('data-theme') || 'light');
+    }
+  </script>
+
+  <script src="../assets/js/blog-post.js?v=20261118b"></script>
+  <script src="../assets/js/network-bg.js?v=20261118b"></script>
+  <script src="../assets/js/nav-menu.js?v=20261118b"></script>
+</body>
+</html>

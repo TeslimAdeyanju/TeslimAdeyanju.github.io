@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4DHPYHV2EH"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-4DHPYHV2EH');
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Build AI Tools for One User and One Repeated Task First | Teslim Adeyanju</title>
+  <meta name="description" content="What people are building for themselves with AI, why speed and ownership decide whether a tool survives, and what to fix before a team relies on it." />
+  <meta name="author" content="Teslim Adeyanju" />
+  <meta property="og:title" content="Build AI Tools for One User and One Repeated Task First" />
+  <meta property="og:description" content="What people are building for themselves with AI, why speed and ownership decide whether a tool survives, and what to fix before a team relies on it." />
+  <meta property="og:url" content="https://adeyanjuteslim.co.uk/blog/build-ai-tools-for-one-user-first.html" />
+  <meta property="og:image" content="https://adeyanjuteslim.co.uk/assets/img/blog/category-python.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:type" content="article" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://adeyanjuteslim.co.uk/assets/img/blog/category-python.png" />
+  <link rel="canonical" href="https://adeyanjuteslim.co.uk/blog/build-ai-tools-for-one-user-first.html" />
+  <link rel="icon" href="../favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="96x96" href="../assets/img/icons/icon-96.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="../assets/img/icons/icon-48.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/icons/icon-32.png" />
+  <link rel="apple-touch-icon" href="../assets/img/icons/apple-touch-icon.png" />
+  <script>(function(){var t=localStorage.getItem('theme')||'light';document.documentElement.setAttribute('data-theme',t);})();</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Build AI Tools for One User and One Repeated Task First",
+  "description": "What people are building for themselves with AI, why speed and ownership decide whether a tool survives, and what to fix before a team relies on it.",
+  "url": "https://adeyanjuteslim.co.uk/blog/build-ai-tools-for-one-user-first.html",
+  "datePublished": "2026-12-10",
+  "author": { "@type": "Person", "name": "Teslim Adeyanju", "url": "https://adeyanjuteslim.co.uk" }
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261207m" />
+  <style>
+    .gdpr-banner { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(30,30,30,0.95); color: #fff; padding: 20px; text-align: center; z-index: 9999; font-size: 14px; }
+    .gdpr-banner a { color: #60A5FA; text-decoration: none; margin: 0 5px; }
+    .gdpr-banner button { background: #3B82F6; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; margin-left: 15px; font-size: 14px; }
+    .gdpr-banner button:hover { background: #2563EB; }
+  </style>
+  <script>
+    if (!localStorage.getItem('gdpr-consent')) {
+      document.addEventListener('DOMContentLoaded', function() {
+        const banner = document.createElement('div');
+        banner.className = 'gdpr-banner';
+        banner.innerHTML = `We use analytics to understand your experience. By continuing, you accept our privacy policy. <button onclick="document.querySelector('.gdpr-banner').remove(); localStorage.setItem('gdpr-consent', 'true');">Got it</button>`;
+        document.body.appendChild(banner);
+      });
+    }
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- ══ NAV ══ -->
+  <header class="nav" id="site-header">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo" aria-label="Teslim Adeyanju, home"><span class="nl-name">Teslim Adeyanju</span></a>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu">☰</button>
+      <nav class="nav-links" id="nav-links">
+        <div class="nav-item">
+          <button type="button" class="nav-top" aria-expanded="false" aria-controls="nav-panel-about">About<svg class="nav-chev" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav-panel" id="nav-panel-about"><div class="nav-panel-in">
+            <div class="nav-col"><p class="nav-col-hd">Get to know me</p>
+              <a href="../index.html#about">About me</a>
+              <a href="../about.html">My full story</a>
+              <a href="../index.html#skills">Tools</a>
+              <a href="../index.html#experience">Experience</a>
+              <a href="../index.html#certifications">Certifications</a>
+              <a href="../index.html#education">Education</a>
+              <a href="../assets/files/Teslim_Adeyanju_Resume.pdf" target="_blank" rel="noopener">View resume</a>
+            </div>
+          </div></div>
+        </div>
+        <div class="nav-item">
+          <button type="button" class="nav-top" aria-expanded="false" aria-controls="nav-panel-projects">Projects<svg class="nav-chev" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav-panel" id="nav-panel-projects"><div class="nav-panel-in">
+            <div class="nav-col"><p class="nav-col-hd">Featured case studies</p>
+              <a href="../projects/fda-toolkit.html">FDA Toolkit</a>
+              <a href="../projects/nhs-financial-analytics.html">NHS Trust Financial Analytics</a>
+              <a href="../projects/financial-report-intelligence-system.html">Financial Report Intelligence System</a>
+              <a href="../projects/hmrc-tax-rag-assistant.html">HMRC Tax RAG Assistant</a>
+              <a href="../projects/financial-forecasting-variance.html">Financial Forecasting &amp; Variance Analysis</a>
+            </div>
+            <div class="nav-col"><p class="nav-col-hd">More case studies</p>
+              <a href="../projects/stock-market-analysis.html">Stock Market Risk Analysis</a>
+              <a href="../projects/advanced-sql-analytics.html">Advanced SQL Analytics</a>
+              <a href="../projects/financial-performance-analytics-powerbi.html">Financial Performance Analytics Model</a>
+              <a href="../projects/superstore-sales-prediction.html">Superstore Sales &amp; Profit Prediction</a>
+              <a href="../projects/nhs-waiting-list-analytics.html">NHS Waiting List Analytics</a>
+            </div>
+            <div class="nav-col"><p class="nav-col-hd">Explore</p>
+              <a href="../index.html#projects">All featured projects</a>
+              <a href="../portfolio.html">Full portfolio</a>
+            </div>
+          </div></div>
+        </div>
+        <div class="nav-item">
+          <button type="button" class="nav-top" aria-expanded="false" aria-controls="nav-panel-blog">Blog<svg class="nav-chev" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav-panel" id="nav-panel-blog"><div class="nav-panel-in">
+            <div class="nav-col"><p class="nav-col-hd">Subjects</p>
+              <a href="../blog.html">All posts</a>
+              <a href="../blog.html#power-bi">Power BI &amp; DAX</a>
+              <a href="../blog.html#sql">SQL &amp; Databases</a>
+              <a href="../blog.html#python">Python &amp; Automation</a>
+              <a href="../blog.html#finance">Finance &amp; Accounting</a>
+              <a href="../blog.html#notes">Study notes</a>
+            </div>
+            <div class="nav-col"><p class="nav-col-hd">Latest post</p>
+              <a href="../blog/build-ai-tools-for-one-user-first.html">Build AI Tools for One User and One Repeated Task First</a>
+              <a href="../blog/watch-the-debt-behind-ai-spending.html">Watch the Debt Behind AI Spending</a>
+              <a href="../blog/mind-the-gap-aspirations-to-cfo.html">Look for Sponsors, Not Just Mentors, on the Path to CFO</a>
+              <a href="../blog/dashboards-must-die-long-live-dashboards.html">Start Every Dashboard With a User Story</a>
+              <a href="../blog/stop-applying-online-build-your-personal-brand.html">Stop Applying Online and Build Your Personal Brand</a>
+              <a href="../blog/cash-flow-before-adjusted-earnings.html">Check Cash Flow Before Adjusted Earnings</a>
+              <a href="../blog/exploring-positron.html">Turn Data Exploration Into Repeatable Finance Code</a>
+            </div>
+          </div></div>
+        </div>
+        <a href="../index.html#connect">Contact</a>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle colour theme"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"/></svg></button>
+    </div>
+  </header>
+
+  <!-- ══ HERO ══ -->
+  <section class="about-hero">
+    <div class="container">
+      <div class="hero-content hero-content-center fade-in">
+        <div class="post-tags"><span class="blog-tag" style="--ac:#F59E0B">AI</span><span class="blog-tag" style="--ac:#F59E0B">Custom Software</span></div>
+        <h1 class="hero-title">Build AI Tools for One User and One Repeated Task First</h1>
+        <p class="hero-subtitle">Notes from The AI Daily Brief on personal software built with AI</p>
+        <p class="post-meta">By Teslim Adeyanju · <time datetime="2026-12-10">10 December 2026</time> · <span data-read-time>3 min read</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ POST ══ -->
+  <section class="about-section" id="main">
+    <div class="post-wrap">
+      <article class="post-article">
+
+        <div class="post-summary">
+          <p>A full write-up of The AI Daily Brief episode "The Personal Software People Are Actually Building With AI". It covers what people are building for themselves with artificial intelligence (AI), why one fast, simple tool can survive while another is abandoned, what goes wrong when a personal tool is shared with a team, and how to run it properly once others depend on it.</p>
+        </div>
+
+        <div data-toc></div>
+
+        <h2>About the episode</h2>
+        <p>The episode is "The Personal Software People Are Actually Building With AI" from <strong>The AI Daily Brief: Artificial Intelligence News and Analysis</strong>. Nathaniel Whittemore (NLW) presents it, and no guest is named in the show notes. The show notes say people are using AI to build software that fits the way they work, from a customer relationship management (CRM) system that updates itself from emails and meetings to a studio built around a single podcast. They say the host draws on 14 real examples to explain how to spot a recurring task worth building a tool around, and what it takes to keep that tool working when coworkers start relying on it.</p>
+        <p>This post follows nine clips from the episode and keeps to what was said in them. There is no code in the episode clips or in this post, so nothing here has been run. I have not tested any of the tools described.</p>
+
+        <h2>1. Custom tools are likely to sit beside bought software</h2>
+        <p>Whittemore set the scene with how quickly the story had changed between about September 2025 and spring 2026. It began with a Massachusetts Institute of Technology (MIT) report saying that 95 percent of generative AI pilots at companies were failing. It then swung to the view that nobody would pay for software any more because they could build it themselves, which he linked to a sharp fall in the value placed on software as a service vendors. That view faded as people remembered that most companies do not want to maintain their own CRM on top of their main business.</p>
+        <p>The idea has not gone away. He quoted Dan Shipper of Every saying that everyone there was making their own tools to do the work, including a thumbnail designer from the design and marketing teams. Commenters pushed back that every team making tools means every team has a backlog, and that maintaining them still needs developer hours. Dan Tao of Atlassian said he saw a similar trend but would call most of these disposable tools, and expected highly specialised, short lived tools to become more common without replacing durable ones.</p>
+
+        <h2>2. Butler agents serve a person, gardener agents serve a shared space</h2>
+        <p>The host then shared a framework from an essay called Butler Agents and Gardener Agents, written by Nicholas Sherrier of Notion (name as it appears in the transcript). A butler agent works for one person: it remembers your preferences and works in your style. A gardener agent looks after a shared space that outlives the people working in it, such as a codebase, a CRM or a company knowledge base.</p>
+        <p>The simple test is to imagine a person leaving the company. If the agent leaves with them, it is a butler. If it stays, it is a gardener. A butler is maintained by an individual and its horizon is the task. A gardener is maintained by a team, holds institutional memory and looks after the long term. The model offered is the pull request: the butler says what it wants to change, and the shared system's own process decides whether to accept it.</p>
+
+        <h2>3. Creators are building tiny tools for their own work</h2>
+        <p>Whittemore gave several examples of tools with an audience of one. Peter Yang, a content creator and AI educator, was paying $200 a year for a YouTube research subscription. In what Yang described as five minutes, Claude built a Chrome extension that does the same job. Zahra Zhang built tools for bulk meeting transcription, receipt renaming, desktop cleanup and Japanese flashcard lock screens, and said she had more than 60 further ideas queued.</p>
+        <p>Alex Shartsis built a personal CRM by connecting Claude Desktop to Gmail, Calendar, Grain and Stripe, which gives him follow up lists, campaign lists and a Monday meeting summary. The host's point was that a tool for one person only has to keep being useful to that person.</p>
+
+        <h2>4. The personal CRM is the most popular project</h2>
+        <p>Of the 14 cases the host looked at, six were in some way someone rebuilding a CRM. His explanation was that anyone involved in business has a list of contacts to manage, while commercial CRM products have to be designed for general use. Even powerful ones need a lot of customisation and learning before they pay off, and some people would rather design the exact system they want than learn somebody else's.</p>
+
+        <h2>5. A slow AI assistant lost to typing the note</h2>
+        <p>Chris Scott, a marketer, built a personal CRM that worked and looked good, yet he soon stopped using it. The reason was speed, not intelligence. Updates were routed through the model and took 30 to 45 seconds or longer. Logging one conversation meant reading the spreadsheet to find the contact, checking for a duplicate, writing a new row, updating the last touch date, recalculating the next touch and stamping the record.</p>
+        <p>Each step meant the model deciding what to do, calling a tool, waiting and reading the result back. Six round trips added up to about 45 seconds. Typing the note into a field takes four seconds and your attention never leaves the task.</p>
+
+        <h2>6. Replacing bought software moves cost and risk</h2>
+        <p>The company Curative built a replacement CRM over a couple of months and then sent Salesforce a cancellation notice on a contract worth about $600,000 a year, part of a plan to cut software spending by about 80 percent. Over the same period its bill with Anthropic grew by roughly 600 percent, and it now had to spend time on maintenance, which chief executive Fred Turner said was one of the hardest parts. The clip does not give the size of that Anthropic bill, so the net saving cannot be worked out from it.</p>
+        <p>Josh Lohman's shared sales pipeline showed what happens when a butler has to act like a gardener. Three problems appeared quickly: two sources of truth meant a deal moved to a new stage could snap back; there was no stage history, so past months' numbers were gone; and an agent used by someone else created about 500 sales tasks that had to be deleted by hand.</p>
+
+        <h2>7. A shared tool is a product</h2>
+        <p>Joe Carlson of CloudQuery kept a personal set of Claude skills for social media, search engine optimisation analysis and brand voice. Coworkers asked to use it and, in his words, it accidentally became internal tooling. He responded by running it like a full product, with an owner, pull request review and documentation.</p>
+        <p>Security is another cost of ownership. A researcher built an agent orchestration app, hosted it on a personal cloud instance and made it public. A fail open flaw silently switched off authentication. An attacker obtained the model's application programming interface key and used roughly 600,000 in donated credits over three weeks without anyone noticing. The organisation now requires an extra security review before anyone deploys an app publicly. Whittemore also noted that dropping a vendor such as Salesforce does not remove legal duties around personal data: they come back into the company.</p>
+
+        <h2>8. Start with one user and one repeated task</h2>
+        <p>The host's green flags for experimenting were these. First, it is much safer if you are the only user. Second, software vendors increasingly try to control how your own AI agents interact with their products, and some people would rather use their own agent. Third, many of the most valuable tools are one small step up from a workflow that already lived in Claude Code or Codex, where a custom screen and user experience make the process better.</p>
+
+        <h2>9. Design for speed and stewardship</h2>
+        <p>His closing lessons were to keep the model out of every action, since that is what caused one person to abandon a personal CRM, and to have a standard way of testing how a new model changes the behaviour of your tool. For anything shared, give it an owner, a review process before changes are released, documentation so others can use and change it, a source of truth with history to resolve disagreements, and security and governance reviews.</p>
+
+        <h2>Show notes points</h2>
+        <ul>
+          <li>Show notes: people are using AI to build software that fits the way they work.</li>
+          <li>Show notes: the episode draws on 14 real examples.</li>
+          <li>Show notes: it explains how to spot a recurring task worth building a tool around, and what it takes to keep that tool working once coworkers rely on it.</li>
+        </ul>
+
+        <h2>In practice for finance work</h2>
+        <p>These are my suggestions for applying the points above to finance and accounting work. They are ideas to consider, not something the episode tested.</p>
+        <table>
+          <thead><tr><th>Finance situation</th><th>Starting point</th><th>Before the team relies on it</th></tr></thead>
+          <tbody>
+            <tr><td>A month end reconciliation you repeat each period</td><td>A tool only you use, with ordinary code doing the matching and totals</td><td>Name an owner and keep a history of changes and results</td></tr>
+            <tr><td>Draft commentary on budget variances</td><td>Let the model draft words, while the figures come from fixed calculations</td><td>Review the output after every model update</td></tr>
+            <tr><td>A shared forecast or sales pipeline tracker</td><td>Agree one source of truth first</td><td>Keep stage and period history so earlier numbers are not lost</td></tr>
+            <tr><td>Cancelling a subscription in favour of a built tool</td><td>Compare the fee with model charges and maintenance time</td><td>Check data protection duties and run a security review</td></tr>
+          </tbody>
+        </table>
+
+        <div class="post-takeaways">
+          <ul>
+            <li>Start with one user and one task you repeat.</li>
+            <li>Speed matters: use ordinary code for routine steps and keep the model out of them.</li>
+            <li>A saved subscription is not the whole saving. Count model charges and maintenance time.</li>
+            <li>Once coworkers depend on a tool, give it an owner, review, documentation and history.</li>
+            <li>Review security and data duties before deploying anything publicly.</li>
+          </ul>
+        </div>
+
+        <h2>Source and credits</h2>
+        <p>This post is based on the podcast episode below. All ideas, discussion and spoken content belong to the people named here and to the podcast's owners and producers.</p>
+        <ul>
+          <li><strong>Podcast:</strong> The AI Daily Brief: Artificial Intelligence News and Analysis</li>
+          <li><strong>Episode:</strong> The Personal Software People Are Actually Building With AI</li>
+          <li><strong>Presented by:</strong> Nathaniel Whittemore (NLW), as named in the show notes and transcript</li>
+          <li><strong>Host:</strong> Nathaniel Whittemore</li>
+          <li><strong>Guests:</strong> none named in the show notes</li>
+          <li><strong>Published:</strong> 29 November 2026</li>
+          <li><strong>Original episode:</strong> <a href="https://share.snipd.com/episode/0df463e3-ba96-469c-ac1f-5ce283694959" target="_blank" rel="noopener">Listen to the full episode</a></li>
+          <li><strong>Show notes:</strong> <a href="https://podcasters.spotify.com/pod/show/nlw/episodes/The-Personal-Software-People-Are-Actually-Building-With-AI-e3t75sd" target="_blank" rel="noopener">The AI Daily Brief episode page</a></li>
+        </ul>
+        <div class="callout note"><p>This page is my own summary and learning notes, written in my own words for education. It is not the podcast, it contains no audio or transcript, and any short phrases quoted are credited to the speaker. All rights in the podcast and its content belong to their owners. I am not affiliated with or endorsed by the podcast, its speakers or its owners. Please listen to the original episode. If an owner would like a credit changed or this page removed, please contact me.</p></div>
+      </article>
+
+      <div class="post-share" aria-label="Share this post">
+        <span>Share this post</span>
+        <a class="gh-pill" data-share="linkedin" href="#" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="gh-pill" data-share="facebook" href="#" target="_blank" rel="noopener">Facebook</a>
+        <button class="gh-pill" data-share="copy" type="button">Copy link</button>
+      </div>
+
+      <aside class="post-author">
+        <strong>Teslim Adeyanju</strong>
+        <p>Financial Data Analyst and Associate Chartered Accountant, building Power BI, SQL and Python solutions for finance teams. I share short technical notes like this one on LinkedIn.</p>
+        <p><a href="../blog.html">More posts</a> · <a href="../index.html#connect">Get in touch</a></p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="connect" class="section connect-end">
+    <div class="container">
+      <div class="connect-hd">
+        <p class="eyebrow">Get In Touch</p>
+        <h2 class="s-title">Let's Build Better Analytics Together</h2>
+        <p class="s-sub">Interested in discussing Finance Analytics, Data Engineering, Power BI implementation, or Python-based financial solutions? I'm based in the UK and available for immediate engagement.</p>
+        <a href="mailto:info@adeyanjuteslim.co.uk" class="btn btn-primary btn-lg">Start a Conversation</a>
+      </div>
+      <nav class="social-line" aria-label="Contact links">
+        <a href="../blog.html">Blog</a>
+        <a href="https://www.linkedin.com/in/adeyanjuteslimuthman" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/TeslimAdeyanju" target="_blank" rel="noopener">GitHub</a>
+        <a href="../assets/files/Teslim_Adeyanju_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+        <a href="mailto:info@adeyanjuteslim.co.uk">Email</a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ══ -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>© 2026 Teslim Adeyanju · Associate Chartered Accountant &amp; Financial Data Analyst</span>
+    </div>
+  </footer>
+
+
+  <script>
+    const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -100px 0px' };
+    const observer = new IntersectionObserver(function(entries) {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+    document.querySelectorAll('.fade-in-up, .fade-in').forEach(el => observer.observe(el));
+
+    const menuToggle = document.getElementById('menu-toggle');
+    const navLinks = document.getElementById('nav-links');
+    if (menuToggle) {
+      menuToggle.addEventListener('click', function() { navLinks.classList.toggle('active'); });
+      navLinks.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', function() { navLinks.classList.remove('active'); });
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      const header = document.getElementById('site-header');
+      window.addEventListener('scroll', function() {
+        if (window.scrollY > 0) header.classList.add('scrolled');
+        else header.classList.remove('scrolled');
+      });
+    });
+
+    const themeToggle = document.getElementById('theme-toggle');
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      if (themeToggle) themeToggle.innerHTML = theme === 'dark' ? '<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"/></svg>' : '<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg>';
+    }
+    if (themeToggle) {
+      themeToggle.addEventListener('click', function() {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        localStorage.setItem('theme', next);
+        applyTheme(next);
+      });
+      applyTheme(document.documentElement.getAttribute('data-theme') || 'light');
+    }
+  </script>
+
+  <script src="../assets/js/blog-post.js?v=20261118b"></script>
+  <script src="../assets/js/network-bg.js?v=20261118b"></script>
+  <script src="../assets/js/nav-menu.js?v=20261118b"></script>
+</body>
+</html>

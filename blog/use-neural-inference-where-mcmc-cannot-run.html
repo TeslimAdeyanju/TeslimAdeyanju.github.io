@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4DHPYHV2EH"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-4DHPYHV2EH');
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Use Neural Inference Where MCMC Cannot Run | Teslim Adeyanju</title>
+  <meta name="description" content="Paul-Christian Bürkner on when neural networks can replace MCMC for Bayesian inference, why MCMC still wins where it is feasible, and how to flag an unreliable neural posterior." />
+  <meta name="author" content="Teslim Adeyanju" />
+  <meta property="og:title" content="Use Neural Inference Where MCMC Cannot Run" />
+  <meta property="og:description" content="Paul-Christian Bürkner on when neural networks can replace MCMC for Bayesian inference, why MCMC still wins where it is feasible, and how to flag an unreliable neural posterior." />
+  <meta property="og:url" content="https://adeyanjuteslim.co.uk/blog/use-neural-inference-where-mcmc-cannot-run.html" />
+  <meta property="og:image" content="https://adeyanjuteslim.co.uk/assets/img/blog/category-python.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:type" content="article" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://adeyanjuteslim.co.uk/assets/img/blog/category-python.png" />
+  <link rel="canonical" href="https://adeyanjuteslim.co.uk/blog/use-neural-inference-where-mcmc-cannot-run.html" />
+  <link rel="icon" href="../favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="96x96" href="../assets/img/icons/icon-96.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="../assets/img/icons/icon-48.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/icons/icon-32.png" />
+  <link rel="apple-touch-icon" href="../assets/img/icons/apple-touch-icon.png" />
+  <script>(function(){var t=localStorage.getItem('theme')||'light';document.documentElement.setAttribute('data-theme',t);})();</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Use Neural Inference Where MCMC Cannot Run",
+  "description": "Paul-Christian Bürkner on when neural networks can replace MCMC for Bayesian inference, why MCMC still wins where it is feasible, and how to flag an unreliable neural posterior.",
+  "url": "https://adeyanjuteslim.co.uk/blog/use-neural-inference-where-mcmc-cannot-run.html",
+  "datePublished": "2026-12-13",
+  "author": { "@type": "Person", "name": "Teslim Adeyanju", "url": "https://adeyanjuteslim.co.uk" }
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261207m" />
+  <style>
+    .gdpr-banner { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(30,30,30,0.95); color: #fff; padding: 20px; text-align: center; z-index: 9999; font-size: 14px; }
+    .gdpr-banner a { color: #60A5FA; text-decoration: none; margin: 0 5px; }
+    .gdpr-banner button { background: #3B82F6; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; margin-left: 15px; font-size: 14px; }
+    .gdpr-banner button:hover { background: #2563EB; }
+  </style>
+  <script>
+    if (!localStorage.getItem('gdpr-consent')) {
+      document.addEventListener('DOMContentLoaded', function() {
+        const banner = document.createElement('div');
+        banner.className = 'gdpr-banner';
+        banner.innerHTML = `We use analytics to understand your experience. By continuing, you accept our privacy policy. <button onclick="document.querySelector('.gdpr-banner').remove(); localStorage.setItem('gdpr-consent', 'true');">Got it</button>`;
+        document.body.appendChild(banner);
+      });
+    }
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- ══ NAV ══ -->
+  <header class="nav" id="site-header">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo" aria-label="Teslim Adeyanju, home"><span class="nl-name">Teslim Adeyanju</span></a>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu">☰</button>
+      <nav class="nav-links" id="nav-links">
+        <div class="nav-item">
+          <button type="button" class="nav-top" aria-expanded="false" aria-controls="nav-panel-about">About<svg class="nav-chev" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav-panel" id="nav-panel-about"><div class="nav-panel-in">
+            <div class="nav-col"><p class="nav-col-hd">Get to know me</p>
+              <a href="../index.html#about">About me</a>
+              <a href="../about.html">My full story</a>
+              <a href="../index.html#skills">Tools</a>
+              <a href="../index.html#experience">Experience</a>
+              <a href="../index.html#certifications">Certifications</a>
+              <a href="../index.html#education">Education</a>
+              <a href="../assets/files/Teslim_Adeyanju_Resume.pdf" target="_blank" rel="noopener">View resume</a>
+            </div>
+          </div></div>
+        </div>
+        <div class="nav-item">
+          <button type="button" class="nav-top" aria-expanded="false" aria-controls="nav-panel-projects">Projects<svg class="nav-chev" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav-panel" id="nav-panel-projects"><div class="nav-panel-in">
+            <div class="nav-col"><p class="nav-col-hd">Featured case studies</p>
+              <a href="../projects/fda-toolkit.html">FDA Toolkit</a>
+              <a href="../projects/nhs-financial-analytics.html">NHS Trust Financial Analytics</a>
+              <a href="../projects/financial-report-intelligence-system.html">Financial Report Intelligence System</a>
+              <a href="../projects/hmrc-tax-rag-assistant.html">HMRC Tax RAG Assistant</a>
+              <a href="../projects/financial-forecasting-variance.html">Financial Forecasting &amp; Variance Analysis</a>
+            </div>
+            <div class="nav-col"><p class="nav-col-hd">More case studies</p>
+              <a href="../projects/stock-market-analysis.html">Stock Market Risk Analysis</a>
+              <a href="../projects/advanced-sql-analytics.html">Advanced SQL Analytics</a>
+              <a href="../projects/financial-performance-analytics-powerbi.html">Financial Performance Analytics Model</a>
+              <a href="../projects/superstore-sales-prediction.html">Superstore Sales &amp; Profit Prediction</a>
+              <a href="../projects/nhs-waiting-list-analytics.html">NHS Waiting List Analytics</a>
+            </div>
+            <div class="nav-col"><p class="nav-col-hd">Explore</p>
+              <a href="../index.html#projects">All featured projects</a>
+              <a href="../portfolio.html">Full portfolio</a>
+            </div>
+          </div></div>
+        </div>
+        <div class="nav-item">
+          <button type="button" class="nav-top" aria-expanded="false" aria-controls="nav-panel-blog">Blog<svg class="nav-chev" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav-panel" id="nav-panel-blog"><div class="nav-panel-in">
+            <div class="nav-col"><p class="nav-col-hd">Subjects</p>
+              <a href="../blog.html">All posts</a>
+              <a href="../blog.html#power-bi">Power BI &amp; DAX</a>
+              <a href="../blog.html#sql">SQL &amp; Databases</a>
+              <a href="../blog.html#python">Python &amp; Automation</a>
+              <a href="../blog.html#finance">Finance &amp; Accounting</a>
+              <a href="../blog.html#notes">Study notes</a>
+            </div>
+            <div class="nav-col"><p class="nav-col-hd">Latest post</p>
+              <a href="../blog/use-neural-inference-where-mcmc-cannot-run.html">Use Neural Inference Where MCMC Cannot Run</a>
+              <a href="../blog/stop-treating-linkedin-like-a-digital-cv.html">Stop Treating LinkedIn Like a Digital CV</a>
+              <a href="../blog/build-ai-tools-for-one-user-first.html">Build AI Tools for One User and One Repeated Task First</a>
+              <a href="../blog/watch-the-debt-behind-ai-spending.html">Watch the Debt Behind AI Spending</a>
+              <a href="../blog/mind-the-gap-aspirations-to-cfo.html">Look for Sponsors, Not Just Mentors, on the Path to CFO</a>
+              <a href="../blog/dashboards-must-die-long-live-dashboards.html">Start Every Dashboard With a User Story</a>
+              <a href="../blog/stop-applying-online-build-your-personal-brand.html">Stop Applying Online and Build Your Personal Brand</a>
+              <a href="../blog/cash-flow-before-adjusted-earnings.html">Check Cash Flow Before Adjusted Earnings</a>
+              <a href="../blog/exploring-positron.html">Turn Data Exploration Into Repeatable Finance Code</a>
+            </div>
+          </div></div>
+        </div>
+        <a href="../index.html#connect">Contact</a>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle colour theme"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"/></svg></button>
+    </div>
+  </header>
+
+  <!-- ══ HERO ══ -->
+  <section class="about-hero">
+    <div class="container">
+      <div class="hero-content hero-content-center fade-in">
+        <div class="post-tags"><span class="blog-tag" style="--ac:#F59E0B">Bayesian Inference</span><span class="blog-tag" style="--ac:#F59E0B">Data Science</span></div>
+        <h1 class="hero-title">Use Neural Inference Where MCMC Cannot Run</h1>
+        <p class="hero-subtitle">Neural networks make Bayesian inference fast, but the reliability checks decide where you can trust them.</p>
+        <p class="post-meta">By Teslim Adeyanju · <time datetime="2026-12-13">13 December 2026</time> · <span data-read-time>3 min read</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ POST ══ -->
+  <section class="about-section" id="main">
+    <div class="post-wrap">
+      <article class="post-article">
+        <div class="post-summary">
+          <p>Paul-Christian Bürkner explains where neural networks can stand in for Markov chain Monte Carlo (MCMC) in Bayesian inference, and where they cannot. This note covers the speed gain, the reliability gap and the checks he is building, and ends with a practical table for finance and data work.</p>
+        </div>
+
+        <div data-toc></div>
+
+        <h2>About the episode</h2>
+        <p>This note is based on a clip from episode 167 of the podcast <strong>Learning Bayesian Statistics</strong>, titled <strong>Can Neural Networks Replace MCMC?</strong>. According to the show notes, the conversation features Paul-Christian Bürkner and Steve Bronder and was recorded live at StanCon 2026 in Uppsala, Sweden. The show notes describe Bürkner as the creator of brms and a leading researcher behind BayesFlow. The snips below come from Bürkner's answers.</p>
+        <p>Plain terms first. Bayesian inference estimates the plausible values of a model's unknowns, called the posterior, given the data. MCMC is the established way to compute that posterior. The episode asks when a trained neural network can do the same job faster, and what you give up.</p>
+        <div class="callout note"><p>This post contains no code. Nothing here has been run or tested by me. It is a summary of what the speakers said, with a finance reading of it at the end.</p></div>
+
+        <h2>1. Neural networks made simulation-based inference scalable</h2>
+        <p>The first snip is about models where the likelihood density is not available, or not easy to get, but where you can still simulate data from the model efficiently. In that situation you can run simulation-based inference (SBI). Bürkner points out that approximate Bayesian computation has existed for decades but, in his words, it did not really scale beyond a few parameters. When neural networks arrived, he says they beat the benchmarks and made SBI feasible and scalable.</p>
+
+        <h2>2. Amortization gives real-time Bayesian inference</h2>
+        <p>The second snip covers what Bürkner calls a side project: the amortization property. A network trained once on simulated data can return posteriors for new datasets in real time. The speakers name psychology, biology and chemistry as areas where models often have no analytic likelihood, and he describes simulation-based amortized methods as the state of the art for those cases.</p>
+
+        <h2>3. MCMC still wins when you can use it</h2>
+        <p>This is the caution that gives the episode its balance. Bürkner says the neural methods would still not match the reliability MCMC has, especially for data the model is misspecified for or that lies outside what the network saw in training. Much of the success so far has come from places where MCMC cannot run efficiently in the first place. If MCMC were feasible, he says, it would probably still win on accuracy and trustworthiness.</p>
+
+        <h2>4. Use neural inference where MCMC cannot run</h2>
+        <p>The fourth snip turns that into a rule of thumb. Reach for neural methods for speed when a likelihood-free model rules out efficient MCMC, and do not treat them as universally better, because their reliability on out-of-distribution data is weaker. Bürkner states his own goal as improving the trustworthiness of the neural methods so that inference is faster but similarly accurate.</p>
+
+        <h2>5. Passing simulation-based calibration is not enough</h2>
+        <p>Here the discussion moves to checking. Simulation-based calibration (SBC) works when you simulate from the same model you then fit. Bürkner says that when it passes for MCMC, for example in Stan, you have reasonable trust that real-world data, which may look a little different from the simulated data, will still give an accurate posterior approximation.</p>
+        <p>For neural amortized inference you can run SBC too, but he describes it as more of a convergence diagnosis, because the network was trained on exactly that simulated data. Passing it does not show the method will work on real data generated outside the simulation distribution.</p>
+
+        <h2>6. The training distribution limits neural posteriors</h2>
+        <p>Bürkner notes that neural networks are only good at predicting things reasonably close to what they saw during training. Because models are usually misspecified in some way, real-world data can be out of distribution even when SBC succeeds easily. So a clean calibration result is not proof that the posterior is reliable on your data.</p>
+
+        <h2>7. Diagnose neural posteriors with summary statistics</h2>
+        <p>The last snip describes the work his group is doing. The aim is to detect when the model is misspecified in ways that will hurt the accuracy of the posterior, which is hard because the true analytic posterior is unknown. The approach uses two neural networks: one estimates the posterior, the other summarises the data into informative, ideally sufficient, statistics. You then check whether the observed data fall out of distribution in the space of those summary statistics. If they do, chances are the posterior approximation is also bad, which gives a diagnostic. He mentions a paper coming soon that extends their previous methods.</p>
+
+        <h2>Show notes points</h2>
+        <p>The show notes, as listed on the episode page, add the following context:</p>
+        <ul>
+          <li>The clip is from episode 167, recorded live at StanCon 2026 in Uppsala, Sweden.</li>
+          <li>Instead of evaluating likelihood and prior densities, the networks are trained on simulated data, so SBI works even when the likelihood is intractable.</li>
+          <li>Once trained, they give amortized, real-time posteriors for new datasets.</li>
+          <li>The limits listed are unstable training, no guarantees, and unreliability on out-of-distribution or misspecified data.</li>
+        </ul>
+
+        <h2>In practice for finance work</h2>
+        <p>The speakers talk about science and statistics, not accounting. The table below is my own reading of the idea for finance and data analysis, not something they said.</p>
+        <table>
+          <thead><tr><th>Instead of</th><th>Do this</th></tr></thead>
+          <tbody>
+            <tr><td>Assuming a faster model must replace the established one, for example in a forecast or risk model</td><td>Use the fast method where the established one cannot run, and keep the slower method as the benchmark wherever it can</td></tr>
+            <tr><td>Trusting a model because it passed tests on simulated data</td><td>Ask whether the real data look like the data the model was trained on</td></tr>
+            <tr><td>Reporting a quick estimate without any warning</td><td>Add a check that flags when the inputs fall outside the range the method has seen, before the figure goes into a report</td></tr>
+          </tbody>
+        </table>
+
+        <div class="post-takeaways">
+          <ul>
+            <li>Neural networks made simulation-based inference scalable where approximate Bayesian computation struggled beyond a few parameters.</li>
+            <li>Amortization means a trained network can give posteriors for new datasets in real time.</li>
+            <li>Where MCMC can run, it probably still wins on accuracy and trustworthiness.</li>
+            <li>Passing simulation-based calibration does not prove a neural method works on real data outside its training distribution.</li>
+            <li>Checking whether data fall outside the learned summary statistics is one way to flag an unreliable neural posterior.</li>
+          </ul>
+        </div>
+
+        <h2>Source and credits</h2>
+        <p>This post is based on the podcast episode below. All ideas, discussion and spoken content belong to the people named here and to the podcast's owners and producers.</p>
+        <ul>
+          <li><strong>Podcast:</strong> Learning Bayesian Statistics</li>
+          <li><strong>Episode:</strong> Can Neural Networks Replace MCMC? (episode 167)</li>
+          <li><strong>Owner and producer:</strong> not stated in the show notes</li>
+          <li><strong>Host:</strong> not named in the show notes</li>
+          <li><strong>Guests:</strong> Paul-Christian Bürkner and Steve Bronder</li>
+          <li><strong>Published:</strong> 26 October 2026</li>
+          <li><strong>Recorded:</strong> live at StanCon 2026, Uppsala, Sweden</li>
+          <li><strong>Original episode:</strong> <a href="https://share.snipd.com/episode/7f41d484-0e0b-4e42-93ad-c656d715fd28" target="_blank" rel="noopener">Listen to the full episode</a></li>
+          <li><strong>Show notes:</strong> <a href="https://learnbayesstats.com/episode/amortized-bayesian-inference-gpu-computing-stan-stancon-paul-burkner-steve-bronder" target="_blank" rel="noopener">Episode page on the show's website</a></li>
+        </ul>
+        <div class="callout note"><p>This page is my own summary and learning notes, written in my own words for education. It is not the podcast, it contains no audio or transcript, and any short phrases quoted are credited to the speaker. All rights in the podcast and its content belong to their owners. I am not affiliated with or endorsed by the podcast, its speakers or its owners. Please listen to the original episode. If an owner would like a credit changed or this page removed, please contact me.</p></div>
+      </article>
+
+      <div class="post-share" aria-label="Share this post">
+        <span>Share this post</span>
+        <a class="gh-pill" data-share="linkedin" href="#" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="gh-pill" data-share="facebook" href="#" target="_blank" rel="noopener">Facebook</a>
+        <button class="gh-pill" data-share="copy" type="button">Copy link</button>
+      </div>
+
+      <aside class="post-author">
+        <strong>Teslim Adeyanju</strong>
+        <p>Financial Data Analyst and Associate Chartered Accountant, building Power BI, SQL and Python solutions for finance teams. I share short technical notes like this one on LinkedIn.</p>
+        <p><a href="../blog.html">More posts</a> · <a href="../index.html#connect">Get in touch</a></p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="connect" class="section connect-end">
+    <div class="container">
+      <div class="connect-hd">
+        <p class="eyebrow">Get In Touch</p>
+        <h2 class="s-title">Let's Build Better Analytics Together</h2>
+        <p class="s-sub">Interested in discussing Finance Analytics, Data Engineering, Power BI implementation, or Python-based financial solutions? I'm based in the UK and available for immediate engagement.</p>
+        <a href="mailto:info@adeyanjuteslim.co.uk" class="btn btn-primary btn-lg">Start a Conversation</a>
+      </div>
+      <nav class="social-line" aria-label="Contact links">
+        <a href="../blog.html">Blog</a>
+        <a href="https://www.linkedin.com/in/adeyanjuteslimuthman" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/TeslimAdeyanju" target="_blank" rel="noopener">GitHub</a>
+        <a href="../assets/files/Teslim_Adeyanju_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+        <a href="mailto:info@adeyanjuteslim.co.uk">Email</a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ══ -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>© 2026 Teslim Adeyanju · Associate Chartered Accountant &amp; Financial Data Analyst</span>
+    </div>
+  </footer>
+
+
+  <script>
+    const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -100px 0px' };
+    const observer = new IntersectionObserver(function(entries) {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+    document.querySelectorAll('.fade-in-up, .fade-in').forEach(el => observer.observe(el));
+
+    const menuToggle = document.getElementById('menu-toggle');
+    const navLinks = document.getElementById('nav-links');
+    if (menuToggle) {
+      menuToggle.addEventListener('click', function() { navLinks.classList.toggle('active'); });
+      navLinks.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', function() { navLinks.classList.remove('active'); });
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      const header = document.getElementById('site-header');
+      window.addEventListener('scroll', function() {
+        if (window.scrollY > 0) header.classList.add('scrolled');
+        else header.classList.remove('scrolled');
+      });
+    });
+
+    const themeToggle = document.getElementById('theme-toggle');
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      if (themeToggle) themeToggle.innerHTML = theme === 'dark' ? '<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"/></svg>' : '<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg>';
+    }
+    if (themeToggle) {
+      themeToggle.addEventListener('click', function() {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        localStorage.setItem('theme', next);
+        applyTheme(next);
+      });
+      applyTheme(document.documentElement.getAttribute('data-theme') || 'light');
+    }
+  </script>
+
+  <script src="../assets/js/blog-post.js?v=20261118b"></script>
+  <script src="../assets/js/network-bg.js?v=20261118b"></script>
+  <script src="../assets/js/nav-menu.js?v=20261118b"></script>
+</body>
+</html>

@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4DHPYHV2EH"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-4DHPYHV2EH');
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Give AI Agents Limits Before You Give Them Access | Teslim Adeyanju</title>
+  <meta name="description" content="Sarah Drasner of Google on how to let artificial intelligence agents act safely on the web: explicit permissions, spending limits, confirmation before consequential actions, and what it means for finance work." />
+  <meta name="author" content="Teslim Adeyanju" />
+  <meta property="og:title" content="Give AI Agents Limits Before You Give Them Access" />
+  <meta property="og:description" content="Sarah Drasner of Google on how to let artificial intelligence agents act safely on the web: explicit permissions, spending limits, confirmation before consequential actions, and what it means for finance work." />
+  <meta property="og:url" content="https://adeyanjuteslim.co.uk/blog/give-ai-agents-limits-before-access.html" />
+  <meta property="og:image" content="https://adeyanjuteslim.co.uk/assets/img/blog/category-python.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:type" content="article" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://adeyanjuteslim.co.uk/assets/img/blog/category-python.png" />
+  <link rel="canonical" href="https://adeyanjuteslim.co.uk/blog/give-ai-agents-limits-before-access.html" />
+  <link rel="icon" href="../favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="96x96" href="../assets/img/icons/icon-96.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="../assets/img/icons/icon-48.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/icons/icon-32.png" />
+  <link rel="apple-touch-icon" href="../assets/img/icons/apple-touch-icon.png" />
+  <script>(function(){var t=localStorage.getItem('theme')||'light';document.documentElement.setAttribute('data-theme',t);})();</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Give AI Agents Limits Before You Give Them Access",
+  "description": "Sarah Drasner of Google on how to let artificial intelligence agents act safely on the web: explicit permissions, spending limits, confirmation before consequential actions, and what it means for finance work.",
+  "url": "https://adeyanjuteslim.co.uk/blog/give-ai-agents-limits-before-access.html",
+  "datePublished": "2026-12-14",
+  "author": { "@type": "Person", "name": "Teslim Adeyanju", "url": "https://adeyanjuteslim.co.uk" }
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261207m" />
+  <style>
+    .gdpr-banner { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(30,30,30,0.95); color: #fff; padding: 20px; text-align: center; z-index: 9999; font-size: 14px; }
+    .gdpr-banner a { color: #60A5FA; text-decoration: none; margin: 0 5px; }
+    .gdpr-banner button { background: #3B82F6; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; margin-left: 15px; font-size: 14px; }
+    .gdpr-banner button:hover { background: #2563EB; }
+  </style>
+  <script>
+    if (!localStorage.getItem('gdpr-consent')) {
+      document.addEventListener('DOMContentLoaded', function() {
+        const banner = document.createElement('div');
+        banner.className = 'gdpr-banner';
+        banner.innerHTML = `We use analytics to understand your experience. By continuing, you accept our privacy policy. <button onclick="document.querySelector('.gdpr-banner').remove(); localStorage.setItem('gdpr-consent', 'true');">Got it</button>`;
+        document.body.appendChild(banner);
+      });
+    }
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- ══ NAV ══ -->
+  <header class="nav" id="site-header">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo" aria-label="Teslim Adeyanju, home"><span class="nl-name">Teslim Adeyanju</span></a>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu">☰</button>
+      <nav class="nav-links" id="nav-links">
+        <div class="nav-item">
+          <button type="button" class="nav-top" aria-expanded="false" aria-controls="nav-panel-about">About<svg class="nav-chev" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav-panel" id="nav-panel-about"><div class="nav-panel-in">
+            <div class="nav-col"><p class="nav-col-hd">Get to know me</p>
+              <a href="../index.html#about">About me</a>
+              <a href="../about.html">My full story</a>
+              <a href="../index.html#skills">Tools</a>
+              <a href="../index.html#experience">Experience</a>
+              <a href="../index.html#certifications">Certifications</a>
+              <a href="../index.html#education">Education</a>
+              <a href="../assets/files/Teslim_Adeyanju_Resume.pdf" target="_blank" rel="noopener">View resume</a>
+            </div>
+          </div></div>
+        </div>
+        <div class="nav-item">
+          <button type="button" class="nav-top" aria-expanded="false" aria-controls="nav-panel-projects">Projects<svg class="nav-chev" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav-panel" id="nav-panel-projects"><div class="nav-panel-in">
+            <div class="nav-col"><p class="nav-col-hd">Featured case studies</p>
+              <a href="../projects/fda-toolkit.html">FDA Toolkit</a>
+              <a href="../projects/nhs-financial-analytics.html">NHS Trust Financial Analytics</a>
+              <a href="../projects/financial-report-intelligence-system.html">Financial Report Intelligence System</a>
+              <a href="../projects/hmrc-tax-rag-assistant.html">HMRC Tax RAG Assistant</a>
+              <a href="../projects/financial-forecasting-variance.html">Financial Forecasting &amp; Variance Analysis</a>
+            </div>
+            <div class="nav-col"><p class="nav-col-hd">More case studies</p>
+              <a href="../projects/stock-market-analysis.html">Stock Market Risk Analysis</a>
+              <a href="../projects/advanced-sql-analytics.html">Advanced SQL Analytics</a>
+              <a href="../projects/financial-performance-analytics-powerbi.html">Financial Performance Analytics Model</a>
+              <a href="../projects/superstore-sales-prediction.html">Superstore Sales &amp; Profit Prediction</a>
+              <a href="../projects/nhs-waiting-list-analytics.html">NHS Waiting List Analytics</a>
+            </div>
+            <div class="nav-col"><p class="nav-col-hd">Explore</p>
+              <a href="../index.html#projects">All featured projects</a>
+              <a href="../portfolio.html">Full portfolio</a>
+            </div>
+          </div></div>
+        </div>
+        <div class="nav-item">
+          <button type="button" class="nav-top" aria-expanded="false" aria-controls="nav-panel-blog">Blog<svg class="nav-chev" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav-panel" id="nav-panel-blog"><div class="nav-panel-in">
+            <div class="nav-col"><p class="nav-col-hd">Subjects</p>
+              <a href="../blog.html">All posts</a>
+              <a href="../blog.html#power-bi">Power BI &amp; DAX</a>
+              <a href="../blog.html#sql">SQL &amp; Databases</a>
+              <a href="../blog.html#python">Python &amp; Automation</a>
+              <a href="../blog.html#finance">Finance &amp; Accounting</a>
+              <a href="../blog.html#notes">Study notes</a>
+            </div>
+            <div class="nav-col"><p class="nav-col-hd">Latest post</p>
+              <a href="../blog/use-neural-inference-where-mcmc-cannot-run.html">Use Neural Inference Where MCMC Cannot Run</a>
+              <a href="../blog/stop-treating-linkedin-like-a-digital-cv.html">Stop Treating LinkedIn Like a Digital CV</a>
+              <a href="../blog/build-ai-tools-for-one-user-first.html">Build AI Tools for One User and One Repeated Task First</a>
+              <a href="../blog/watch-the-debt-behind-ai-spending.html">Watch the Debt Behind AI Spending</a>
+              <a href="../blog/mind-the-gap-aspirations-to-cfo.html">Look for Sponsors, Not Just Mentors, on the Path to CFO</a>
+              <a href="../blog/dashboards-must-die-long-live-dashboards.html">Start Every Dashboard With a User Story</a>
+              <a href="../blog/stop-applying-online-build-your-personal-brand.html">Stop Applying Online and Build Your Personal Brand</a>
+              <a href="../blog/cash-flow-before-adjusted-earnings.html">Check Cash Flow Before Adjusted Earnings</a>
+              <a href="../blog/exploring-positron.html">Turn Data Exploration Into Repeatable Finance Code</a>
+            </div>
+          </div></div>
+        </div>
+        <a href="../index.html#connect">Contact</a>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle colour theme"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"/></svg></button>
+    </div>
+  </header>
+
+  <!-- ══ HERO ══ -->
+  <section class="about-hero">
+    <div class="container">
+      <div class="hero-content hero-content-center fade-in">
+        <div class="post-tags"><span class="blog-tag" style="--ac:#F59E0B">AI</span><span class="blog-tag" style="--ac:#F59E0B">Agent Safety</span></div>
+        <h1 class="hero-title">Give AI Agents Limits Before You Give Them Access</h1>
+        <p class="hero-subtitle">Sarah Drasner on setting an agent’s permissions, sites and budget first, and keeping a person in charge of decisions that matter.</p>
+        <p class="post-meta">By Teslim Adeyanju · <time datetime="2026-12-14">14 December 2026</time> · <span data-read-time>3 min read</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ POST ══ -->
+  <section class="about-section" id="main">
+    <div class="post-wrap">
+      <article class="post-article">
+        <div class="post-summary">
+          <p>A full write-up of the Agentic Conversations episode "Agents Acting Safely on Our Behalf". It covers how websites can tell agents what is safe to touch, why people want different levels of autonomy, how to limit an agent with permissions, sites and a budget, and what that means for finance and reporting work. This post contains no code.</p>
+        </div>
+
+        <div data-toc></div>
+
+        <h2>About the episode</h2>
+        <p>The episode is "Agents Acting Safely on Our Behalf" from <strong>Agentic Conversations (formally mlops.community)</strong>. Demetrios Brinkmann hosts, and the guest is Sarah Drasner, Area Tech Lead at Google. The show notes say they recorded it ahead of her Agentic Web keynote at AGNTCon and MCPCon North America (MCP stands for Model Context Protocol). They work through whether the web should be rebuilt so agents can use it properly, or whether agents should be made clever enough to cope with the web as it already is.</p>
+        <p>This post follows the six clips I saved, in order, and then adds my own notes for finance work. There is no code in this post, so nothing here has been run.</p>
+
+        <h2>1. Agents are a fourth actor on the web</h2>
+        <p>Drasner opened by saying the web is changing on several fronts. The first is that agents are now present, which she called a fourth actor on the web. That raises questions about how to secure them, how to expose good interfaces so they can navigate well, and how to keep the user first in every transaction.</p>
+        <p>Brinkmann asked whether the web should change for agents or agents should get better at using the web. Her answer was that the web should change, without rewriting everything. WebMCP, the tooling she works on, lets a site specify exactly which actions an agent may take, and it adds annotations. A site can mark content as read-only, or as user generated. Comments left by visitors cannot be trusted, because someone may have planted a prompt injection attack in them, so the agent gets a signal not to act on anything embedded there. There is also a consequential hint that tells the agent it is about to do something that matters to the user and should go back and confirm first.</p>
+        <p>Without that, she said, agents scrape the document object model (DOM, the structure of a web page), read the accessibility tree and take screenshots. That is slower, uses more tokens, and leaves the site builder at the mercy of however the large language models happen to behave that day.</p>
+
+        <h2>2. The web needs more than one agent mode</h2>
+        <p>Drasner listed the ways a browser is used now: inside apps that keep you in their own browser, through computer use tools that run around the clock in the background, and through co-browsing, where a person works alongside the agent. She expects people to switch between them. Her examples: ask Google Maps to show affordable restaurants and take part in choosing, or plan a once a year holiday yourself while an agent sorts through TripAdvisor results, and then choose your own airline seats.</p>
+        <p>She tied this to the original aim of the web, which is to serve everybody at every level. Some people have a high appetite for agents and some a low one, so the experience should be tailored to what each user is comfortable with.</p>
+
+        <h2>3. An agent can take the busywork and leave the creative part</h2>
+        <p>Brinkmann gave a live example. He had asked his agent to collect photos from recent MCPCon and AGNTCon events in China and Japan, pull out the speaker photos, and upload them to Canva with each name and talk title so he could find them. It downloaded them from Flickr, filtered out photos that were not of speakers, and then went on to find company logos too.</p>
+        <p>He kept the creative step for himself: placing the photo and logo and deciding how large each should be. His point was that the agent does the monotonous downloading, uploading and searching, and the person does the part they enjoy.</p>
+
+        <h2>4. Give agents explicit permissions and budgets</h2>
+        <p>Drasner said the experience should be exactly what the user feels comfortable and secure with, and that no single measure will secure the web. Because agents are not deterministic, she said several layers of defence are needed. She described three:</p>
+        <ul>
+          <li><strong>Agent containment:</strong> a person might see all their passwords and card details, but "agent Sarah" could reach only five sites, see only some information about her, and spend $20 this month or nothing at all.</li>
+          <li><strong>Origin sets:</strong> if you ask an agent to plan a trip, it should visit sites such as Expedia and United and should not go to your bank or health site.</li>
+          <li><strong>Spotlighting:</strong> within a large context window, the things the user decides matter most should carry more weight.</li>
+        </ul>
+
+        <h2>5. Use a premortem to choose problems worth solving</h2>
+        <p>Brinkmann asked how a senior engineer senses which business problems are worth the time. Drasner described her role as a strategic lead looking across the artificial intelligence and web work for Chrome, including WebMCP and on-device artificial intelligence. She makes herself step up from the detail, pulls different groups together so they know about each other's work, and writes papers with a high level view.</p>
+        <p>One method is a premortem: assume the web failed in five years, ask what went wrong, then trace back to what to do now to prevent it. Another is empathy for users and site builders. She asked what a doctor, who works under the Health Insurance Portability and Accountability Act (HIPAA), or a lawyer bound by attorney client privilege, would need before trusting an agent at all. From that she works out what to build, for example making WebMCP work with existing systems so businesses can reuse what they already have.</p>
+
+        <h2>6. Reading the page structure is only a stopgap</h2>
+        <p>Brinkmann worried that half the internet will never build WebMCP support, and asked whether a gateway could do it for other sites. Drasner said no: you own your own site's implementation, in the same way you build your own site and not other people's. She could imagine it working out of the box for frameworks such as React and Vue with a small configuration flag, and her team is exploring tools that analyse the DOM for sites that have not done the work.</p>
+        <p>She called that a good stopgap for a transition period, but said the DOM is not the state of your application, so the approach has limits. The longer term aim is for site builders to expose deliberate tools.</p>
+
+        <h2>Show notes points</h2>
+        <ul>
+          <li>Show notes: the discussion asks whether to rebuild the web so agents can use it properly, or build agents smart enough to handle the web as it is.</li>
+          <li>Show notes: they compare computer use and browser use agents with agents that use application programming interfaces and MCP.</li>
+          <li>Show notes: they also cover the origin story of WebMCP, hacky WebMCP workarounds already appearing, and the instinct that lets senior engineers sense which business problems are worth solving.</li>
+          <li>Show notes: the best agent experiences are described as the ones that delight customers in ways they never saw coming.</li>
+        </ul>
+
+        <h2>In practice for finance work</h2>
+        <p>These are my suggestions for applying the episode's ideas to finance and reporting work. They are ideas to consider, not something the speakers said or tested.</p>
+        <table>
+          <thead><tr><th>Finance situation</th><th>Weak setup</th><th>Stronger setup</th></tr></thead>
+          <tbody>
+            <tr><td>An agent helping with month end reconciliation</td><td>"The agent has access to the finance system."</td><td>It can read a ledger extract, cannot post journals, and asks for approval before anything changes.</td></tr>
+            <tr><td>An agent collecting supplier invoices from portals</td><td>It can browse anywhere.</td><td>It has a short list of approved sites and cannot reach the bank or payroll.</td></tr>
+            <tr><td>An agent that can place orders or pay</td><td>No spending limit.</td><td>A monthly cap, with confirmation for anything above it.</td></tr>
+            <tr><td>An agent preparing Power BI report commentary</td><td>It publishes straight to the workspace.</td><td>It drafts the text, and a person reviews it before it is published.</td></tr>
+            <tr><td>An agent reading supplier or customer comments</td><td>It treats every word as an instruction.</td><td>It treats that text as data to read, not instructions to follow.</td></tr>
+          </tbody>
+        </table>
+
+        <div class="post-takeaways">
+          <ul>
+            <li>Set an agent’s limits before you give it access: which sites, which information and how much it may spend.</li>
+            <li>Separate read-only work from consequential actions, and have the agent confirm with a person before the second kind.</li>
+            <li>Treat text written by other people as something to read, not something to obey, because it may hide a prompt injection attack.</li>
+            <li>Autonomy is a setting. Let the agent do the repeatable preparation and keep human attention on judgement.</li>
+            <li>A premortem ("it failed in five years, why?") is a cheap way to choose which problem to work on.</li>
+          </ul>
+        </div>
+
+        <h2>Source and credits</h2>
+        <p>This post is based on the podcast episode below. All ideas, discussion and spoken content belong to the people named here and to the podcast's owners and producers.</p>
+        <ul>
+          <li><strong>Podcast:</strong> Agentic Conversations (formally mlops.community)</li>
+          <li><strong>Episode:</strong> Agents Acting Safely on Our Behalf</li>
+          <li><strong>Owner and producer:</strong> not stated in the show notes</li>
+          <li><strong>Host:</strong> Demetrios Brinkmann</li>
+          <li><strong>Guest:</strong> Sarah Drasner, Area Tech Lead at Google</li>
+          <li><strong>Published:</strong> 15 October 2026</li>
+          <li><strong>Original episode:</strong> <a href="https://share.snipd.com/episode/abd2a9e6-9d46-451c-a587-b7a49f85ccae" target="_blank" rel="noopener">Listen to the full episode</a></li>
+          <li><strong>Show notes:</strong> <a href="https://podcasters.spotify.com/pod/show/mlops/episodes/Agents-Acting-Safely-on-Our-Behalf-e3qcdma" target="_blank" rel="noopener">Agentic Conversations episode page</a></li>
+        </ul>
+        <div class="callout note"><p>This page is my own summary and learning notes, written in my own words for education. It is not the podcast, it contains no audio or transcript, and any short phrases quoted are credited to the speaker. All rights in the podcast and its content belong to their owners. I am not affiliated with or endorsed by the podcast, its speakers or its owners. Please listen to the original episode. If an owner would like a credit changed or this page removed, please contact me.</p></div>
+      </article>
+
+      <div class="post-share" aria-label="Share this post">
+        <span>Share this post</span>
+        <a class="gh-pill" data-share="linkedin" href="#" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="gh-pill" data-share="facebook" href="#" target="_blank" rel="noopener">Facebook</a>
+        <button class="gh-pill" data-share="copy" type="button">Copy link</button>
+      </div>
+
+      <aside class="post-author">
+        <strong>Teslim Adeyanju</strong>
+        <p>Financial Data Analyst and Associate Chartered Accountant, building Power BI, SQL and Python solutions for finance teams. I share short technical notes like this one on LinkedIn.</p>
+        <p><a href="../blog.html">More posts</a> · <a href="../index.html#connect">Get in touch</a></p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="connect" class="section connect-end">
+    <div class="container">
+      <div class="connect-hd">
+        <p class="eyebrow">Get In Touch</p>
+        <h2 class="s-title">Let's Build Better Analytics Together</h2>
+        <p class="s-sub">Interested in discussing Finance Analytics, Data Engineering, Power BI implementation, or Python-based financial solutions? I'm based in the UK and available for immediate engagement.</p>
+        <a href="mailto:info@adeyanjuteslim.co.uk" class="btn btn-primary btn-lg">Start a Conversation</a>
+      </div>
+      <nav class="social-line" aria-label="Contact links">
+        <a href="../blog.html">Blog</a>
+        <a href="https://www.linkedin.com/in/adeyanjuteslimuthman" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/TeslimAdeyanju" target="_blank" rel="noopener">GitHub</a>
+        <a href="../assets/files/Teslim_Adeyanju_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+        <a href="mailto:info@adeyanjuteslim.co.uk">Email</a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ══ -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>© 2026 Teslim Adeyanju · Associate Chartered Accountant &amp; Financial Data Analyst</span>
+    </div>
+  </footer>
+
+
+  <script>
+    const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -100px 0px' };
+    const observer = new IntersectionObserver(function(entries) {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+    document.querySelectorAll('.fade-in-up, .fade-in').forEach(el => observer.observe(el));
+
+    const menuToggle = document.getElementById('menu-toggle');
+    const navLinks = document.getElementById('nav-links');
+    if (menuToggle) {
+      menuToggle.addEventListener('click', function() { navLinks.classList.toggle('active'); });
+      navLinks.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', function() { navLinks.classList.remove('active'); });
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      const header = document.getElementById('site-header');
+      window.addEventListener('scroll', function() {
+        if (window.scrollY > 0) header.classList.add('scrolled');
+        else header.classList.remove('scrolled');
+      });
+    });
+
+    const themeToggle = document.getElementById('theme-toggle');
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      if (themeToggle) themeToggle.innerHTML = theme === 'dark' ? '<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"/></svg>' : '<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg>';
+    }
+    if (themeToggle) {
+      themeToggle.addEventListener('click', function() {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        localStorage.setItem('theme', next);
+        applyTheme(next);
+      });
+      applyTheme(document.documentElement.getAttribute('data-theme') || 'light');
+    }
+  </script>
+
+  <script src="../assets/js/blog-post.js?v=20261118b"></script>
+  <script src="../assets/js/network-bg.js?v=20261118b"></script>
+  <script src="../assets/js/nav-menu.js?v=20261118b"></script>
+</body>
+</html>

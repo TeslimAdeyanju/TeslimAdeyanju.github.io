@@ -69,6 +69,7 @@ All site pages share the same menu: the dropdowns first (About, Projects, Blog),
 - About, Projects and Blog are dropdowns: a `<div class="nav-item">` holding a `button.nav-top` (chevron, `aria-expanded`) and a full width `.nav-panel` with `.nav-col` columns (heading `.nav-col-hd` with an orange underline, then links). Click opens a panel, click again, outside or Escape closes it. On phones (920px and below) the panels become an accordion in the hamburger menu. The behaviour lives in `assets/js/nav-menu.js`, the styles in the "Nav dropdowns" block of `styles.css`.
 - The panel contents are the same on every page except for link prefixes (`../` inside `projects/` and `blog/`, `#hash` only for the index page's own sections). The current page's link gets `aria-current="page"` and its dropdown button `.is-current`. When a new project or blog post is added, add it to the Projects or Blog panel on every page.
 - On `index.html`, the "Nav scrollspy" in `script.js` adds `.is-active` to the link for the section in view (and to the dropdown button that contains it).
+- The Blog panel's "Latest post" column lists only the 6 newest posts (newest first, same on every page). When adding a post, add it at the top and drop the oldest so the list stays at 6.
 - The user asked for these dropdowns explicitly. Do not otherwise change the menu unless asked.
 
 ## Site-wide network background

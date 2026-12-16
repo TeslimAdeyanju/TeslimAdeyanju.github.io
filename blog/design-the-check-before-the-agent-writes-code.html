@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4DHPYHV2EH"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-4DHPYHV2EH');
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design the Check Before the Agent Writes the Code | Teslim Adeyanju</title>
+  <meta name="description" content="Mihail Eric on how Stanford now teaches AI coding: research first, plan, and decide how the agent will prove its work before you hand it the task." />
+  <meta name="author" content="Teslim Adeyanju" />
+  <meta property="og:title" content="Design the Check Before the Agent Writes the Code" />
+  <meta property="og:description" content="Mihail Eric on how Stanford now teaches AI coding: research first, plan, and decide how the agent will prove its work before you hand it the task." />
+  <meta property="og:url" content="https://adeyanjuteslim.co.uk/blog/design-the-check-before-the-agent-writes-code.html" />
+  <meta property="og:image" content="https://adeyanjuteslim.co.uk/assets/img/blog/category-python.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:type" content="article" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://adeyanjuteslim.co.uk/assets/img/blog/category-python.png" />
+  <link rel="canonical" href="https://adeyanjuteslim.co.uk/blog/design-the-check-before-the-agent-writes-code.html" />
+  <link rel="icon" href="../favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="96x96" href="../assets/img/icons/icon-96.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="../assets/img/icons/icon-48.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/icons/icon-32.png" />
+  <link rel="apple-touch-icon" href="../assets/img/icons/apple-touch-icon.png" />
+  <script>(function(){var t=localStorage.getItem('theme')||'light';document.documentElement.setAttribute('data-theme',t);})();</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Design the Check Before the Agent Writes the Code",
+  "description": "Mihail Eric on how Stanford now teaches AI coding: research first, plan, and decide how the agent will prove its work before you hand it the task.",
+  "url": "https://adeyanjuteslim.co.uk/blog/design-the-check-before-the-agent-writes-code.html",
+  "datePublished": "2026-12-16",
+  "author": { "@type": "Person", "name": "Teslim Adeyanju", "url": "https://adeyanjuteslim.co.uk" }
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261207m" />
+  <style>
+    .gdpr-banner { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(30,30,30,0.95); color: #fff; padding: 20px; text-align: center; z-index: 9999; font-size: 14px; }
+    .gdpr-banner a { color: #60A5FA; text-decoration: none; margin: 0 5px; }
+    .gdpr-banner button { background: #3B82F6; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; margin-left: 15px; font-size: 14px; }
+    .gdpr-banner button:hover { background: #2563EB; }
+  </style>
+  <script>
+    if (!localStorage.getItem('gdpr-consent')) {
+      document.addEventListener('DOMContentLoaded', function() {
+        const banner = document.createElement('div');
+        banner.className = 'gdpr-banner';
+        banner.innerHTML = `We use analytics to understand your experience. By continuing, you accept our privacy policy. <button onclick="document.querySelector('.gdpr-banner').remove(); localStorage.setItem('gdpr-consent', 'true');">Got it</button>`;
+        document.body.appendChild(banner);
+      });
+    }
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- ══ NAV ══ -->
+  <header class="nav" id="site-header">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo" aria-label="Teslim Adeyanju, home"><span class="nl-name">Teslim Adeyanju</span></a>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu">☰</button>
+      <nav class="nav-links" id="nav-links">
+        <div class="nav-item">
+          <button type="button" class="nav-top" aria-expanded="false" aria-controls="nav-panel-about">About<svg class="nav-chev" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav-panel" id="nav-panel-about"><div class="nav-panel-in">
+            <div class="nav-col"><p class="nav-col-hd">Get to know me</p>
+              <a href="../index.html#about">About me</a>
+              <a href="../about.html">My full story</a>
+              <a href="../index.html#skills">Tools</a>
+              <a href="../index.html#experience">Experience</a>
+              <a href="../index.html#certifications">Certifications</a>
+              <a href="../index.html#education">Education</a>
+              <a href="../assets/files/Teslim_Adeyanju_Resume.pdf" target="_blank" rel="noopener">View resume</a>
+            </div>
+          </div></div>
+        </div>
+        <div class="nav-item">
+          <button type="button" class="nav-top" aria-expanded="false" aria-controls="nav-panel-projects">Projects<svg class="nav-chev" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav-panel" id="nav-panel-projects"><div class="nav-panel-in">
+            <div class="nav-col"><p class="nav-col-hd">Featured case studies</p>
+              <a href="../projects/fda-toolkit.html">FDA Toolkit</a>
+              <a href="../projects/nhs-financial-analytics.html">NHS Trust Financial Analytics</a>
+              <a href="../projects/financial-report-intelligence-system.html">Financial Report Intelligence System</a>
+              <a href="../projects/hmrc-tax-rag-assistant.html">HMRC Tax RAG Assistant</a>
+              <a href="../projects/financial-forecasting-variance.html">Financial Forecasting &amp; Variance Analysis</a>
+            </div>
+            <div class="nav-col"><p class="nav-col-hd">More case studies</p>
+              <a href="../projects/stock-market-analysis.html">Stock Market Risk Analysis</a>
+              <a href="../projects/advanced-sql-analytics.html">Advanced SQL Analytics</a>
+              <a href="../projects/financial-performance-analytics-powerbi.html">Financial Performance Analytics Model</a>
+              <a href="../projects/superstore-sales-prediction.html">Superstore Sales &amp; Profit Prediction</a>
+              <a href="../projects/nhs-waiting-list-analytics.html">NHS Waiting List Analytics</a>
+            </div>
+            <div class="nav-col"><p class="nav-col-hd">Explore</p>
+              <a href="../index.html#projects">All featured projects</a>
+              <a href="../portfolio.html">Full portfolio</a>
+            </div>
+          </div></div>
+        </div>
+        <div class="nav-item">
+          <button type="button" class="nav-top" aria-expanded="false" aria-controls="nav-panel-blog">Blog<svg class="nav-chev" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav-panel" id="nav-panel-blog"><div class="nav-panel-in">
+            <div class="nav-col"><p class="nav-col-hd">Subjects</p>
+              <a href="../blog.html">All posts</a>
+              <a href="../blog.html#power-bi">Power BI &amp; DAX</a>
+              <a href="../blog.html#sql">SQL &amp; Databases</a>
+              <a href="../blog.html#python">Python &amp; Automation</a>
+              <a href="../blog.html#finance">Finance &amp; Accounting</a>
+              <a href="../blog.html#notes">Study notes</a>
+            </div>
+            <div class="nav-col"><p class="nav-col-hd">Latest post</p>
+              <a href="../blog/design-the-check-before-the-agent-writes-code.html">Design the Check Before the Agent Writes the Code</a>
+              <a href="../blog/give-ai-agents-limits-before-access.html">Give AI Agents Limits Before You Give Them Access</a>
+              <a href="../blog/vrio-resources-and-capabilities.html">Use VRIO to Test Whether a Resource Gives Lasting Advantage</a>
+              <a href="../blog/use-neural-inference-where-mcmc-cannot-run.html">Use Neural Inference Where MCMC Cannot Run</a>
+              <a href="../blog/stop-treating-linkedin-like-a-digital-cv.html">Stop Treating LinkedIn Like a Digital CV</a>
+              <a href="../blog/build-ai-tools-for-one-user-first.html">Build AI Tools for One User and One Repeated Task First</a>
+            </div>
+          </div></div>
+        </div>
+        <a href="../index.html#connect">Contact</a>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle colour theme"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"/></svg></button>
+    </div>
+  </header>
+
+  <!-- ══ HERO ══ -->
+  <section class="about-hero">
+    <div class="container">
+      <div class="hero-content hero-content-center fade-in">
+        <div class="post-tags"><span class="blog-tag" style="--ac:#F59E0B">AI</span><span class="blog-tag" style="--ac:#F59E0B">AI Coding</span></div>
+        <h1 class="hero-title">Design the Check Before the Agent Writes the Code</h1>
+        <p class="hero-subtitle">Mihail Eric on research, planning and verification, and why he rebuilt his Stanford course around coding agents.</p>
+        <p class="post-meta">By Teslim Adeyanju · <time datetime="2026-12-16">16 December 2026</time> · <span data-read-time>3 min read</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ POST ══ -->
+  <section class="about-section" id="main">
+    <div class="post-wrap">
+      <article class="post-article">
+        <div class="post-summary">
+          <p>A full write-up of the Agentic Conversations episode "How Stanford Teaches AI Coding Now". It covers why Mihail Eric rebuilt his course, the research, plan, implement and test loop, how to make an agent prove its work, and what that could mean for finance and reporting work. This post contains no code.</p>
+        </div>
+
+        <div data-toc></div>
+
+        <h2>About the episode</h2>
+        <p>The episode is "How Stanford Teaches AI Coding Now" from <strong>Agentic Conversations (formally mlops.community)</strong>. Demetrios Brinkmann hosts, and the guest is Mihail Eric, described in the show notes as a Stanford lecturer and Head of AI at Monaco. The show notes say the conversation takes place inside a Waymo and looks at how artificial intelligence is changing software development and what it takes to put agents into production.</p>
+        <p>This post follows the four clips I saved, in order, then lists further points from the show notes and adds my own notes for finance work. There is no code in this post, so nothing here has been run.</p>
+
+        <h2>1. The course was rebuilt around agents</h2>
+        <p>Eric said this is the second year he has taught the course, and that he threw out about 80% of the material over roughly two months. His reason was the jump in what models could do, after Claude Opus 4.5 arrived late in 2025. Over the Christmas break many people moved to Claude Code, and by January there was a rush around it that he felt was justified, because the models could now handle long tasks as agents.</p>
+        <p>The new material covers harnesses (the software around a model that lets it act), loops, software factories, fully automated code review, automatic approvals, merge conflicts and making code bases ready for agents.</p>
+        <p>The homework changed too. Last year he made up exercises, such as adding code review to a sample code base. This year he recruited open source partners, many of them well known projects, and his students contribute real work to their repositories. The maintainers set out issues for the students to take on.</p>
+
+        <h2>2. Research before the agent implements</h2>
+        <p>Brinkmann asked how students are taught not to submit "slop", meaning careless machine written work. Eric joked about force of will, and then said to read every line of code the agent produces. He teaches students to get up to speed quickly on large repositories they have never touched, to scope an issue, to gather the context the agents need, and to connect the right Model Context Protocol (MCP) tools and skills.</p>
+        <p>He argued that there is still value in some version of a research, plan, implement and test loop. His class uses its own name for it, and he mentioned that others use similar versions, including the open source project Superpowers. The points he stressed were:</p>
+        <ul>
+          <li>Gather context first. Do not jump straight into implementation.</li>
+          <li>Review a specification, and make it reasonably detailed.</li>
+          <li>Make sure there is a way to verify the output before the agent runs.</li>
+        </ul>
+
+        <h2>3. Build the verifier before you delegate</h2>
+        <p>Brinkmann said setting up verifiers is one of the best uses of his time. He described hearing from Jesse, the creator of Superpowers, about a skill that makes the agent record itself walking through an application to show that it works.</p>
+        <p>Eric has seen people find creative ways to show what an agent changed, not only the list of changed lines, including visual diagrams of the important parts. He expects screenshots and recordings to become more popular, for example by using Playwright (a tool that drives a web browser) with MCP. Brinkmann added that he had recently seen WebMCP gain debugging tools, so an agent can use them on a web application. Eric said there are whole companies working to improve the verification step and close the loop.</p>
+
+        <h2>4. At the frontier, people build loops, not single prompts</h2>
+        <p>One of the course's guest lecturers was Boris Cherny, the creator of Claude Code. Brinkmann recalled him saying that if he writes a single prompt, he is doing it wrong: he should be talking to a loop and letting the agent prompt itself. Brinkmann also noted that Cherny has no token costs, so his aim is to use the tools to the full.</p>
+        <p>Eric said that when he asked how many agents Cherny had running, the casual answer was that he did not know, perhaps thousands. Eric described this as the very frontier, where people can try hard problems, such as maths problems, with what he called intelligent brute force. The useful point for the rest of us is that this is a setting without cost limits, so take the ideas and not necessarily the scale.</p>
+
+        <h2>Show notes points</h2>
+        <ul>
+          <li>Show notes: research, planning and verification still matter as coding agents become more capable.</li>
+          <li>Show notes: the conversation also covers context engineering, memory and compaction, and designing MCP tools around what an agent needs to accomplish.</li>
+          <li>Show notes: they go inside Monaco's sales agents, which turn meetings and emails into insights, and its custom agent harness.</li>
+          <li>Show notes: they discuss why company traces (records of what was done) are becoming valuable assets.</li>
+          <li>Show notes: listeners are asked whether their biggest bottleneck in agent work is context, tools or verification.</li>
+        </ul>
+
+        <h2>In practice for finance work</h2>
+        <p>These are my suggestions for applying the episode's ideas to finance and reporting work. They are ideas to consider, not something the speakers said or tested.</p>
+        <table>
+          <thead><tr><th>Task for an agent</th><th>Research first</th><th>How it proves the result</th></tr></thead>
+          <tbody>
+            <tr><td>Write a SQL query for monthly revenue</td><td>Read the table definitions and the rule for when revenue is recognised.</td><td>The total agrees to the general ledger for a closed month.</td></tr>
+            <tr><td>Write a Power BI DAX measure for gross margin</td><td>Check the model relationships and the agreed definition of margin.</td><td>Values match a manual calculation for three products and the grand total.</td></tr>
+            <tr><td>Automate a bank reconciliation in Python</td><td>Look at the file layouts and the matching rules used today.</td><td>Matched plus unmatched items add back to the opening file, with no line lost or counted twice.</td></tr>
+            <tr><td>Change a financial forecasting model</td><td>Map which sheets and inputs the change touches.</td><td>The balance sheet still balances and unaffected outputs have not moved.</td></tr>
+          </tbody>
+        </table>
+
+        <div class="post-takeaways">
+          <ul>
+            <li>Read what the agent produced. A confident explanation is not evidence.</li>
+            <li>Research and plan before implementation, and review a reasonably detailed specification.</li>
+            <li>Decide how the output will be verified before the agent starts.</li>
+            <li>Ask the agent to show its work, for example with tests, screenshots or a recording.</li>
+            <li>Running many agents in loops suits people with no token limits. Start with one checked loop.</li>
+          </ul>
+        </div>
+
+        <h2>Source and credits</h2>
+        <p>This post is based on the podcast episode below. All ideas, discussion and spoken content belong to the people named here and to the podcast's owners and producers.</p>
+        <ul>
+          <li><strong>Podcast:</strong> Agentic Conversations (formally mlops.community)</li>
+          <li><strong>Episode:</strong> How Stanford Teaches AI Coding Now</li>
+          <li><strong>Owner and producer:</strong> not stated in the show notes</li>
+          <li><strong>Host:</strong> Demetrios Brinkmann</li>
+          <li><strong>Guest:</strong> Mihail Eric, Stanford lecturer and Head of AI at Monaco</li>
+          <li><strong>Published:</strong> 2 November 2026</li>
+          <li><strong>Original episode:</strong> <a href="https://share.snipd.com/episode/0bd800b7-480c-4646-85cf-213ed4292416" target="_blank" rel="noopener">Listen to the full episode</a></li>
+          <li><strong>Show notes:</strong> <a href="https://podcasters.spotify.com/pod/show/mlops/episodes/How-Stanford-Teaches-AI-Coding-Now-e3rk4te" target="_blank" rel="noopener">Agentic Conversations episode page</a></li>
+        </ul>
+        <div class="callout note"><p>This page is my own summary and learning notes, written in my own words for education. It is not the podcast, it contains no audio or transcript, and any short phrases quoted are credited to the speaker. All rights in the podcast and its content belong to their owners. I am not affiliated with or endorsed by the podcast, its speakers or its owners. Please listen to the original episode. If an owner would like a credit changed or this page removed, please contact me.</p></div>
+      </article>
+
+      <div class="post-share" aria-label="Share this post">
+        <span>Share this post</span>
+        <a class="gh-pill" data-share="linkedin" href="#" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="gh-pill" data-share="facebook" href="#" target="_blank" rel="noopener">Facebook</a>
+        <button class="gh-pill" data-share="copy" type="button">Copy link</button>
+      </div>
+
+      <aside class="post-author">
+        <strong>Teslim Adeyanju</strong>
+        <p>Financial Data Analyst and Associate Chartered Accountant, building Power BI, SQL and Python solutions for finance teams. I share short technical notes like this one on LinkedIn.</p>
+        <p><a href="../blog.html">More posts</a> · <a href="../index.html#connect">Get in touch</a></p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="connect" class="section connect-end">
+    <div class="container">
+      <div class="connect-hd">
+        <p class="eyebrow">Get In Touch</p>
+        <h2 class="s-title">Let's Build Better Analytics Together</h2>
+        <p class="s-sub">Interested in discussing Finance Analytics, Data Engineering, Power BI implementation, or Python-based financial solutions? I'm based in the UK and available for immediate engagement.</p>
+        <a href="mailto:info@adeyanjuteslim.co.uk" class="btn btn-primary btn-lg">Start a Conversation</a>
+      </div>
+      <nav class="social-line" aria-label="Contact links">
+        <a href="../blog.html">Blog</a>
+        <a href="https://www.linkedin.com/in/adeyanjuteslimuthman" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/TeslimAdeyanju" target="_blank" rel="noopener">GitHub</a>
+        <a href="../assets/files/Teslim_Adeyanju_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+        <a href="mailto:info@adeyanjuteslim.co.uk">Email</a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ══ -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>© 2026 Teslim Adeyanju · Associate Chartered Accountant &amp; Financial Data Analyst</span>
+    </div>
+  </footer>
+
+
+  <script>
+    const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -100px 0px' };
+    const observer = new IntersectionObserver(function(entries) {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+    document.querySelectorAll('.fade-in-up, .fade-in').forEach(el => observer.observe(el));
+
+    const menuToggle = document.getElementById('menu-toggle');
+    const navLinks = document.getElementById('nav-links');
+    if (menuToggle) {
+      menuToggle.addEventListener('click', function() { navLinks.classList.toggle('active'); });
+      navLinks.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', function() { navLinks.classList.remove('active'); });
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      const header = document.getElementById('site-header');
+      window.addEventListener('scroll', function() {
+        if (window.scrollY > 0) header.classList.add('scrolled');
+        else header.classList.remove('scrolled');
+      });
+    });
+
+    const themeToggle = document.getElementById('theme-toggle');
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      if (themeToggle) themeToggle.innerHTML = theme === 'dark' ? '<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"/></svg>' : '<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg>';
+    }
+    if (themeToggle) {
+      themeToggle.addEventListener('click', function() {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        localStorage.setItem('theme', next);
+        applyTheme(next);
+      });
+      applyTheme(document.documentElement.getAttribute('data-theme') || 'light');
+    }
+  </script>
+
+  <script src="../assets/js/blog-post.js?v=20261118b"></script>
+  <script src="../assets/js/network-bg.js?v=20261118b"></script>
+  <script src="../assets/js/nav-menu.js?v=20261118b"></script>
+</body>
+</html>

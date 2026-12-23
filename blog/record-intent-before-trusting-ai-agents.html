@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4DHPYHV2EH"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-4DHPYHV2EH');
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Record the Intent Before You Trust the AI Agent | Teslim Adeyanju</title>
+  <meta name="description" content="Notes on the Agentic Conversations episode "AI Agents Need a Babysitter": choose tools by intent, design for outcomes rather than disconnected steps, and verify what agents produce." />
+  <meta name="author" content="Teslim Adeyanju" />
+  <meta property="og:title" content="Record the Intent Before You Trust the AI Agent" />
+  <meta property="og:description" content="Notes on the Agentic Conversations episode "AI Agents Need a Babysitter": choose tools by intent, design for outcomes rather than disconnected steps, and verify what agents produce." />
+  <meta property="og:url" content="https://adeyanjuteslim.co.uk/blog/record-intent-before-trusting-ai-agents.html" />
+  <meta property="og:image" content="https://adeyanjuteslim.co.uk/assets/img/blog/category-python.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:type" content="article" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://adeyanjuteslim.co.uk/assets/img/blog/category-python.png" />
+  <link rel="canonical" href="https://adeyanjuteslim.co.uk/blog/record-intent-before-trusting-ai-agents.html" />
+  <link rel="icon" href="../favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="96x96" href="../assets/img/icons/icon-96.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="../assets/img/icons/icon-48.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/icons/icon-32.png" />
+  <link rel="apple-touch-icon" href="../assets/img/icons/apple-touch-icon.png" />
+  <script>(function(){var t=localStorage.getItem('theme')||'light';document.documentElement.setAttribute('data-theme',t);})();</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Record the Intent Before You Trust the AI Agent",
+  "description": "Notes on the Agentic Conversations episode "AI Agents Need a Babysitter": choose tools by intent, design for outcomes rather than disconnected steps, and verify what agents produce.",
+  "url": "https://adeyanjuteslim.co.uk/blog/record-intent-before-trusting-ai-agents.html",
+  "datePublished": "2026-12-23",
+  "author": { "@type": "Person", "name": "Teslim Adeyanju", "url": "https://adeyanjuteslim.co.uk" }
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261207m" />
+  <style>
+    .gdpr-banner { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(30,30,30,0.95); color: #fff; padding: 20px; text-align: center; z-index: 9999; font-size: 14px; }
+    .gdpr-banner a { color: #60A5FA; text-decoration: none; margin: 0 5px; }
+    .gdpr-banner button { background: #3B82F6; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; margin-left: 15px; font-size: 14px; }
+    .gdpr-banner button:hover { background: #2563EB; }
+  </style>
+  <script>
+    if (!localStorage.getItem('gdpr-consent')) {
+      document.addEventListener('DOMContentLoaded', function() {
+        const banner = document.createElement('div');
+        banner.className = 'gdpr-banner';
+        banner.innerHTML = `We use analytics to understand your experience. By continuing, you accept our privacy policy. <button onclick="document.querySelector('.gdpr-banner').remove(); localStorage.setItem('gdpr-consent', 'true');">Got it</button>`;
+        document.body.appendChild(banner);
+      });
+    }
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- ══ NAV ══ -->
+  <header class="nav" id="site-header">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo" aria-label="Teslim Adeyanju, home"><span class="nl-name">Teslim Adeyanju</span></a>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu">☰</button>
+      <nav class="nav-links" id="nav-links">
+        <div class="nav-item">
+          <button type="button" class="nav-top" aria-expanded="false" aria-controls="nav-panel-about">About<svg class="nav-chev" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav-panel" id="nav-panel-about"><div class="nav-panel-in">
+            <div class="nav-col"><p class="nav-col-hd">Get to know me</p>
+              <a href="../index.html#about">About me</a>
+              <a href="../about.html">My full story</a>
+              <a href="../index.html#skills">Tools</a>
+              <a href="../index.html#experience">Experience</a>
+              <a href="../index.html#certifications">Certifications</a>
+              <a href="../index.html#education">Education</a>
+              <a href="../assets/files/Teslim_Adeyanju_Resume.pdf" target="_blank" rel="noopener">View resume</a>
+            </div>
+          </div></div>
+        </div>
+        <div class="nav-item">
+          <button type="button" class="nav-top" aria-expanded="false" aria-controls="nav-panel-projects">Projects<svg class="nav-chev" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav-panel" id="nav-panel-projects"><div class="nav-panel-in">
+            <div class="nav-col"><p class="nav-col-hd">Featured case studies</p>
+              <a href="../projects/fda-toolkit.html">FDA Toolkit</a>
+              <a href="../projects/nhs-financial-analytics.html">NHS Trust Financial Analytics</a>
+              <a href="../projects/financial-report-intelligence-system.html">Financial Report Intelligence System</a>
+              <a href="../projects/hmrc-tax-rag-assistant.html">HMRC Tax RAG Assistant</a>
+              <a href="../projects/financial-forecasting-variance.html">Financial Forecasting &amp; Variance Analysis</a>
+            </div>
+            <div class="nav-col"><p class="nav-col-hd">More case studies</p>
+              <a href="../projects/stock-market-analysis.html">Stock Market Risk Analysis</a>
+              <a href="../projects/advanced-sql-analytics.html">Advanced SQL Analytics</a>
+              <a href="../projects/financial-performance-analytics-powerbi.html">Financial Performance Analytics Model</a>
+              <a href="../projects/superstore-sales-prediction.html">Superstore Sales &amp; Profit Prediction</a>
+              <a href="../projects/nhs-waiting-list-analytics.html">NHS Waiting List Analytics</a>
+            </div>
+            <div class="nav-col"><p class="nav-col-hd">Explore</p>
+              <a href="../index.html#projects">All featured projects</a>
+              <a href="../portfolio.html">Full portfolio</a>
+            </div>
+          </div></div>
+        </div>
+        <div class="nav-item">
+          <button type="button" class="nav-top" aria-expanded="false" aria-controls="nav-panel-blog">Blog<svg class="nav-chev" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav-panel" id="nav-panel-blog"><div class="nav-panel-in">
+            <div class="nav-col"><p class="nav-col-hd">Subjects</p>
+              <a href="../blog.html">All posts</a>
+              <a href="../blog.html#power-bi">Power BI &amp; DAX</a>
+              <a href="../blog.html#sql">SQL &amp; Databases</a>
+              <a href="../blog.html#python">Python &amp; Automation</a>
+              <a href="../blog.html#finance">Finance &amp; Accounting</a>
+              <a href="../blog.html#notes">Study notes</a>
+            </div>
+            <div class="nav-col"><p class="nav-col-hd">Latest post</p>
+              <a href="../blog/design-the-check-before-the-agent-writes-code.html">Design the Check Before the Agent Writes the Code</a>
+              <a href="../blog/give-ai-agents-limits-before-access.html">Give AI Agents Limits Before You Give Them Access</a>
+              <a href="../blog/vrio-resources-and-capabilities.html">Use VRIO to Test Whether a Resource Gives Lasting Advantage</a>
+              <a href="../blog/use-neural-inference-where-mcmc-cannot-run.html">Use Neural Inference Where MCMC Cannot Run</a>
+              <a href="../blog/stop-treating-linkedin-like-a-digital-cv.html">Stop Treating LinkedIn Like a Digital CV</a>
+              <a href="../blog/build-ai-tools-for-one-user-first.html">Build AI Tools for One User and One Repeated Task First</a>
+            </div>
+          </div></div>
+        </div>
+        <a href="../index.html#connect">Contact</a>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle colour theme"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"/></svg></button>
+    </div>
+  </header>
+
+  <!-- ══ HERO ══ -->
+  <section class="about-hero">
+    <div class="container">
+      <div class="hero-content hero-content-center fade-in">
+        <div class="post-tags"><span class="blog-tag" style="--ac:#F59E0B">AI</span><span class="blog-tag" style="--ac:#F59E0B">AI Agents</span></div>
+        <h1 class="hero-title">Record the Intent Before You Trust the AI Agent</h1>
+        <p class="hero-subtitle">Intent based tool selection, outcome based design and verification, with a finance reporting lens.</p>
+        <p class="post-meta">By Teslim Adeyanju · <time datetime="2026-12-23">23 December 2026</time> · <span data-read-time>3 min read</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ POST ══ -->
+  <section class="about-section" id="main">
+    <div class="post-wrap">
+      <article class="post-article">
+        <div class="post-summary">
+          <p>A full write-up of the Agentic Conversations episode "AI Agents Need a Babysitter". It covers intent based tool selection, a hybrid approach to choosing tools, and designing tools around outcomes, then the wider discussion of keeping agents visible and verified. The practical rule for finance work: record why an automated step ran, not only that it ran.</p>
+        </div>
+
+        <div data-toc></div>
+
+        <h2>About the episode</h2>
+        <p>The episode is "AI Agents Need a Babysitter" from <strong>Agentic Conversations (formally mlops.community)</strong>, published on 23 October 2026. The speakers in the clips I saved are Demetrios Brinkmann and Alex Salkever. The show notes describe the episode as part of "Debug Mode" and ask who checks that an agent actually did the job it was given.</p>
+        <p><strong>Show notes:</strong> the notes promise a look at intent based tool selection, the Model Context Protocol (MCP) and WebMCP, and why a convincing demonstration does not always become reliable automation. They also cover the personal assistant everyone seems to be building, then quality assurance agents, automated verification, tests that capture business intent and the growing challenge of reviewing code written by AI.</p>
+        <p>This is a summary of a podcast discussion, not professional advice. It contains no code, so nothing here needed running.</p>
+
+        <h2>1. Make tool selection intent driven</h2>
+        <p>Brinkmann described an agent that does not know which tools exist. Because it cannot see them, it cannot recommend a tool it is not allowed to call. Instead of naming a tool, the agent states what it wants to achieve and why. A separate classifier model then recommends a suitable tool for that intention.</p>
+        <p>He saw two benefits. First, the team can evaluate and fine tune the setup, asking whether the tool descriptions need to improve or whether the agent needs a better way to state its intent. Second, the record becomes auditable at a deeper level: it shows not only which tool was called and when, but why. The idea is to give the agent a single "tool for finding tools", which answers that no tool exists when the request cannot be met.</p>
+        <p>Salkever raised a caution: this assumes the agent will actually pass on the information about its intent when it contacts the tool server. He also pointed to a blog post saying MCP is now part of the core agent harness in one project, which lets the same classifier approach apply to MCP tool selection.</p>
+
+        <h2>2. Use hybrid models for tool selection</h2>
+        <p>Salkever then described a commentator who tested the claims made for the classifier on computer use tasks. As he reported it, the classifier picked the right answer only 18 percent of the time at first and 33 percent after retries, so it was not as cheap as hoped. The suggested fix was a blended approach: try the classifier first and fall back to a small language model when it fails.</p>
+        <p>He called the classifier's narrow input a double edged sword. It is quick and cheap, but you cannot simply feed it a screenshot, which is why computer use is hard. A fallback model lifts accuracy when the classifier cannot decide. Brinkmann predicted that, as with prompt engineering and context engineering, people will need to learn how to get good results from this kind of tool selection.</p>
+
+        <h2>3. Design for outcomes, not application programming interfaces</h2>
+        <p>Brinkmann noted that many application programming interfaces expose raw operations such as create, retrieve and delete, leaving the user to assemble a workflow: "Lego without instructions". Over the last five years or so, workflow based design has become more popular, and the shift to WebMCP makes it more important. His view was that whether you build interfaces or MCP tools, you should focus on the workflow.</p>
+        <p>Salkever tied this to the "jobs to be done" idea: you do not want a drill, you want a picture on the wall; you do not want a vacuum cleaner, you want clean floors. His example was asking an agent for dog food to arrive at home without caring how it gets there, ideally through one tool from a WebMCP server. He also asked whether the server matters if the agent can do the job on its own. Brinkmann's answer was that how you achieve the outcome matters less than designing for the workflow.</p>
+
+        <h2>4. The wider episode (from the summary clip)</h2>
+        <p>The summary clip extends the discussion beyond my three saved clips. These are the points it lists, reported as a summary rather than as my own findings.</p>
+        <ul>
+          <li><strong>WebMCP:</strong> websites could expose workflow oriented tools, and the available tools could change as the agent moves through a site, like unlocking skills in a game. That could make browser automation more reliable than asking an agent to interpret every button and link visually.</li>
+          <li><strong>Personal assistants:</strong> the hosts discuss assistants for household supplies, travel and language tutoring, and chat tools that evolve into editable, shared workspaces.</li>
+          <li><strong>Verification of AI written code:</strong> the second half focuses on "babysitting" coding agents with verifiers, quality assurance agents, tests, screenshots and automated checks. Tests should capture the business intent of the code, not only whether individual functions run.</li>
+          <li><strong>The review problem:</strong> even basic checks such as linting and tests are often ignored when contributors submit failing changes. The episode concludes that agents may need their own verification partners that explain why generated code would be rejected before it reaches human maintainers.</li>
+        </ul>
+
+        <h2>In practice for finance work</h2>
+        <p>The clips suggest a habit that suits any automated reporting process: record the business reason for each step, not only the step.</p>
+        <table>
+          <thead><tr><th>Instead of</th><th>Do this</th></tr></thead>
+          <tbody>
+            <tr><td>Logging that a month end script ran forty queries</td><td>Log the reason for each query, such as "explain the variance in cost centre spend"</td></tr>
+            <tr><td>Describing an automation by its steps, such as a series of database calls</td><td>Describe it by the outcome the user needs, such as a reconciled dataset or a variance explanation</td></tr>
+            <tr><td>Testing only that the code runs</td><td>Test that it delivers the business result it was written for</td></tr>
+          </tbody>
+        </table>
+
+        <div class="post-takeaways">
+          <ul>
+            <li>Let an agent state the outcome it wants, and let a separate layer choose from the tools it is allowed to use.</li>
+            <li>An intent record shows why a tool was used, not only which one ran.</li>
+            <li>A fast classifier can be paired with a fallback model when accuracy matters, because narrow inputs limit it.</li>
+            <li>Design tools around workflows and outcomes, not disconnected create, retrieve and delete operations.</li>
+            <li>Tests for AI written code should capture business intent, not only whether functions execute.</li>
+          </ul>
+        </div>
+
+        <h2>Source and credits</h2>
+        <p>This post is based on the podcast episode below. All ideas, discussion and spoken content belong to the people named here and to the podcast's owners and producers.</p>
+        <ul>
+          <li><strong>Podcast:</strong> Agentic Conversations (formally mlops.community)</li>
+          <li><strong>Episode:</strong> AI Agents Need a Babysitter</li>
+          <li><strong>Owner and producer:</strong> not named in the episode information I used; all rights belong to the podcast's owners</li>
+          <li><strong>Speakers in the clips:</strong> Demetrios Brinkmann and Alex Salkever</li>
+          <li><strong>Published:</strong> 23 October 2026</li>
+          <li><strong>Original episode:</strong> <a href="https://share.snipd.com/episode/43bbb06c-77b7-4f3b-b5e5-49aa2b805287" target="_blank" rel="noopener">Listen to the full episode</a></li>
+          <li><strong>Show notes:</strong> <a href="https://podcasters.spotify.com/pod/show/mlops/episodes/AI-Agents-Need-a-Babysitter-e3qvhn9" target="_blank" rel="noopener">the episode listing</a> includes the description and a timestamped list of topics</li>
+        </ul>
+        <div class="callout note"><p>This page is my own summary and learning notes, written in my own words for education. It is not the podcast, it contains no audio or transcript, and any short phrases quoted are credited to the speaker. All rights in the podcast and its content belong to their owners. I am not affiliated with or endorsed by the podcast, its speakers or its owners. Please listen to the original episode. If an owner would like a credit changed or this page removed, please contact me.</p></div>
+      </article>
+
+
+      <div class="post-share" aria-label="Share this post">
+        <span>Share this post</span>
+        <a class="gh-pill" data-share="linkedin" href="#" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="gh-pill" data-share="facebook" href="#" target="_blank" rel="noopener">Facebook</a>
+        <button class="gh-pill" data-share="copy" type="button">Copy link</button>
+      </div>
+
+      <aside class="post-author">
+        <strong>Teslim Adeyanju</strong>
+        <p>Financial Data Analyst and Associate Chartered Accountant, building Power BI, SQL and Python solutions for finance teams. I share short technical notes like this one on LinkedIn.</p>
+        <p><a href="../blog.html">More posts</a> · <a href="../index.html#connect">Get in touch</a></p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="connect" class="section connect-end">
+    <div class="container">
+      <div class="connect-hd">
+        <p class="eyebrow">Get In Touch</p>
+        <h2 class="s-title">Let's Build Better Analytics Together</h2>
+        <p class="s-sub">Interested in discussing Finance Analytics, Data Engineering, Power BI implementation, or Python-based financial solutions? I'm based in the UK and available for immediate engagement.</p>
+        <a href="mailto:info@adeyanjuteslim.co.uk" class="btn btn-primary btn-lg">Start a Conversation</a>
+      </div>
+      <nav class="social-line" aria-label="Contact links">
+        <a href="../blog.html">Blog</a>
+        <a href="https://www.linkedin.com/in/adeyanjuteslimuthman" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/TeslimAdeyanju" target="_blank" rel="noopener">GitHub</a>
+        <a href="../assets/files/Teslim_Adeyanju_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+        <a href="mailto:info@adeyanjuteslim.co.uk">Email</a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ══ -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>© 2026 Teslim Adeyanju · Associate Chartered Accountant &amp; Financial Data Analyst</span>
+    </div>
+  </footer>
+
+
+  <script>
+    const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -100px 0px' };
+    const observer = new IntersectionObserver(function(entries) {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+    document.querySelectorAll('.fade-in-up, .fade-in').forEach(el => observer.observe(el));
+
+    const menuToggle = document.getElementById('menu-toggle');
+    const navLinks = document.getElementById('nav-links');
+    if (menuToggle) {
+      menuToggle.addEventListener('click', function() { navLinks.classList.toggle('active'); });
+      navLinks.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', function() { navLinks.classList.remove('active'); });
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      const header = document.getElementById('site-header');
+      window.addEventListener('scroll', function() {
+        if (window.scrollY > 0) header.classList.add('scrolled');
+        else header.classList.remove('scrolled');
+      });
+    });
+
+    const themeToggle = document.getElementById('theme-toggle');
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      if (themeToggle) themeToggle.innerHTML = theme === 'dark' ? '<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"/></svg>' : '<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg>';
+    }
+    if (themeToggle) {
+      themeToggle.addEventListener('click', function() {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        localStorage.setItem('theme', next);
+        applyTheme(next);
+      });
+      applyTheme(document.documentElement.getAttribute('data-theme') || 'light');
+    }
+  </script>
+
+  <script src="../assets/js/blog-post.js?v=20261118b"></script>
+  <script src="../assets/js/network-bg.js?v=20261118b"></script>
+  <script src="../assets/js/nav-menu.js?v=20261118b"></script>
+</body>
+</html>

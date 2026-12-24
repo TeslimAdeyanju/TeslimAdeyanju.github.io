@@ -1,0 +1,62 @@
+<svg viewBox="0 0 560 470" xmlns="http://www.w3.org/2000/svg">
+<g transform="rotate(-8 100 313)"><rect x="20" y="208" width="160" height="210" rx="8" fill="var(--paper)" stroke="var(--ink)" stroke-opacity=".12" stroke-width="3"/>
+<rect x="44" y="238" width="70" height="12" rx="6" fill="var(--mid)" />
+<rect x="44" y="272" width="112" height="8" rx="4" fill="var(--mid)" />
+<rect x="44" y="298" width="112" height="8" rx="4" fill="var(--mid)" />
+<rect x="44" y="324" width="112" height="8" rx="4" fill="var(--mid)" />
+<rect x="44" y="350" width="112" height="8" rx="4" fill="var(--mid)" />
+<rect x="44" y="376" width="112" height="8" rx="4" fill="var(--mid)" />
+</g>
+<g transform="rotate(-5 113 281)"><rect x="33" y="176" width="160" height="210" rx="8" fill="var(--paper)" stroke="var(--ink)" stroke-opacity=".12" stroke-width="3"/>
+<rect x="57" y="206" width="70" height="12" rx="6" fill="var(--mid)" />
+<rect x="57" y="240" width="112" height="8" rx="4" fill="var(--mid)" />
+<rect x="57" y="266" width="112" height="8" rx="4" fill="var(--mid)" />
+<rect x="57" y="292" width="112" height="8" rx="4" fill="var(--mid)" />
+<rect x="57" y="318" width="112" height="8" rx="4" fill="var(--mid)" />
+<rect x="57" y="344" width="112" height="8" rx="4" fill="var(--mid)" />
+</g>
+<g transform="rotate(-2 126 281)"><rect x="46" y="176" width="160" height="210" rx="8" fill="var(--paper)" stroke="var(--ink)" stroke-opacity=".12" stroke-width="3"/>
+<rect x="70" y="206" width="70" height="12" rx="6" fill="var(--mid)" />
+<rect x="70" y="240" width="112" height="8" rx="4" fill="var(--mid)" />
+<rect x="70" y="266" width="112" height="8" rx="4" fill="var(--mid)" />
+<rect x="70" y="292" width="112" height="8" rx="4" fill="var(--mid)" />
+<rect x="70" y="318" width="112" height="8" rx="4" fill="var(--mid)" />
+<rect x="70" y="344" width="112" height="8" rx="4" fill="var(--mid)" />
+</g>
+<g transform="rotate(1 139 249)"><rect x="59" y="144" width="160" height="210" rx="8" fill="var(--paper)" stroke="var(--ink)" stroke-opacity=".12" stroke-width="3"/>
+<rect x="83" y="174" width="70" height="12" rx="6" fill="var(--mid)" />
+<rect x="83" y="208" width="112" height="8" rx="4" fill="var(--mid)" />
+<rect x="83" y="234" width="112" height="8" rx="4" fill="var(--mid)" />
+<rect x="83" y="260" width="112" height="8" rx="4" fill="var(--mid)" />
+<rect x="83" y="286" width="112" height="8" rx="4" fill="var(--mid)" />
+<rect x="83" y="312" width="112" height="8" rx="4" fill="var(--mid)" />
+</g>
+<g transform="rotate(4 152 249)"><rect x="72" y="144" width="160" height="210" rx="8" fill="var(--paper)" stroke="var(--ink)" stroke-opacity=".12" stroke-width="3"/>
+<rect x="96" y="174" width="70" height="12" rx="6" fill="var(--mid)" />
+<rect x="96" y="208" width="112" height="8" rx="4" fill="var(--mid)" />
+<rect x="96" y="234" width="112" height="8" rx="4" fill="var(--mid)" />
+<rect x="96" y="260" width="112" height="8" rx="4" fill="var(--mid)" />
+<rect x="96" y="286" width="112" height="8" rx="4" fill="var(--mid)" />
+<rect x="96" y="312" width="112" height="8" rx="4" fill="var(--mid)" />
+</g>
+<g transform="rotate(7 165 217)"><rect x="85" y="112" width="160" height="210" rx="8" fill="var(--paper)" stroke="var(--ink)" stroke-opacity=".12" stroke-width="3"/>
+<rect x="109" y="142" width="70" height="12" rx="6" fill="var(--mid)" />
+<rect x="109" y="176" width="112" height="8" rx="4" fill="var(--mid)" />
+<rect x="109" y="202" width="112" height="8" rx="4" fill="var(--mid)" />
+<rect x="109" y="228" width="112" height="8" rx="4" fill="var(--mid)" />
+<rect x="109" y="254" width="112" height="8" rx="4" fill="var(--mid)" />
+<rect x="109" y="280" width="112" height="8" rx="4" fill="var(--mid)" />
+</g>
+<g transform="rotate(10 178 217)"><rect x="98" y="112" width="160" height="210" rx="8" fill="var(--paper)" stroke="var(--ink)" stroke-opacity=".12" stroke-width="3"/>
+<rect x="122" y="142" width="70" height="12" rx="6" fill="var(--mid)" />
+<rect x="122" y="176" width="112" height="8" rx="4" fill="var(--mid)" />
+<rect x="122" y="202" width="112" height="8" rx="4" fill="var(--mid)" />
+<rect x="122" y="228" width="112" height="8" rx="4" fill="var(--mid)" />
+<rect x="122" y="254" width="112" height="8" rx="4" fill="var(--mid)" />
+<rect x="122" y="280" width="112" height="8" rx="4" fill="var(--mid)" />
+</g>
+<rect x="290" y="60" width="250" height="350" rx="14" fill="var(--ac)" />
+<circle cx="415" cy="170" r="48" fill="var(--paper)" />
+<path d="M325 330c0-66 36-96 90-96s90 30 90 96z" fill="var(--paper)"/>
+<rect x="345" y="358" width="140" height="14" rx="7" fill="var(--paper)" />
+</svg>

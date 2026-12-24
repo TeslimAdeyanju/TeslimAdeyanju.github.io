@@ -1,0 +1,15 @@
+<svg viewBox="0 0 560 470" xmlns="http://www.w3.org/2000/svg">
+<circle cx="40" cy="60" r="17.0" fill="var(--mid)" />
+<path d="M9.0 125.0c0 -27.0 12.0 -42.0 31.0 -42.0s31.0 15.0 31.0 42.0z" fill="var(--mid)"/>
+<circle cx="520" cy="60" r="17.0" fill="var(--mid)" />
+<path d="M489.0 125.0c0 -27.0 12.0 -42.0 31.0 -42.0s31.0 15.0 31.0 42.0z" fill="var(--mid)"/>
+<circle cx="40" cy="350" r="17.0" fill="var(--mid)" />
+<path d="M9.0 415.0c0 -27.0 12.0 -42.0 31.0 -42.0s31.0 15.0 31.0 42.0z" fill="var(--mid)"/>
+<circle cx="520" cy="350" r="17.0" fill="var(--mid)" />
+<path d="M489.0 415.0c0 -27.0 12.0 -42.0 31.0 -42.0s31.0 15.0 31.0 42.0z" fill="var(--mid)"/>
+<circle cx="280" cy="235" r="172" fill="var(--paper)" />
+<path d="M412 125A172 172 0 1 0 452 235" fill="none" stroke="var(--ac)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M362 118l54 10 8-56" fill="none" stroke="var(--ac)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="280" cy="190" r="39.099999999999994" fill="var(--ink)" />
+<path d="M208.7 339.5c0 -62.099999999999994 27.599999999999998 -96.6 71.3 -96.6s71.3 34.5 71.3 96.6z" fill="var(--ink)"/>
+</svg>

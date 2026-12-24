@@ -1,0 +1,19 @@
+<svg viewBox="0 0 560 470" xmlns="http://www.w3.org/2000/svg">
+<path d="M240 34V160" fill="none" stroke="var(--ink)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M266 34V160" fill="none" stroke="var(--ink)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M293 34V160" fill="none" stroke="var(--ink)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M320 34V160" fill="none" stroke="var(--ink)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M206 64H354" fill="none" stroke="var(--ink)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M206 97H354" fill="none" stroke="var(--ink)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M206 130H354" fill="none" stroke="var(--ink)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="226" y="46" width="108" height="102" rx="10" fill="var(--ink)" />
+<text x="280" y="110" fill="var(--paper)" font-size="42" text-anchor="middle">AI</text>
+<rect x="150" y="166" width="260" height="34" rx="6" fill="var(--ac)" opacity="1.0"/>
+<rect x="140" y="208" width="268" height="34" rx="6" fill="var(--ac)" opacity="0.9"/>
+<rect x="150" y="250" width="276" height="34" rx="6" fill="var(--ac)" opacity="0.8"/>
+<rect x="140" y="292" width="260" height="34" rx="6" fill="var(--ac)" opacity="0.7"/>
+<rect x="150" y="334" width="268" height="34" rx="6" fill="var(--ac)" opacity="0.6"/>
+<rect x="140" y="376" width="276" height="34" rx="6" fill="var(--ac)" opacity="0.5"/>
+<rect x="150" y="418" width="260" height="34" rx="6" fill="var(--ac)" opacity="0.4"/>
+<text x="280" y="234" fill="var(--paper)" font-size="30" text-anchor="middle">debt</text>
+</svg>

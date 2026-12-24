@@ -1,0 +1,20 @@
+<svg viewBox="0 0 560 470" xmlns="http://www.w3.org/2000/svg">
+<rect x="10" y="110" width="210" height="290" rx="8" fill="var(--paper)" />
+<rect x="40" y="146" width="90" height="14" rx="7" fill="var(--mid)" />
+<rect x="40" y="190" width="150" height="10" rx="5" fill="var(--mid)" />
+<rect x="40" y="222" width="150" height="10" rx="5" fill="var(--mid)" />
+<rect x="40" y="254" width="150" height="10" rx="5" fill="var(--mid)" />
+<rect x="40" y="286" width="150" height="10" rx="5" fill="var(--mid)" />
+<rect x="40" y="318" width="150" height="10" rx="5" fill="var(--mid)" />
+<rect x="40" y="350" width="150" height="10" rx="5" fill="var(--mid)" />
+<rect x="200" y="20" width="330" height="110" rx="24" fill="var(--ac)" />
+<path d="M230 126v38l40-38z" fill="var(--ac)"/>
+<rect x="236" y="54" width="220" height="14" rx="7" fill="var(--paper)" />
+<rect x="236" y="84" width="150" height="14" rx="7" fill="var(--paper)" />
+<rect x="270" y="180" width="280" height="90" rx="24" fill="var(--ink)" />
+<path d="M520 266v38l-40-38z" fill="var(--ink)"/>
+<rect x="302" y="218" width="180" height="14" rx="7" fill="var(--paper)" />
+<rect x="210" y="320" width="220" height="90" rx="24" fill="var(--ac)" />
+<path d="M240 406v38l40-38z" fill="var(--ac)"/>
+<rect x="242" y="358" width="130" height="14" rx="7" fill="var(--paper)" />
+</svg>

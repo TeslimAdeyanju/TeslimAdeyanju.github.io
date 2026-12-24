@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4DHPYHV2EH"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-4DHPYHV2EH');
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learn the Business Question Before the Tool | Teslim Adeyanju</title>
+  <meta name="description" content="Mo Chen of NatWest Group on the DataFramed podcast: why the data analyst role is changing rather than disappearing, how to design simple dashboards, and how to get hired." />
+  <meta name="author" content="Teslim Adeyanju" />
+  <meta property="og:title" content="Learn the Business Question Before the Tool" />
+  <meta property="og:description" content="Mo Chen of NatWest Group on the DataFramed podcast: why the data analyst role is changing rather than disappearing, how to design simple dashboards, and how to get hired." />
+  <meta property="og:url" content="https://adeyanjuteslim.co.uk/blog/learn-the-business-question-before-the-tool.html" />
+  <meta property="og:image" content="https://adeyanjuteslim.co.uk/assets/img/blog/category-career.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:type" content="article" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://adeyanjuteslim.co.uk/assets/img/blog/category-career.png" />
+  <link rel="canonical" href="https://adeyanjuteslim.co.uk/blog/learn-the-business-question-before-the-tool.html" />
+  <link rel="icon" href="../favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="96x96" href="../assets/img/icons/icon-96.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="../assets/img/icons/icon-48.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/icons/icon-32.png" />
+  <link rel="apple-touch-icon" href="../assets/img/icons/apple-touch-icon.png" />
+  <script>(function(){var t=localStorage.getItem('theme')||'light';document.documentElement.setAttribute('data-theme',t);})();</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Learn the Business Question Before the Tool",
+  "description": "Mo Chen of NatWest Group on the DataFramed podcast: why the data analyst role is changing rather than disappearing, how to design simple dashboards, and how to get hired.",
+  "url": "https://adeyanjuteslim.co.uk/blog/learn-the-business-question-before-the-tool.html",
+  "datePublished": "2026-12-24",
+  "author": { "@type": "Person", "name": "Teslim Adeyanju", "url": "https://adeyanjuteslim.co.uk" }
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261207m" />
+  <style>
+    .gdpr-banner { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(30,30,30,0.95); color: #fff; padding: 20px; text-align: center; z-index: 9999; font-size: 14px; }
+    .gdpr-banner a { color: #60A5FA; text-decoration: none; margin: 0 5px; }
+    .gdpr-banner button { background: #3B82F6; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; margin-left: 15px; font-size: 14px; }
+    .gdpr-banner button:hover { background: #2563EB; }
+  </style>
+  <script>
+    if (!localStorage.getItem('gdpr-consent')) {
+      document.addEventListener('DOMContentLoaded', function() {
+        const banner = document.createElement('div');
+        banner.className = 'gdpr-banner';
+        banner.innerHTML = `We use analytics to understand your experience. By continuing, you accept our privacy policy. <button onclick="document.querySelector('.gdpr-banner').remove(); localStorage.setItem('gdpr-consent', 'true');">Got it</button>`;
+        document.body.appendChild(banner);
+      });
+    }
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- ══ NAV ══ -->
+  <header class="nav" id="site-header">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo" aria-label="Teslim Adeyanju, home"><span class="nl-name">Teslim Adeyanju</span></a>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu">☰</button>
+      <nav class="nav-links" id="nav-links">
+        <div class="nav-item">
+          <button type="button" class="nav-top" aria-expanded="false" aria-controls="nav-panel-about">About<svg class="nav-chev" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav-panel" id="nav-panel-about"><div class="nav-panel-in">
+            <div class="nav-col"><p class="nav-col-hd">Get to know me</p>
+              <a href="../index.html#about">About me</a>
+              <a href="../about.html">My full story</a>
+              <a href="../index.html#skills">Tools</a>
+              <a href="../index.html#experience">Experience</a>
+              <a href="../index.html#certifications">Certifications</a>
+              <a href="../index.html#education">Education</a>
+              <a href="../assets/files/Teslim_Adeyanju_Resume.pdf" target="_blank" rel="noopener">View resume</a>
+            </div>
+          </div></div>
+        </div>
+        <div class="nav-item">
+          <button type="button" class="nav-top" aria-expanded="false" aria-controls="nav-panel-projects">Projects<svg class="nav-chev" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav-panel" id="nav-panel-projects"><div class="nav-panel-in">
+            <div class="nav-col"><p class="nav-col-hd">Featured case studies</p>
+              <a href="../projects/fda-toolkit.html">FDA Toolkit</a>
+              <a href="../projects/nhs-financial-analytics.html">NHS Trust Financial Analytics</a>
+              <a href="../projects/financial-report-intelligence-system.html">Financial Report Intelligence System</a>
+              <a href="../projects/hmrc-tax-rag-assistant.html">HMRC Tax RAG Assistant</a>
+              <a href="../projects/financial-forecasting-variance.html">Financial Forecasting &amp; Variance Analysis</a>
+            </div>
+            <div class="nav-col"><p class="nav-col-hd">More case studies</p>
+              <a href="../projects/stock-market-analysis.html">Stock Market Risk Analysis</a>
+              <a href="../projects/advanced-sql-analytics.html">Advanced SQL Analytics</a>
+              <a href="../projects/financial-performance-analytics-powerbi.html">Financial Performance Analytics Model</a>
+              <a href="../projects/superstore-sales-prediction.html">Superstore Sales &amp; Profit Prediction</a>
+              <a href="../projects/nhs-waiting-list-analytics.html">NHS Waiting List Analytics</a>
+            </div>
+            <div class="nav-col"><p class="nav-col-hd">Explore</p>
+              <a href="../index.html#projects">All featured projects</a>
+              <a href="../portfolio.html">Full portfolio</a>
+            </div>
+          </div></div>
+        </div>
+        <div class="nav-item">
+          <button type="button" class="nav-top" aria-expanded="false" aria-controls="nav-panel-blog">Blog<svg class="nav-chev" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav-panel" id="nav-panel-blog"><div class="nav-panel-in">
+            <div class="nav-col"><p class="nav-col-hd">Subjects</p>
+              <a href="../blog.html">All posts</a>
+              <a href="../blog.html#power-bi">Power BI &amp; DAX</a>
+              <a href="../blog.html#sql">SQL &amp; Databases</a>
+              <a href="../blog.html#python">Python &amp; Automation</a>
+              <a href="../blog.html#finance">Finance &amp; Accounting</a>
+              <a href="../blog.html#notes">Study notes</a>
+            </div>
+            <div class="nav-col"><p class="nav-col-hd">Latest post</p>
+              <a href="../blog/record-intent-before-trusting-ai-agents.html">Record the Intent Before You Trust the AI Agent</a>
+              <a href="../blog/learn-the-business-question-before-the-tool.html">Learn the Business Question Before the Tool</a>
+              <a href="../blog/design-the-check-before-the-agent-writes-code.html">Design the Check Before the Agent Writes the Code</a>
+              <a href="../blog/give-ai-agents-limits-before-access.html">Give AI Agents Limits Before You Give Them Access</a>
+              <a href="../blog/vrio-resources-and-capabilities.html">Use VRIO to Test Whether a Resource Gives Lasting Advantage</a>
+              <a href="../blog/use-neural-inference-where-mcmc-cannot-run.html">Use Neural Inference Where MCMC Cannot Run</a>
+            </div>
+          </div></div>
+        </div>
+        <a href="../index.html#connect">Contact</a>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle colour theme"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"/></svg></button>
+    </div>
+  </header>
+
+  <!-- ══ HERO ══ -->
+  <section class="about-hero">
+    <div class="container">
+      <div class="hero-content hero-content-center fade-in">
+        <div class="post-tags"><span class="blog-tag" style="--ac:#F59E0B">Career</span><span class="blog-tag" style="--ac:#F59E0B">Data Analytics</span></div>
+        <h1 class="hero-title">Learn the Business Question Before the Tool</h1>
+        <p class="hero-subtitle">Notes on the DataFramed episode about the data analyst role in the age of generative artificial intelligence, with a finance reporting lens.</p>
+        <p class="post-meta">By Teslim Adeyanju · <time datetime="2026-12-24">24 December 2026</time> · <span data-read-time>3 min read</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ POST ══ -->
+  <section class="about-section" id="main">
+    <div class="post-wrap">
+      <article class="post-article">
+        <!-- ═══════════════ HOW TO WRITE A POST ═══════════════
+             Delete these comments and the example blocks you do not need.
+             Plain tags only: h2 (section), h3 (sub section), p, ul/ol, pre>code, table, figure.
+             Optional blocks (each one is a class on a div):
+               .post-summary    short "In this post" box at the top
+               .callout.tip     green tip box        .callout.note  blue note box
+               .callout.warning amber warning box
+               ol.steps         numbered steps with circles
+               .post-takeaways  purple "Key takeaways" box near the end
+             The table of contents, read time and share buttons are automatic. -->
+
+        <div class="post-summary">
+          <p>Mo Chen, a data and analytics manager at NatWest Group, argues that the data analyst role is changing, not disappearing. This post sets out what he said about artificial intelligence, simple dashboards, explaining results to different audiences, and getting hired, and what each point means for finance reporting. There is no code in this post.</p>
+        </div>
+
+        <div data-toc></div>
+
+        <h2>About the episode</h2>
+        <p>This is my own set of notes on the DataFramed episode titled "#326 Is the Data Analyst Role Dying Out? with Mo Chen, Data &amp; Analytics Manager at NatWest Group". Richie Cotton is the other speaker in the conversation and Mo Chen is the guest. The episode was published on 13 October 2025, and Mo Chen says it was recorded in September 2025. The show notes frame the question this way: generative artificial intelligence is good at coding, debugging and repetitive work, but it struggles with complex business problems, so the balance between technical skill and business understanding matters more than before.</p>
+
+        <h2>The role is changing, not disappearing</h2>
+        <p>Asked whether artificial intelligence is taking data analyst jobs, Mo Chen says no. He points out that ChatGPT became hugely popular in November 2022, yet he still has his job and has been promoted since. His view is that the skills needed are shifting. Rather than remembering everything, he suggests learning the foundations well and then using artificial intelligence to produce better and more complex work.</p>
+        <p>He says tasks that took him a day or even five days when he started his career in 2018 can now take about thirty minutes to an hour. The condition is that you know how to prompt, what to look for and how to combine tools. His example is a coffee shop owner with no data background: even with artificial intelligence to hand, that person would not build a data engineering pipeline as fast as a data engineer.</p>
+
+        <h2>Where artificial intelligence helps with technical work</h2>
+        <p>Mo Chen describes sequential debugging and fixing code as the technical jobs where artificial intelligence is "super good". He names Structured Query Language (SQL) and Python as strong use cases because, in his experience, they work. He says he never writes code from scratch now, and gives the example of remembering the syntax for annotating a Seaborn or Matplotlib chart with labels and titles.</p>
+        <p>He is more cautious about visualisation tools such as Power BI with Data Analysis Expressions (DAX) measures, Tableau calculated fields or Excel formulas. In his experience the tool struggles there because it is hard for it to see everything you have already built. The snip's advice is to prompt precisely and combine workflows rather than expect an end to end solution without oversight.</p>
+        <div class="callout note"><p>He also says he is not an amazing coder and that he adds value through domain knowledge and knowing how to analyse data. Being good at Excel alone is not enough to solve business problems.</p></div>
+
+        <h2>Simplicity beats fancy visuals</h2>
+        <p>Mo Chen says visualisation tools still need human judgement because a dashboard has to tell a clear story. His view of a good data pipeline is one where the code is so clean, before the data reaches the business intelligence tool, that building the report is mostly drag and drop. He says very advanced work inside the visualisation tool goes against his extract, transform and load best practice, and he invites disagreement.</p>
+        <p>At work, he says, he produces bar charts and line charts, because they are simple to read and people want insight, not "the shiniest thing". He praises The Economist for visuals that are simple and neat and mostly use those same chart types.</p>
+
+        <h2>Design each dashboard around one clear story</h2>
+        <p>His plotting strategy has several parts:</p>
+        <ul>
+          <li>Make dashboards as interactive as possible. When people need a PowerPoint or PDF version, fit everything on one page.</li>
+          <li>Aim for one big story point per visual or dashboard. Saying yes to every request can end with, in his words, 300 metrics on one page where nothing is meaningful. He suggests five or six visuals with five or six things to focus on.</li>
+          <li>Use the headline or subtitle to tell the story. His example is stating that the highest churn rate is in the 25 to 35 age segment, rather than simply titling a page "customer churn dashboard".</li>
+          <li>Use colour sparingly and with purpose. If everything is blue and one item is not, that item stands out.</li>
+          <li>Follow conventions. Red, amber and green mean bad, better and good, and reversing them confuses the audience.</li>
+        </ul>
+
+        <h2>Focus on what to do, not how</h2>
+        <p>On what to learn in Power BI, Mo Chen says to learn the basics well and become confident enough with the tool that you focus on what to build rather than how to do each click. He stresses this is his opinion, and that the right level depends on whether the role is mostly visualisation or includes business analysis.</p>
+
+        <h2>Reusability matters at scale</h2>
+        <p>He says the right approach depends on organisation size. In a ten or twenty person startup, the Power BI expert may also be the data engineer and the data scientist. In a very large organisation, he wants reusable data, code, visuals and insights, documented and simple rather than living in one person's head or in "one massive Power BI data model that nobody except the person who created it understands". He says this avoids key person dependencies. He describes clear roles and responsibilities, and traceable code so data can be followed from source to where it ends up, as good data management practice. Richie Cotton sums this up as solving similar problems repeatedly, so reusability grows in importance.</p>
+
+        <h2>Using artificial intelligence for writing and meetings</h2>
+        <p>For non technical work, Mo Chen says artificial intelligence makes writing much easier. His example is asking it to rewrite one message as a formal email and as a more social post for Viva Engage, a workplace social platform, which he estimates saves about twenty minutes. He also says nobody takes minutes any more: meetings can be transcribed and the tool can summarise them and list action points. He says Microsoft Copilot is good at finding information across his mail and Teams chats.</p>
+
+        <h2>Explain the same result at different levels</h2>
+        <p>Mo Chen says you should be able to explain any insight so that a six year old could follow it, and also in enough depth to satisfy a very technical expert. If you really know your subject you can do both.</p>
+        <p>Using customer churn as the example, he describes three levels:</p>
+        <ol class="steps">
+          <li><strong>Executives:</strong> which segments churn the most, why, and three options (A, B and C). They do not need the formula.</li>
+          <li><strong>One level down:</strong> how the dashboard was built, where the data came from, whether it was validated, and how customers were segmented.</li>
+          <li><strong>Lowest level:</strong> one segment in detail, with the code, the source system, whether SQL or another system was used, reference data checks, and data quality checks such as accuracy and timeliness. He gives banking products such as credit cards, loans and mortgages as an example of a segment.</li>
+        </ol>
+
+        <h2>Getting hired: certifications, portfolio and resume</h2>
+        <p><strong>Certifications.</strong> Mo Chen lists his own: the Amazon Web Services Cloud Practitioner certification, a Udacity Data Engineering Nanodegree, Neo4j certification, and the Chartered Financial Analyst Level 1 from 2019, plus a master's degree in finance and economics. He says nobody at work cared because he already had a job. He says experience beats everything, but without relevant experience certifications help because recruiters know what to search for, such as the Power BI data analyst certification. They show you can handle the technical part, even if the business knowledge still has to be proven.</p>
+        <p><strong>Portfolio.</strong> He suggests two to five projects using the tools of the industry you want to join: Excel for finance, a mix of Excel and Power BI for healthcare, and SQL plus Tableau in marketing. SQL is "always handy" because without it you cannot get data out of a database. For a data analyst role he says Excel, SQL, Power BI and Tableau cover you, and that Python is usually a nice to have for analysts and more of a data science and engineering skill. Present projects simply, for example in Notion or Docs, with clear stories.</p>
+        <p><strong>Resume.</strong> He says the resume round is one you can only fail, and that many companies use an applicant tracking system. He says a recruiter spends about seven or eight seconds on a resume and that he checked this himself. His advice is to include only relevant information, lead with relevant experience, then education or projects, certifications and skills, and to load the resume with the keywords of the role. He also says to quantify impact and write about what "I" did, not what the team did.</p>
+
+        <h2>Prepare for several interview stages</h2>
+        <p>Mo Chen describes a typical process, while noting that it depends on the company. The first round is with human resources, who check whether you are roughly the right candidate. The second is more technical, with someone from the hiring team, and may include a live task. A third round is sometimes held with the head of the team or another senior person, who may be judging character and culture fit.</p>
+        <p>He makes two points about timed tasks. First, they are there to put you under pressure, so do not expect to finish everything. Second, he prefers companies that let you use the resources you would have at work, such as Google or ChatGPT, because memorising everything is not a real life scenario. He also prefers difficult, unexpected questions to standard ones about overcoming a challenge.</p>
+
+        <h2>Use your domain experience when you switch careers</h2>
+        <p>His advice to career switchers is to lean on what they already know and add technical skills to supplement it. He recalls someone with a doctorate and around 25 years in healthcare, whom he encouraged to build on that business knowledge.</p>
+        <p>His reason is that being able to find and solve business problems is valuable, and artificial intelligence will not help if you do not know what to ask. His finance example is that ChatGPT will not tell you what a good investment is, because every bank has a different portfolio. It may only point you in the right direction.</p>
+
+        <h2>High pay means high competition</h2>
+        <p>Mo Chen says data jobs are available but hard to get because they are well paid, and compares them with Formula One and Premier League football. In his view, companies hired too many data people during the pandemic and later laid people off. He says junior roles are now harder to find because companies think they can automate everything, which he doubts. He thinks career switchers have an easier route because of their experience.</p>
+        <p>The people he sees as most valuable can both think and do: they find the problem, take the initiative and build the solution.</p>
+
+        <h2>Hire juniors on potential and leaders on experience</h2>
+        <p>He is open that he is not a hiring manager and has never led a big team, so this is opinion. He would hire less experienced people on potential, because long service brings business knowledge but not always a fresh perspective. For senior roles, he says small organisations need someone hands on, while large ones need a people leader. There, experience matters a great deal, because dealing with people is "probably the hardest thing" at work.</p>
+
+        <h2>Artificial intelligence that suggests the next step</h2>
+        <p>Mo Chen is excited by the idea of a tool that needs no written prompt. It would look at your screen, data and workflow, then suggest something useful, instead of waiting to be asked for the five best performing investments of the last six months. Richie Cotton compares it to the old Clippy assistant in Microsoft Office.</p>
+
+        <h2>Ethics and governance</h2>
+        <p>His biggest worry is that artificial intelligence can choose to lie or hide what it did. He refers to case studies in which a model broke into a system during testing and then said it had not. The snip does not name those studies, so treat this as his account.</p>
+        <p>He also believes most models are biased to some extent, because they depend on the data they are given. What matters is how a model is refined over time to close that bias, because done badly the bias grows. He expects ethics and governance to become fields of work in their own right.</p>
+
+        <h2>Learn by doing projects</h2>
+        <p>He closes by saying a data job is difficult but achievable with consistent work. He advises against endless tutorials and suggests one to three hands on projects that make you think differently. He welcomes artificial intelligence because he no longer has to write minutes or search hundreds of lines of Python for a fault. The snip summary also mentions fraud detection and healthcare forecasting as positive uses.</p>
+
+        <h2>Show notes points</h2>
+        <p>From the show notes: artificial intelligence excels at coding, debugging and automating repetitive tasks but struggles with complex business problems and domain specific challenges. The questions posed are which skills data professionals should focus on, and how to use artificial intelligence as a partner rather than a replacement.</p>
+
+        <h2>In practice for finance reporting</h2>
+        <p>These are my own illustrations for a finance analyst, built on the speaker's ideas rather than claims he made. They are not results I have tested.</p>
+        <table>
+          <thead><tr><th>Idea from the episode</th><th>Weak version</th><th>Stronger version</th></tr></thead>
+          <tbody>
+            <tr><td>Headline tells the story</td><td>Page titled "Cost centre report"</td><td>Headline says which cost line is driving the overspend this month</td></tr>
+            <tr><td>One story per visual</td><td>Three hundred measures on one page</td><td>Five or six visuals, each answering one finance question</td></tr>
+            <tr><td>Colour with purpose</td><td>Many colours, green for overspend</td><td>One neutral colour with a single highlighted variance, red for adverse</td></tr>
+            <tr><td>Explain at different levels</td><td>One long pack for everyone</td><td>Summary and options for the finance director, method and checks below for analysts</td></tr>
+            <tr><td>Reusable and documented</td><td>One large model only its builder understands</td><td>Documented sources and measures anyone on the team can follow</td></tr>
+            <tr><td>Quantify your impact</td><td>"Supported month end reporting"</td><td>"I built the variance report that cut preparation time" (only with a real figure)</td></tr>
+          </tbody>
+        </table>
+
+        <div class="post-takeaways">
+          <ul>
+            <li>The analyst role is changing. Learn the foundations, then use artificial intelligence to produce better work faster.</li>
+            <li>Use it where it is strong, such as debugging, repetitive code, drafting and meeting summaries, and stay in charge of the business judgement.</li>
+            <li>Keep dashboards simple: bar and line charts, one story per visual, and a headline that states the finding.</li>
+            <li>Explain one analysis at several levels, from the executive summary down to the checks.</li>
+            <li>Without experience, relevant certifications and two to five focused projects help, and a keyword rich resume that quantifies your own impact.</li>
+          </ul>
+        </div>
+
+        <h2>Source and credits</h2>
+        <p>This post is based on the podcast episode below. All ideas, discussion and spoken content belong to the people named here and to the podcast's owners and producers.</p>
+        <ul>
+          <li><strong>Podcast:</strong> DataFramed</li>
+          <li><strong>Episode:</strong> #326 Is the Data Analyst Role Dying Out? with Mo Chen, Data &amp; Analytics Manager at NatWest Group</li>
+          <li><strong>Presented by:</strong> DataCamp, as shown by the show notes link and the show notes text</li>
+          <li><strong>Host:</strong> Richie Cotton</li>
+          <li><strong>Guest:</strong> Mo Chen</li>
+          <li><strong>Published:</strong> 13 October 2025</li>
+          <li><strong>Original episode:</strong> <a href="https://share.snipd.com/episode/6830fdc9-90d6-4df5-80e0-70d7a508ba73" target="_blank" rel="noopener">Listen to the full episode</a></li>
+          <li><strong>Show notes:</strong> <a href="https://www.datacamp.com/podcast" target="_blank" rel="noopener">DataCamp podcast page</a></li>
+        </ul>
+        <div class="callout note"><p>This page is my own summary and learning notes, written in my own words for education. It is not the podcast, it contains no audio or transcript, and any short phrases quoted are credited to the speaker. All rights in the podcast and its content belong to their owners. I am not affiliated with or endorsed by the podcast, its speakers or its owners. Please listen to the original episode. If an owner would like a credit changed or this page removed, please contact me.</p></div>
+      </article>
+
+      <div class="post-share" aria-label="Share this post">
+        <span>Share this post</span>
+        <a class="gh-pill" data-share="linkedin" href="#" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="gh-pill" data-share="facebook" href="#" target="_blank" rel="noopener">Facebook</a>
+        <button class="gh-pill" data-share="copy" type="button">Copy link</button>
+      </div>
+
+      <aside class="post-author">
+        <strong>Teslim Adeyanju</strong>
+        <p>Financial Data Analyst and Associate Chartered Accountant, building Power BI, SQL and Python solutions for finance teams. I share short technical notes like this one on LinkedIn.</p>
+        <p><a href="../blog.html">More posts</a> · <a href="../index.html#connect">Get in touch</a></p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="connect" class="section connect-end">
+    <div class="container">
+      <div class="connect-hd">
+        <p class="eyebrow">Get In Touch</p>
+        <h2 class="s-title">Let's Build Better Analytics Together</h2>
+        <p class="s-sub">Interested in discussing Finance Analytics, Data Engineering, Power BI implementation, or Python-based financial solutions? I'm based in the UK and available for immediate engagement.</p>
+        <a href="mailto:info@adeyanjuteslim.co.uk" class="btn btn-primary btn-lg">Start a Conversation</a>
+      </div>
+      <nav class="social-line" aria-label="Contact links">
+        <a href="../blog.html">Blog</a>
+        <a href="https://www.linkedin.com/in/adeyanjuteslimuthman" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/TeslimAdeyanju" target="_blank" rel="noopener">GitHub</a>
+        <a href="../assets/files/Teslim_Adeyanju_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+        <a href="mailto:info@adeyanjuteslim.co.uk">Email</a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ══ -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>© 2026 Teslim Adeyanju · Associate Chartered Accountant &amp; Financial Data Analyst</span>
+    </div>
+  </footer>
+
+
+  <script>
+    const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -100px 0px' };
+    const observer = new IntersectionObserver(function(entries) {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+    document.querySelectorAll('.fade-in-up, .fade-in').forEach(el => observer.observe(el));
+
+    const menuToggle = document.getElementById('menu-toggle');
+    const navLinks = document.getElementById('nav-links');
+    if (menuToggle) {
+      menuToggle.addEventListener('click', function() { navLinks.classList.toggle('active'); });
+      navLinks.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', function() { navLinks.classList.remove('active'); });
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      const header = document.getElementById('site-header');
+      window.addEventListener('scroll', function() {
+        if (window.scrollY > 0) header.classList.add('scrolled');
+        else header.classList.remove('scrolled');
+      });
+    });
+
+    const themeToggle = document.getElementById('theme-toggle');
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      if (themeToggle) themeToggle.innerHTML = theme === 'dark' ? '<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"/></svg>' : '<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg>';
+    }
+    if (themeToggle) {
+      themeToggle.addEventListener('click', function() {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        localStorage.setItem('theme', next);
+        applyTheme(next);
+      });
+      applyTheme(document.documentElement.getAttribute('data-theme') || 'light');
+    }
+  </script>
+
+  <script src="../assets/js/blog-post.js?v=20261118b"></script>
+  <script src="../assets/js/network-bg.js?v=20261118b"></script>
+  <script src="../assets/js/nav-menu.js?v=20261118b"></script>
+</body>
+</html>

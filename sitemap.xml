@@ -14,7 +14,7 @@
   </url>
   <url>
     <loc>https://adeyanjuteslim.co.uk/blog.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -161,14 +161,20 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://adeyanjuteslim.co.uk/blog/design-the-check-before-the-agent-writes-code.html</loc>
-    <lastmod>2026-12-16</lastmod>
+    <loc>https://adeyanjuteslim.co.uk/blog/record-intent-before-trusting-ai-agents.html</loc>
+    <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://adeyanjuteslim.co.uk/blog/record-intent-before-trusting-ai-agents.html</loc>
-    <lastmod>2026-12-23</lastmod>
+    <loc>https://adeyanjuteslim.co.uk/blog/learn-the-business-question-before-the-tool.html</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://adeyanjuteslim.co.uk/blog/design-the-check-before-the-agent-writes-code.html</loc>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

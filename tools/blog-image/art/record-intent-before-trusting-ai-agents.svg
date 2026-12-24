@@ -1,0 +1,10 @@
+<svg viewBox="0 0 560 470" xmlns="http://www.w3.org/2000/svg">
+<rect x="30" y="30" width="500" height="410" rx="20" fill="var(--paper)" />
+<text x="70" y="102" fill="var(--ink)" font-size="38" text-anchor="start">What ran</text>
+<rect x="70" y="126" width="360" height="18" rx="9" fill="var(--mid)" />
+<rect x="70" y="160" width="250" height="18" rx="9" fill="var(--mid)" />
+<rect x="70" y="194" width="310" height="18" rx="9" fill="var(--mid)" />
+<rect x="30" y="244" width="500" height="196" rx="20" fill="var(--ac)" />
+<text x="70" y="316" fill="var(--paper)" font-size="60" text-anchor="start">Why</text>
+<path d="M72 356H450M72 394H330" fill="none" stroke="var(--paper)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

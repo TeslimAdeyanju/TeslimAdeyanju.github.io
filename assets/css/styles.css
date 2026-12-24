@@ -4187,3 +4187,9 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .ap-card .ptags .ptag:not(:last-child)::after { content: "|"; position: absolute; right: -3px; color: var(--gray-300, #cbd2d9); font-weight: 400; }
 .ap-card .ptags .ptag:last-child { margin-right: 0; padding-right: 0; }
 .ap-main { padding-bottom: 36px; }
+
+/* ── Blog: post pictures ── */
+/* Each post has its own drawing (tools/blog-image). Cards without one keep the subject symbol. */
+.bl-pic { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; display: block; }
+.bl-grid:not(.is-list) .bl-cover { aspect-ratio: 1200 / 630; }
+.bl-cover:has(.bl-pic) .bl-tags { display: none; }

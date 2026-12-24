@@ -1,0 +1,25 @@
+<svg viewBox="0 0 560 470" xmlns="http://www.w3.org/2000/svg">
+<rect x="50" y="30" width="460" height="410" rx="22" fill="var(--paper)" />
+<path d="M50 120V52a22 22 0 0 1 22-22H488a22 22 0 0 1 22 22V120z" fill="var(--ink)"/>
+<rect x="82" y="146" width="66" height="54" rx="8" fill="var(--mid)" />
+<rect x="164" y="146" width="66" height="54" rx="8" fill="var(--mid)" />
+<rect x="246" y="146" width="66" height="54" rx="8" fill="var(--mid)" />
+<rect x="328" y="146" width="66" height="54" rx="8" fill="var(--mid)" />
+<rect x="410" y="146" width="66" height="54" rx="8" fill="var(--mid)" />
+<rect x="82" y="216" width="66" height="54" rx="8" fill="var(--mid)" />
+<rect x="164" y="216" width="66" height="54" rx="8" fill="var(--mid)" />
+<rect x="246" y="216" width="66" height="54" rx="8" fill="var(--mid)" />
+<rect x="328" y="216" width="66" height="54" rx="8" fill="var(--mid)" />
+<rect x="410" y="216" width="66" height="54" rx="8" fill="var(--mid)" />
+<rect x="82" y="286" width="66" height="54" rx="8" fill="var(--mid)" />
+<rect x="164" y="286" width="66" height="54" rx="8" fill="var(--mid)" />
+<rect x="246" y="286" width="66" height="54" rx="8" fill="var(--mid)" />
+<rect x="328" y="286" width="66" height="54" rx="8" fill="none" stroke="var(--ac)" stroke-width="6" stroke-dasharray="3 12" stroke-linecap="round"/>
+<text x="361" y="322" fill="var(--ac)" font-size="28" text-anchor="middle">null</text>
+<rect x="410" y="286" width="66" height="54" rx="8" fill="var(--mid)" />
+<rect x="82" y="356" width="66" height="54" rx="8" fill="var(--mid)" />
+<rect x="164" y="356" width="66" height="54" rx="8" fill="var(--mid)" />
+<rect x="246" y="356" width="66" height="54" rx="8" fill="var(--mid)" />
+<rect x="328" y="356" width="66" height="54" rx="8" fill="var(--mid)" />
+<rect x="410" y="356" width="66" height="54" rx="8" fill="var(--mid)" />
+</svg>

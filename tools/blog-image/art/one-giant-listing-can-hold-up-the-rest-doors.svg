@@ -1,0 +1,13 @@
+<svg viewBox="0 0 560 470" xmlns="http://www.w3.org/2000/svg">
+<rect x="14" y="120" width="112" height="240" rx="8" fill="var(--mid)" />
+<circle cx="106" cy="245" r="8" fill="var(--ink)" />
+<rect x="186" y="120" width="112" height="240" rx="8" fill="var(--ac)" />
+<circle cx="278" cy="245" r="8" fill="var(--paper)" />
+<rect x="310" y="120" width="112" height="240" rx="8" fill="var(--ac)" />
+<circle cx="402" cy="245" r="8" fill="var(--paper)" />
+<rect x="434" y="120" width="112" height="240" rx="8" fill="var(--ac)" />
+<circle cx="526" cy="245" r="8" fill="var(--paper)" />
+<path d="M6 364H134M178 364H554" fill="none" stroke="var(--ink)" stroke-width="8" stroke-linecap="round" />
+<text x="70" y="416" fill="var(--ink)" font-size="36" text-anchor="middle">Private</text>
+<text x="366" y="416" fill="var(--ink)" font-size="36" text-anchor="middle">Public</text>
+</svg>

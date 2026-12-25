@@ -1,0 +1,13 @@
+<svg viewBox="0 0 560 470" xmlns="http://www.w3.org/2000/svg">
+<path d="M96 95 L190 235 M96 235 H190 M96 375 L190 235 M400 235 L470 125 M400 235 L470 345" fill="none" stroke="var(--ink)" stroke-width="8" stroke-dasharray="16 12" />
+<path d="M0 60 H70 L104 95 L70 130 H0 Z" fill="var(--mid)" />
+<path d="M0 200 H70 L104 235 L70 270 H0 Z" fill="var(--mid)" />
+<path d="M0 340 H70 L104 375 L70 410 H0 Z" fill="var(--mid)" />
+<path d="M456 90 H526 L560 125 L526 160 H456 Z" fill="var(--mid)" />
+<path d="M456 310 H526 L560 345 L526 380 H456 Z" fill="var(--mid)" />
+<path d="M150 130 H330 L420 235 L330 340 H150 Z" fill="var(--ink)" />
+<rect x="172" y="152" width="150" height="34" fill="var(--mid)" />
+<rect x="172" y="202" width="42" height="116" fill="var(--paper)" />
+<rect x="226" y="202" width="42" height="116" fill="var(--ac)" />
+<rect x="280" y="202" width="42" height="116" fill="var(--paper)" />
+</svg>

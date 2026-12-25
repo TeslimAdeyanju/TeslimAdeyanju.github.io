@@ -34,7 +34,12 @@ def font(w):
 
 FONTS = font(400) + font(600)
 
-def page(slide, number, total, colours):
+# Teslim's signature, the same on every slide, at Teslim's request. The wording is that of
+# the website footer. No email address or phone number.
+SIGNATURE = """<b>Teslim Adeyanju</b><br>
+Associate Chartered Accountant &amp; Financial Data Analyst<br>adeyanjuteslim.co.uk"""
+
+def page(slide, number, colours):
     bg, mid, ac = colours
     art = (BLOG / f"art/{slide['art']}.svg").read_text() if slide.get("art") else ""
     text = f"<p>{html.escape(slide['text'])}</p>" if slide.get("text") else ""
@@ -43,15 +48,16 @@ def page(slide, number, total, colours):
     return f"""<!doctype html><meta charset="utf-8"><style>{FONTS}
 *{{margin:0;box-sizing:border-box}}
 body{{--ink:#0F172A;--paper:#FFFFFF;--mid:{mid};--ac:{ac};width:1080px;height:1920px;background:{bg};color:var(--ink);font-family:G;overflow:hidden}}
-main{{position:absolute;left:130px;top:190px;width:820px;height:1250px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:52px}}
+main{{position:absolute;left:130px;top:190px;width:820px;height:1180px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:52px}}
 h1{{font-size:{104 if number == 1 else 88}px;line-height:1.05;font-weight:600;letter-spacing:-.015em;text-align:center;text-wrap:balance}}
 p{{font-size:{52 if art else 64}px;line-height:1.3;width:100%;text-align:justify;text-align-last:center;text-wrap:pretty}}
 p.short{{text-align:center;text-wrap:balance}}
 svg{{width:820px;height:688px;overflow:visible;font-family:G;font-weight:600}}
 i{{display:block;width:120px;height:12px;background:var(--ac)}}
-footer{{position:absolute;left:0;width:1080px;top:1490px;text-align:center;font-size:34px}}
+footer{{position:absolute;left:0;width:1080px;top:1410px;text-align:center;font-size:32px;line-height:1.35}}
+footer b{{font-size:40px;font-weight:600}}
 </style><main><i></i><h1>{html.escape(slide['title'])}</h1>{text}{art}</main>
-<footer>Teslim Adeyanju, adeyanjuteslim.co.uk &nbsp; {number} of {total}</footer>"""
+<footer>{SIGNATURE}</footer>"""
 
 # Text of one or two lines is centred. Longer text is justified, at the size (up to 12px
 # smaller) that leaves the smallest gaps between words.
@@ -90,7 +96,7 @@ with sync_playwright() as p:
     b = p.chromium.launch()
     pg = b.new_page(viewport={"width": 1080, "height": 1920})
     for n, slide in enumerate(slides, 1):
-        pg.set_content(page(slide, n, len(slides), COLOURS[subject]))
+        pg.set_content(page(slide, n, COLOURS[subject]))
         pg.evaluate("document.fonts.ready")
         pg.evaluate(ALIGN)
         fits = pg.evaluate("(()=>{const m=document.querySelector('main');return m.scrollHeight<=m.clientHeight&&m.firstElementChild.getBoundingClientRect().top>=189})()")

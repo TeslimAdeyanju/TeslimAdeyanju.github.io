@@ -2,5 +2,5 @@
   {"title": "One chart setting can make 4 percent growth look like 400 percent", "text": ["Every number on the chart is still correct.", "Your manager sees the height of the bars before reading a single figure, and walks away with the wrong message."]},
   {"title": "The setting is where your axis starts", "text": "Revenue goes from 96 to 100, a rise of about 4 percent. Start the axis at 95 and the second bar is five times as tall. Start it at zero and the truth shows.", "art": "say-only-what-the-data-shows-axis"},
   {"title": "Fix it before your next report", "points": [["Start every bar at zero", "Check the axis yourself. Do not trust the default."], ["Put the change in words", "Write “up 4 percent” beside the bars."], ["Cover the headline", "Ask a colleague what the chart says. A different answer means it needs fixing."]]},
-  {"title": "There is one time you can break this rule", "text": ["Your chart must meet three conditions first. Would it pass?", "Tap the link in my profile for all three, plus the three questions to ask before you build any chart."]}
+  {"title": "There is one time you can break this rule", "text": ["Your chart must meet three conditions first. Would it pass?", "Tap the link in my profile for all three, plus the three questions to ask before you build any chart.", "Read “Say Only What the Data Shows”"]}
 ]

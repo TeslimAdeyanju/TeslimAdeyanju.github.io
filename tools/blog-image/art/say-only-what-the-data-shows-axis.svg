@@ -1,13 +1,13 @@
 <svg viewBox="0 0 560 470" xmlns="http://www.w3.org/2000/svg">
 <rect x="0" y="0" width="265" height="470" rx="20" fill="var(--paper)" />
 <rect x="295" y="0" width="265" height="470" rx="20" fill="var(--paper)" />
-<rect x="45" y="205" width="70" height="150" fill="var(--ink)" />
+<rect x="45" y="295" width="70" height="60" fill="var(--ink)" />
 <rect x="150" y="55" width="70" height="300" fill="var(--ac)" />
-<rect x="340" y="155" width="70" height="200" fill="var(--ink)" />
+<rect x="340" y="67" width="70" height="288" fill="var(--ink)" />
 <rect x="445" y="55" width="70" height="300" fill="var(--ac)" />
 <path d="M25 355H240M320 355H535" fill="none" stroke="var(--ink)" stroke-width="6" stroke-linecap="round" />
 <g font-size="34" text-anchor="middle" fill="var(--ink)">
-<text x="80" y="192">20</text><text x="185" y="42">30</text><text x="375" y="142">20</text><text x="480" y="42">30</text>
-<text x="132" y="415">Axis starts at 10</text><text x="427" y="415">Axis starts at 0</text>
+<text x="80" y="282">96</text><text x="185" y="42">100</text><text x="375" y="54">96</text><text x="480" y="42">100</text>
+<text x="132" y="415">Axis starts at 95</text><text x="427" y="415">Axis starts at 0</text>
 </g>
 </svg>

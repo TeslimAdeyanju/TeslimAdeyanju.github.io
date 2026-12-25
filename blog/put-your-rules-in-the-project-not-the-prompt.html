@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4DHPYHV2EH"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-4DHPYHV2EH');
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Put Your Rules in the Project, Not the Prompt | Teslim Adeyanju</title>
+  <meta name="description" content="The Real Python Podcast on setting up a Python project so that tools catch an AI agent’s mistakes, refactoring one change at a time, and starting with SQLite." />
+  <meta name="author" content="Teslim Adeyanju" />
+  <meta property="og:title" content="Put Your Rules in the Project, Not the Prompt" />
+  <meta property="og:description" content="The Real Python Podcast on setting up a Python project so that tools catch an AI agent’s mistakes, refactoring one change at a time, and starting with SQLite." />
+  <meta property="og:url" content="https://adeyanjuteslim.co.uk/blog/put-your-rules-in-the-project-not-the-prompt.html" />
+  <meta property="og:image" content="https://adeyanjuteslim.co.uk/assets/img/blog/put-your-rules-in-the-project-not-the-prompt.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:type" content="article" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://adeyanjuteslim.co.uk/assets/img/blog/put-your-rules-in-the-project-not-the-prompt.png" />
+  <link rel="canonical" href="https://adeyanjuteslim.co.uk/blog/put-your-rules-in-the-project-not-the-prompt.html" />
+  <link rel="icon" href="../favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="96x96" href="../assets/img/icons/icon-96.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="../assets/img/icons/icon-48.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/icons/icon-32.png" />
+  <link rel="apple-touch-icon" href="../assets/img/icons/apple-touch-icon.png" />
+  <script>(function(){var t=localStorage.getItem('theme')||'light';document.documentElement.setAttribute('data-theme',t);})();</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Put Your Rules in the Project, Not the Prompt",
+  "description": "The Real Python Podcast on setting up a Python project so that tools catch an AI agent’s mistakes, refactoring one change at a time, and starting with SQLite.",
+  "url": "https://adeyanjuteslim.co.uk/blog/put-your-rules-in-the-project-not-the-prompt.html",
+  "datePublished": "2026-12-25",
+  "author": { "@type": "Person", "name": "Teslim Adeyanju", "url": "https://adeyanjuteslim.co.uk" }
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261224a" />
+  <style>
+    .gdpr-banner { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(30,30,30,0.95); color: #fff; padding: 20px; text-align: center; z-index: 9999; font-size: 14px; }
+    .gdpr-banner a { color: #60A5FA; text-decoration: none; margin: 0 5px; }
+    .gdpr-banner button { background: #3B82F6; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; margin-left: 15px; font-size: 14px; }
+    .gdpr-banner button:hover { background: #2563EB; }
+  </style>
+  <script>
+    if (!localStorage.getItem('gdpr-consent')) {
+      document.addEventListener('DOMContentLoaded', function() {
+        const banner = document.createElement('div');
+        banner.className = 'gdpr-banner';
+        banner.innerHTML = `We use analytics to understand your experience. By continuing, you accept our privacy policy. <button onclick="document.querySelector('.gdpr-banner').remove(); localStorage.setItem('gdpr-consent', 'true');">Got it</button>`;
+        document.body.appendChild(banner);
+      });
+    }
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- ══ NAV ══ -->
+  <header class="nav" id="site-header">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo" aria-label="Teslim Adeyanju, home"><span class="nl-name">Teslim Adeyanju</span></a>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu">☰</button>
+      <nav class="nav-links" id="nav-links">
+        <div class="nav-item">
+          <button type="button" class="nav-top" aria-expanded="false" aria-controls="nav-panel-about">About<svg class="nav-chev" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav-panel" id="nav-panel-about"><div class="nav-panel-in">
+            <div class="nav-col"><p class="nav-col-hd">Get to know me</p>
+              <a href="../index.html#about">About me</a>
+              <a href="../about.html">My full story</a>
+              <a href="../index.html#skills">Tools</a>
+              <a href="../index.html#experience">Experience</a>
+              <a href="../index.html#certifications">Certifications</a>
+              <a href="../index.html#education">Education</a>
+              <a href="../assets/files/Teslim_Adeyanju_Resume.pdf" target="_blank" rel="noopener">View resume</a>
+            </div>
+          </div></div>
+        </div>
+        <div class="nav-item">
+          <button type="button" class="nav-top" aria-expanded="false" aria-controls="nav-panel-projects">Projects<svg class="nav-chev" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav-panel" id="nav-panel-projects"><div class="nav-panel-in">
+            <div class="nav-col"><p class="nav-col-hd">Featured case studies</p>
+              <a href="../projects/fda-toolkit.html">FDA Toolkit</a>
+              <a href="../projects/nhs-financial-analytics.html">NHS Trust Financial Analytics</a>
+              <a href="../projects/financial-report-intelligence-system.html">Financial Report Intelligence System</a>
+              <a href="../projects/hmrc-tax-rag-assistant.html">HMRC Tax RAG Assistant</a>
+              <a href="../projects/financial-forecasting-variance.html">Financial Forecasting &amp; Variance Analysis</a>
+            </div>
+            <div class="nav-col"><p class="nav-col-hd">More case studies</p>
+              <a href="../projects/stock-market-analysis.html">Stock Market Risk Analysis</a>
+              <a href="../projects/advanced-sql-analytics.html">Advanced SQL Analytics</a>
+              <a href="../projects/financial-performance-analytics-powerbi.html">Financial Performance Analytics Model</a>
+              <a href="../projects/superstore-sales-prediction.html">Superstore Sales &amp; Profit Prediction</a>
+              <a href="../projects/nhs-waiting-list-analytics.html">NHS Waiting List Analytics</a>
+            </div>
+            <div class="nav-col"><p class="nav-col-hd">Explore</p>
+              <a href="../index.html#projects">All featured projects</a>
+              <a href="../portfolio.html">Full portfolio</a>
+            </div>
+          </div></div>
+        </div>
+        <div class="nav-item">
+          <button type="button" class="nav-top" aria-expanded="false" aria-controls="nav-panel-blog">Blog<svg class="nav-chev" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav-panel" id="nav-panel-blog"><div class="nav-panel-in">
+            <div class="nav-col"><p class="nav-col-hd">Subjects</p>
+              <a href="../blog.html">All posts</a>
+              <a href="../blog.html#power-bi">Power BI &amp; DAX</a>
+              <a href="../blog.html#sql">SQL &amp; Databases</a>
+              <a href="../blog.html#python">Python &amp; Automation</a>
+              <a href="../blog.html#finance">Finance &amp; Accounting</a>
+              <a href="../blog.html#notes">Study notes</a>
+            </div>
+            <div class="nav-col"><p class="nav-col-hd">Latest post</p>
+              <a href="../blog/put-your-rules-in-the-project-not-the-prompt.html">Put Your Rules in the Project, Not the Prompt</a>
+              <a href="../blog/record-intent-before-trusting-ai-agents.html">Record the Intent Before You Trust the AI Agent</a>
+              <a href="../blog/learn-the-business-question-before-the-tool.html">Learn the Business Question Before the Tool</a>
+              <a href="../blog/design-the-check-before-the-agent-writes-code.html">Design the Check Before the Agent Writes the Code</a>
+              <a href="../blog/give-ai-agents-limits-before-access.html">Give AI Agents Limits Before You Give Them Access</a>
+              <a href="../blog/vrio-resources-and-capabilities.html">Use VRIO to Test Whether a Resource Gives Lasting Advantage</a>
+            </div>
+          </div></div>
+        </div>
+        <a href="../index.html#connect">Contact</a>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle colour theme"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"/></svg></button>
+    </div>
+  </header>
+
+  <!-- ══ HERO ══ -->
+  <section class="about-hero">
+    <div class="container">
+      <div class="hero-content hero-content-center fade-in">
+        <div class="post-tags"><span class="blog-tag" style="--ac:#F59E0B">Python</span><span class="blog-tag" style="--ac:#F59E0B">AI Agents</span></div>
+        <h1 class="hero-title">Put Your Rules in the Project, Not the Prompt</h1>
+        <p class="hero-subtitle">An AI agent can miss a written instruction. Tests and automatic checks are much harder to miss.</p>
+        <p class="post-meta">By Teslim Adeyanju · <time datetime="2026-12-25">25 December 2026</time> · <span data-read-time>3 min read</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ POST ══ -->
+  <section class="about-section" id="main">
+    <div class="post-wrap">
+      <article class="post-article" data-subject="python">
+        <div class="post-summary">
+          <p>A write-up of nine clips from The Real Python Podcast episode "Setting Up Python Projects for Agentic Coding and Refactoring". It covers how to set up a Python project so that an AI agent's mistakes are caught by tools, how to refactor one step at a time, and what else the hosts discussed: goose typing, databases in Django, free threaded Python and faster statistics in Polars. The examples use invoices and tax.</p>
+        </div>
+
+        <div data-toc></div>
+
+        <h2>About the episode</h2>
+        <p>The episode is "Setting Up Python Projects for Agentic Coding and Refactoring" from <strong>The Real Python Podcast</strong>. Christopher Bailey hosts, and Christopher Trudeau joins to go through a batch of articles and projects from the PyCoder's Weekly newsletter. This post follows nine clips from the episode, in order.</p>
+        <p>An AI agent here means an AI tool that can write and change code in your project, not only answer questions. Three short code examples are included. They are my own finance illustrations, not code from the podcast, and they were run on Python 3.13 before publishing.</p>
+
+        <h2>1. A profiling bug that was not in the code</h2>
+        <p>Trudeau has been working on a course about profiling, which means measuring where a program spends its time. Python 3.15 adds a new statistical profiler called Tachyon. As far as Trudeau knows, it is the only profiler that understands asyncio, the standard library's way of running many tasks that take turns.</p>
+        <p>That matters because slow asyncio tasks are often waiting, so an ordinary report may not show them at all. With its async aware option on, Tachyon groups results by task and can show both running and stalled tasks.</p>
+        <p>On a Mac, that option returned nothing. After more than 40 years of coding, Trudeau's first thought was that the fault must be closer to home. The steps that followed are a good model for any odd result:</p>
+        <ol class="steps">
+          <li>Rule out permissions.</li>
+          <li>Try known sample code from a Real Python article.</li>
+          <li>Cut the code down to the simplest possible example.</li>
+          <li>Ask a colleague to run it on Linux, where it worked.</li>
+          <li>Try an older Mac, where it failed in the same way.</li>
+          <li>Only then post to the Python discussion group.</li>
+        </ol>
+        <p>Within a couple of days, one of Tachyon's creators confirmed a known issue on macOS, with a fix due in the next release. Trudeau said that in nearly 20 years of coding in Python, this was the first problem of any sort that had come from the language's own tools.</p>
+
+        <h2>2. Build the guardrails before you use a coding agent</h2>
+        <p>Bailey covered a Real Python tutorial by Isabel Zimmerman on setting up a project for agentic coding. The main point is that a language model takes in instructions as text, so it can miss or misread them. Bailey's question was: what if you put those rules into the structure of the project, as guardrails that cannot be skipped, ignored or misinterpreted?</p>
+        <p>The setup described in the clip has these parts:</p>
+        <table>
+          <thead><tr><th>Part</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td>uv</td><td>Creates the project, with a source folder and a <code>pyproject.toml</code> settings file</td></tr>
+            <tr><td>Ruff</td><td>Checks and formats the code style, including the order of imports</td></tr>
+            <tr><td>mypy</td><td>Checks data types before the code runs</td></tr>
+            <tr><td>pytest and pytest-cov</td><td>Run the tests and show how much of the code they cover</td></tr>
+            <tr><td>pre-commit</td><td>Runs the checks automatically each time you commit to Git</td></tr>
+            <tr><td><code>AGENTS.md</code></td><td>Tells the agent which tools to run, when and why</td></tr>
+            <tr><td><code>.env</code>, listed in <code>.gitignore</code></td><td>Keeps passwords and keys out of the repository</td></tr>
+          </tbody>
+        </table>
+        <p>Here is a small settings file along those lines, for an invented package called ledger:</p>
+<pre><code># pyproject.toml
+
+[project]
+name = "ledger"
+version = "0.1.0"
+requires-python = "&gt;=3.10"
+
+# Style: one line length for everyone
+[tool.ruff]
+line-length = 80
+
+# E and F: common errors. I: import order. C901: function too complex
+[tool.ruff.lint]
+select = ["E", "F", "I", "C901"]
+
+# Types: every function must say what it takes and returns
+[tool.mypy]
+disallow_untyped_defs = true
+
+# Tests: where they live, and show which lines they miss
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "--cov=ledger --cov-report=term-missing"</code></pre>
+
+        <h2>3. Refactor one change at a time</h2>
+        <p>Refactoring means improving how code is written without changing what it does. Bailey paired the first tutorial with a second one from Real Python on refactoring with an AI agent. The order of work is the lesson:</p>
+        <ol class="steps">
+          <li>Profile the program and look for problem areas.</li>
+          <li>Write a refactoring plan.</li>
+          <li>Check that tests pin the current behaviour, so any change in results is noticed.</li>
+          <li>Let the agent apply one refactoring at a time.</li>
+        </ol>
+        <p>The tutorial also separates the "code smells", or warning signs, that people tend to write from those that AI agents tend to write:</p>
+        <table>
+          <thead><tr><th>Often written by people</th><th>Often written by AI agents</th></tr></thead>
+          <tbody>
+            <tr><td>Several levels of nested if statements</td><td>One bloated function that handles everything</td></tr>
+            <tr><td>Dead code that nothing calls</td><td>The same block copied and pasted under a different name</td></tr>
+            <tr><td>Magic numbers and duplicated code</td><td></td></tr>
+          </tbody>
+        </table>
+        <p>Ruff can flag some of this. Bailey mentioned rule C901, which marks functions that are too complex.</p>
+        <p>This is what pinning behaviour can look like for a tax calculation:</p>
+<pre><code># src/ledger/invoice.py
+from decimal import ROUND_HALF_UP, Decimal
+
+
+def gross_amount(net: Decimal, vat_rate: Decimal) -&gt; Decimal:
+    """Add value added tax to a net amount, rounded to the penny."""
+    gross = net * (1 + vat_rate)
+    return gross.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)</code></pre>
+<pre><code># tests/test_invoice.py
+from decimal import Decimal
+
+from ledger.invoice import gross_amount
+
+
+def test_gross_amount_stays_the_same() -&gt; None:
+    # Pin what the code does today, before anyone refactors it
+    assert gross_amount(Decimal("100"), Decimal("0.2")) == Decimal("120")
+    # Half a penny rounds up: 0.03 plus 50 percent is 0.045
+    assert gross_amount(Decimal("0.03"), Decimal("0.5")) == Decimal("0.05")</code></pre>
+        <p>If an agent tidies the function and swaps the rounding rule for <code>ROUND_HALF_EVEN</code>, the second check fails. That was tried for this post, and the test caught it.</p>
+
+        <h2>4. Goose typing sits between ducks and types</h2>
+        <p>Trudeau explained an article by Trey Hunter. Duck typing means Python does not ask what type an object is, only whether it behaves in the right way. The <code>sum</code> function, for example, accepts anything it can loop over, as long as the items can be added.</p>
+        <p>Goose typing is a Python idea that brings type checks into this. You might expect <code>isinstance</code> to say that an object is not iterable unless its class inherits from <code>Iterable</code>. In fact, having an <code>__iter__</code> method is enough, because of how <code>Iterable</code> is defined behind the scenes.</p>
+<pre><code>from collections.abc import Iterable
+
+
+class InvoiceBatch:
+    """A group of invoice amounts. It does not inherit from Iterable."""
+
+    def __init__(self, amounts):
+        self.amounts = amounts
+
+    def __iter__(self):
+        # This one method is what makes the object iterable
+        return iter(self.amounts)
+
+
+batch = InvoiceBatch([120, 80, 50])
+
+# Duck typing: sum only needs __iter__. Prints 250
+print(sum(batch))
+
+# Goose typing: no inheritance needed. Prints True
+print(isinstance(batch, Iterable))</code></pre>
+
+        <h2>5. The same Django feature can depend on the database</h2>
+        <p>Bailey discussed an article comparing how well Django, the web framework, supports each of its official databases: PostgreSQL, SQLite, MariaDB, MySQL and Oracle. Django's object relational mapping lets you work with a database through Python code, but not every feature works on every database.</p>
+        <p>Full text search is the example examined in detail. PostgreSQL is the only one that Django fully supports for it. SQLite could offer a form of it in theory, but Django does not support that. Bailey was clear that the article's feature scores are invented examples, meant to start a discussion about adding a real table to the Django documentation, so they are not repeated here.</p>
+
+        <h2>6. SQLite can be a sensible place to start</h2>
+        <p>Trudeau added that differences go deeper than a yes or no. All five databases support Django's field for JSON, a common text format for data, but with conditions attached. A common trap is to test on SQLite, go live on another database, and find that the code behaves differently.</p>
+        <p>Even so, Trudeau tends to start with SQLite and move on only when a client really needs to scale. The reasons given were:</p>
+        <ul>
+          <li>It is built into Python and is just a file on your computer.</li>
+          <li>Its performance is now very strong. Trudeau described a talk by Michael Kennedy, who moved many live systems from PostgreSQL to SQLite and, as Trudeau reported it, saw some speeds improve by 300 to 400 times.</li>
+          <li>The worry about backing up a single file has eased, because a tool called Litestream can copy each transaction to another location as it happens.</li>
+        </ul>
+
+        <h2>7. Make a hidden slowdown fail loudly</h2>
+        <p>Python has long had a global interpreter lock, which stops some kinds of work from truly running at the same time. Since Python 3.14 you can use a separate build without it, known as free threaded Python. The catch is that loading one extension that is not ready for this turns the lock back on, and it stays on.</p>
+        <p>Python gives only a warning, which is easy to miss in a busy log. Michael Kennedy's library, <code>gilguard</code>, is imported on the first line and turns that warning into an error that stops the program. It can also scan your installed packages and list those that are not compatible.</p>
+
+        <h2>8. Python inside an ordinary web page</h2>
+        <p>Bailey's project choice was Pytml, a tool of about 15 kilobytes that runs Python inside a web page with one script tag. It is built on Pyodide, which brings Python to the browser, and it can load packages. The demo page uses NumPy. Bailey suggested it could suit teaching or sharing small ideas without building a full Flask or Django application, and noted some minor errors in its documentation.</p>
+
+        <h2>9. Statistics that Polars can speed up</h2>
+        <p>Trudeau closed with polars-stats. Polars is a fast library for working with tables of data. When you use SciPy for statistics on Polars data, the results come back as NumPy arrays, so Polars can no longer plan the work efficiently.</p>
+        <p>The polars-stats library rewrites SciPy's probability distributions as Polars expressions. Polars can then see the whole calculation. In the documentation's example, which filters for negative values from a normal distribution, it no longer has to create every value first. Trudeau noted that the underlying Rust code was written with help from AI, but was tested against SciPy.</p>
+
+        <h2>Show notes points</h2>
+        <ul>
+          <li>Show notes: a clear project structure and well configured tools answer questions that an agent would otherwise have to guess.</li>
+          <li>Show notes: the news section covers the release of Polars 2.2, the Python Software Foundation's 2026 fundraiser and the call for proposals for PyCon US 2027.</li>
+        </ul>
+
+        <h2>In practice for finance and data work</h2>
+        <p>These are my own illustrations, built on the ideas in the episode. They are not claims the speakers made.</p>
+        <table>
+          <thead><tr><th>Idea from the episode</th><th>Weak version</th><th>Stronger version</th></tr></thead>
+          <tbody>
+            <tr><td>Rules live in the project</td><td>Asking the agent to "please keep the tax calculation correct"</td><td>A test that fails when the tax calculation changes</td></tr>
+            <tr><td>Pin behaviour first</td><td>Tidying a month end script and hoping the totals match</td><td>Saving last month's totals as a test before changing a line</td></tr>
+            <tr><td>One change at a time</td><td>"Clean up this whole reporting folder"</td><td>"Split this one function, then run the checks"</td></tr>
+            <tr><td>Keep secrets out</td><td>A database password typed into the script</td><td>The password in a <code>.env</code> file that Git ignores</td></tr>
+            <tr><td>Start simple</td><td>Setting up a database server for a small reconciliation</td><td>One SQLite file, with a move planned only if it is outgrown</td></tr>
+          </tbody>
+        </table>
+
+        <div class="post-takeaways">
+          <ul>
+            <li>An AI agent can miss or misread written instructions, so put your rules into tools that check the code.</li>
+            <li>Pin the current behaviour with tests, then let the agent make one change at a time.</li>
+            <li>Reduce an odd result to the smallest example before you decide whose fault it is.</li>
+            <li>Test on the same database you will use live, because features differ.</li>
+            <li>Start with SQLite, and move up when you have a real reason.</li>
+          </ul>
+        </div>
+
+        <h2>Source and credits</h2>
+        <p>This post is based on the podcast episode below. All ideas, discussion and spoken content belong to the people named here and to the podcast's owners and producers.</p>
+        <ul>
+          <li><strong>Podcast:</strong> The Real Python Podcast</li>
+          <li><strong>Episode:</strong> Setting Up Python Projects for Agentic Coding and Refactoring</li>
+          <li><strong>Presented by:</strong> Real Python, as named in the show notes</li>
+          <li><strong>Host:</strong> Christopher Bailey</li>
+          <li><strong>Guest:</strong> Christopher Trudeau</li>
+          <li><strong>Published:</strong> 11 December 2026</li>
+          <li><strong>Original episode:</strong> <a href="https://share.snipd.com/episode/ead38011-02ed-4ada-87e4-d6860cb76616" target="_blank" rel="noopener">Listen to the full episode</a></li>
+          <li><strong>Show notes:</strong> <a href="https://realpython.com/podcasts/rpp/322/" target="_blank" rel="noopener">Episode page on realpython.com</a>, which links to the articles and projects discussed</li>
+        </ul>
+        <div class="callout note"><p>This page is my own summary and learning notes, written in my own words for education. It is not the podcast, it contains no audio or transcript, and any short phrases quoted are credited to the speaker. All rights in the podcast and its content belong to their owners. I am not affiliated with or endorsed by the podcast, its speakers or its owners. Please listen to the original episode. If an owner would like a credit changed or this page removed, please contact me.</p></div>
+      </article>
+
+      <div class="post-share" aria-label="Share this post">
+        <span>Share this post</span>
+        <a class="gh-pill" data-share="linkedin" href="#" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="gh-pill" data-share="facebook" href="#" target="_blank" rel="noopener">Facebook</a>
+        <button class="gh-pill" data-share="copy" type="button">Copy link</button>
+      </div>
+
+      <aside class="post-author">
+        <strong>Teslim Adeyanju</strong>
+        <p>Financial Data Analyst and Associate Chartered Accountant, building Power BI, SQL and Python solutions for finance teams. I share short technical notes like this one on LinkedIn.</p>
+        <p><a href="../blog.html">More posts</a> · <a href="../index.html#connect">Get in touch</a></p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="connect" class="section connect-end">
+    <div class="container">
+      <div class="connect-hd">
+        <p class="eyebrow">Get In Touch</p>
+        <h2 class="s-title">Let's Build Better Analytics Together</h2>
+        <p class="s-sub">Interested in discussing Finance Analytics, Data Engineering, Power BI implementation, or Python-based financial solutions? I'm based in the UK and available for immediate engagement.</p>
+        <a href="mailto:info@adeyanjuteslim.co.uk" class="btn btn-primary btn-lg">Start a Conversation</a>
+      </div>
+      <nav class="social-line" aria-label="Contact links">
+        <a href="../blog.html">Blog</a>
+        <a href="https://www.linkedin.com/in/adeyanjuteslimuthman" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/TeslimAdeyanju" target="_blank" rel="noopener">GitHub</a>
+        <a href="../assets/files/Teslim_Adeyanju_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+        <a href="mailto:info@adeyanjuteslim.co.uk">Email</a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ══ -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>© 2026 Teslim Adeyanju · Associate Chartered Accountant &amp; Financial Data Analyst</span>
+    </div>
+  </footer>
+
+
+  <script>
+    const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -100px 0px' };
+    const observer = new IntersectionObserver(function(entries) {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+    document.querySelectorAll('.fade-in-up, .fade-in').forEach(el => observer.observe(el));
+
+    const menuToggle = document.getElementById('menu-toggle');
+    const navLinks = document.getElementById('nav-links');
+    if (menuToggle) {
+      menuToggle.addEventListener('click', function() { navLinks.classList.toggle('active'); });
+      navLinks.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', function() { navLinks.classList.remove('active'); });
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      const header = document.getElementById('site-header');
+      window.addEventListener('scroll', function() {
+        if (window.scrollY > 0) header.classList.add('scrolled');
+        else header.classList.remove('scrolled');
+      });
+    });
+
+    const themeToggle = document.getElementById('theme-toggle');
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      if (themeToggle) themeToggle.innerHTML = theme === 'dark' ? '<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"/></svg>' : '<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg>';
+    }
+    if (themeToggle) {
+      themeToggle.addEventListener('click', function() {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        localStorage.setItem('theme', next);
+        applyTheme(next);
+      });
+      applyTheme(document.documentElement.getAttribute('data-theme') || 'light');
+    }
+  </script>
+
+  <script src="../assets/js/blog-post.js?v=20261118b"></script>
+  <script src="../assets/js/network-bg.js?v=20261118b"></script>
+  <script src="../assets/js/nav-menu.js?v=20261118b"></script>
+</body>
+</html>

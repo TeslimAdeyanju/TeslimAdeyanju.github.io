@@ -1,0 +1,8 @@
+[
+  {"title": "Would your Python project catch an AI agent’s mistake?", "art": "put-your-rules-in-the-project-not-the-prompt"},
+  {"title": "Written instructions can be missed", "text": "An AI agent reads your rules as text. It can miss one of them, or read it the wrong way."},
+  {"title": "Put the rules in the project", "text": "Let automatic checks run every time you save a version of the code.", "art": "put-your-rules-in-the-project-not-the-prompt-checks"},
+  {"title": "Tidying old code?", "text": "First write tests that record what the code does today. Then let the agent make one change at a time."},
+  {"title": "Start with the simple database", "text": "SQLite keeps a whole database in one file. Christopher Trudeau tends to start there, and moves up only when a client really needs to."},
+  {"title": "Listen to the full episode", "text": "“Setting Up Python Projects for Agentic Coding and Refactoring”, from The Real Python Podcast, with Christopher Bailey and Christopher Trudeau. These are my own notes. All rights belong to the podcast’s owners and speakers, and I am not affiliated with them."}
+]

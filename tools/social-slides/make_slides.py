@@ -5,7 +5,8 @@ Run from the repository root, after the post and its drawing exist:
   python3 tools/social-slides/make_slides.py <slug>
 
 Slide text is tools/social-slides/text/<slug>.json, a list of 2 to 4 slides about the
-post's one key point (4 at most, at Teslim's request), the last one crediting the episode:
+post's one key point (4 at most, at Teslim's request), the last one sending people to the
+website with the shared drawing "website". No podcast details: those are in the post.
   {"title": "...", "text": "...", "art": "<name>"}
 "text" and "art" are optional. "art" is a drawing in tools/blog-image/art/ (without .svg);
 the first slide normally uses the post's own drawing.
@@ -35,6 +36,7 @@ def font(w):
 FONTS = font(400) + font(600)
 
 # The signature at the foot of every slide: only the website address, at Teslim's request.
+# The "website" drawing already shows the address, so that slide has no second one.
 SIGNATURE = "adeyanjuteslim.co.uk"
 
 def page(slide, number, colours):
@@ -54,7 +56,7 @@ svg{{width:820px;height:688px;overflow:visible;font-family:G;font-weight:600}}
 i{{display:block;width:120px;height:12px;background:var(--ac)}}
 footer{{position:absolute;left:0;width:1080px;top:1450px;text-align:center;font-size:42px;font-weight:600}}
 </style><main><i></i><h1>{html.escape(slide['title'])}</h1>{text}{art}</main>
-<footer>{SIGNATURE}</footer>"""
+<footer>{'' if slide.get('art') == 'website' else SIGNATURE}</footer>"""
 
 # Text of one or two lines is centred. Longer text is justified, at the size (up to 12px
 # smaller) that leaves the smallest gaps between words.

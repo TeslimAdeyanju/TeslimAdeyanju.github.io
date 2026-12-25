@@ -10,6 +10,7 @@ post's one key point (4 at most, at Teslim's request), the last one crediting th
 "text" and "art" are optional. "art" is a drawing in tools/blog-image/art/ (without .svg);
 the first slide normally uses the post's own drawing.
 It writes 1080 x 1920 JPG files to assets/img/social/<slug>/1.jpg, 2.jpg and so on.
+Everything is centred and longer text is justified, at Teslim's request.
 JPG, because TikTok does not take PNG. Colours follow the post's subject.
 Needs Python Playwright with Chromium, and Pillow.
 """
@@ -42,14 +43,40 @@ def page(slide, number, total, colours):
     return f"""<!doctype html><meta charset="utf-8"><style>{FONTS}
 *{{margin:0;box-sizing:border-box}}
 body{{--ink:#0F172A;--paper:#FFFFFF;--mid:{mid};--ac:{ac};width:1080px;height:1920px;background:{bg};color:var(--ink);font-family:G;overflow:hidden}}
-main{{position:absolute;left:90px;top:190px;width:820px;height:1250px;display:flex;flex-direction:column;justify-content:center;gap:52px}}
-h1{{font-size:{104 if number == 1 else 88}px;line-height:1.05;font-weight:600;letter-spacing:-.015em;text-wrap:balance}}
-p{{font-size:{52 if art else 64}px;line-height:1.3}}
+main{{position:absolute;left:130px;top:190px;width:820px;height:1250px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:52px}}
+h1{{font-size:{104 if number == 1 else 88}px;line-height:1.05;font-weight:600;letter-spacing:-.015em;text-align:center;text-wrap:balance}}
+p{{font-size:{52 if art else 64}px;line-height:1.3;width:100%;text-align:justify;text-align-last:center;text-wrap:pretty}}
+p.short{{text-align:center;text-wrap:balance}}
 svg{{width:820px;height:688px;overflow:visible;font-family:G;font-weight:600}}
 i{{display:block;width:120px;height:12px;background:var(--ac)}}
-footer{{position:absolute;left:90px;top:1490px;font-size:34px}}
+footer{{position:absolute;left:0;width:1080px;top:1490px;text-align:center;font-size:34px}}
 </style><main><i></i><h1>{html.escape(slide['title'])}</h1>{text}{art}</main>
 <footer>Teslim Adeyanju, adeyanjuteslim.co.uk &nbsp; {number} of {total}</footer>"""
+
+# Text of one or two lines is centred. Longer text is justified, at the size (up to 12px
+# smaller) that leaves the smallest gaps between words.
+ALIGN = """() => document.querySelectorAll('p').forEach(p => {
+  const full = parseFloat(getComputedStyle(p).fontSize), node = p.firstChild;
+  if (p.offsetHeight < 2.5 * 1.3 * full) { p.className = 'short'; return; }
+  p.style.textAlign = p.style.textAlignLast = 'left';
+  let best = [Infinity, full];
+  for (let size = full; size >= full - 12; size--) {
+    p.style.fontSize = size + 'px';
+    const lines = {};  // top of the line: [right edge, spaces]
+    for (const m of node.data.matchAll(/\\S+/g)) {
+      const r = document.createRange();
+      r.setStart(node, m.index); r.setEnd(node, m.index + m[0].length);
+      const b = r.getBoundingClientRect(), k = Math.round(b.top);
+      lines[k] = [b.right, k in lines ? lines[k][1] + 1 : 0];
+    }
+    const right = p.getBoundingClientRect().right;
+    const gaps = Object.values(lines).slice(0, -1).map(([x, n]) => (right - x) / Math.max(n, 1) / size);
+    const worst = Math.max(...gaps);
+    if (worst < best[0] - 0.02) best = [worst, size];
+  }
+  p.style.fontSize = best[1] + 'px';
+  p.style.textAlign = p.style.textAlignLast = '';
+})"""
 
 slug = sys.argv[1]
 subject = re.search(r'data-subject="([a-z-]+)"', pathlib.Path(f"blog/{slug}.html").read_text()).group(1)
@@ -65,6 +92,7 @@ with sync_playwright() as p:
     for n, slide in enumerate(slides, 1):
         pg.set_content(page(slide, n, len(slides), COLOURS[subject]))
         pg.evaluate("document.fonts.ready")
+        pg.evaluate(ALIGN)
         fits = pg.evaluate("(()=>{const m=document.querySelector('main');return m.scrollHeight<=m.clientHeight&&m.firstElementChild.getBoundingClientRect().top>=189})()")
         assert fits, f"slide {n}: too much text"
         png = out / f"{n}.png"

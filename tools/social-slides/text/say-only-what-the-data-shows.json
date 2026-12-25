@@ -1,6 +1,6 @@
 [
   {"title": "20 to 30 is not double. So why does the chart say it is?", "art": "say-only-what-the-data-shows"},
-  {"title": "Same numbers, two pictures", "art": "say-only-what-the-data-shows-axis"},
-  {"title": "Start every bar chart at zero", "text": "People judge the height of a bar in an instant, so a cut axis makes a small change look big."},
+  {"title": "Same numbers, two pictures", "art": "say-only-what-the-data-shows-axis", "text": "20 to 30 is a rise of 50 percent. Start the axis at 10 and it looks like 100 percent."},
+  {"title": "Start every bar chart at zero", "text": "People read the height of a bar before they read the axis. If a small change really matters, use another chart type and label the cut in words."},
   {"title": "Read the full notes", "text": "Including the one case where cutting the axis can be fair.", "art": "website"}
 ]

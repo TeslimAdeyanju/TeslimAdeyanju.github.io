@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4DHPYHV2EH"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-4DHPYHV2EH');
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Check an AI Confidence Score Before You Trust It | Teslim Adeyanju</title>
+  <meta name="description" content="Francesco Gadaleta on the Data Science at Home podcast: why a model’s confidence score is usually written, not measured, and how to build one you can check." />
+  <meta name="author" content="Teslim Adeyanju" />
+  <meta property="og:title" content="Check an AI Confidence Score Before You Trust It" />
+  <meta property="og:description" content="Francesco Gadaleta on the Data Science at Home podcast: why a model’s confidence score is usually written, not measured, and how to build one you can check." />
+  <meta property="og:url" content="https://adeyanjuteslim.co.uk/blog/check-ai-confidence-before-you-trust-it.html" />
+  <meta property="og:image" content="https://adeyanjuteslim.co.uk/assets/img/blog/check-ai-confidence-before-you-trust-it.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:type" content="article" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://adeyanjuteslim.co.uk/assets/img/blog/check-ai-confidence-before-you-trust-it.png" />
+  <link rel="canonical" href="https://adeyanjuteslim.co.uk/blog/check-ai-confidence-before-you-trust-it.html" />
+  <link rel="icon" href="../favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="96x96" href="../assets/img/icons/icon-96.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="../assets/img/icons/icon-48.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/icons/icon-32.png" />
+  <link rel="apple-touch-icon" href="../assets/img/icons/apple-touch-icon.png" />
+  <script>(function(){var t=localStorage.getItem('theme')||'light';document.documentElement.setAttribute('data-theme',t);})();</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Check an AI Confidence Score Before You Trust It",
+  "description": "Francesco Gadaleta on the Data Science at Home podcast: why a model’s confidence score is usually written, not measured, and how to build one you can check.",
+  "url": "https://adeyanjuteslim.co.uk/blog/check-ai-confidence-before-you-trust-it.html",
+  "datePublished": "2026-12-25",
+  "author": { "@type": "Person", "name": "Teslim Adeyanju", "url": "https://adeyanjuteslim.co.uk" }
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261224a" />
+  <style>
+    .gdpr-banner { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(30,30,30,0.95); color: #fff; padding: 20px; text-align: center; z-index: 9999; font-size: 14px; }
+    .gdpr-banner a { color: #60A5FA; text-decoration: none; margin: 0 5px; }
+    .gdpr-banner button { background: #3B82F6; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; margin-left: 15px; font-size: 14px; }
+    .gdpr-banner button:hover { background: #2563EB; }
+  </style>
+  <script>
+    if (!localStorage.getItem('gdpr-consent')) {
+      document.addEventListener('DOMContentLoaded', function() {
+        const banner = document.createElement('div');
+        banner.className = 'gdpr-banner';
+        banner.innerHTML = `We use analytics to understand your experience. By continuing, you accept our privacy policy. <button onclick="document.querySelector('.gdpr-banner').remove(); localStorage.setItem('gdpr-consent', 'true');">Got it</button>`;
+        document.body.appendChild(banner);
+      });
+    }
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- ══ NAV ══ -->
+  <header class="nav" id="site-header">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo" aria-label="Teslim Adeyanju, home"><span class="nl-name">Teslim Adeyanju</span></a>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu">☰</button>
+      <nav class="nav-links" id="nav-links">
+        <div class="nav-item">
+          <button type="button" class="nav-top" aria-expanded="false" aria-controls="nav-panel-about">About<svg class="nav-chev" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav-panel" id="nav-panel-about"><div class="nav-panel-in">
+            <div class="nav-col"><p class="nav-col-hd">Get to know me</p>
+              <a href="../index.html#about">About me</a>
+              <a href="../about.html">My full story</a>
+              <a href="../index.html#skills">Tools</a>
+              <a href="../index.html#experience">Experience</a>
+              <a href="../index.html#certifications">Certifications</a>
+              <a href="../index.html#education">Education</a>
+              <a href="../assets/files/Teslim_Adeyanju_Resume.pdf" target="_blank" rel="noopener">View resume</a>
+            </div>
+          </div></div>
+        </div>
+        <div class="nav-item">
+          <button type="button" class="nav-top" aria-expanded="false" aria-controls="nav-panel-projects">Projects<svg class="nav-chev" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav-panel" id="nav-panel-projects"><div class="nav-panel-in">
+            <div class="nav-col"><p class="nav-col-hd">Featured case studies</p>
+              <a href="../projects/fda-toolkit.html">FDA Toolkit</a>
+              <a href="../projects/nhs-financial-analytics.html">NHS Trust Financial Analytics</a>
+              <a href="../projects/financial-report-intelligence-system.html">Financial Report Intelligence System</a>
+              <a href="../projects/hmrc-tax-rag-assistant.html">HMRC Tax RAG Assistant</a>
+              <a href="../projects/financial-forecasting-variance.html">Financial Forecasting &amp; Variance Analysis</a>
+            </div>
+            <div class="nav-col"><p class="nav-col-hd">More case studies</p>
+              <a href="../projects/stock-market-analysis.html">Stock Market Risk Analysis</a>
+              <a href="../projects/advanced-sql-analytics.html">Advanced SQL Analytics</a>
+              <a href="../projects/financial-performance-analytics-powerbi.html">Financial Performance Analytics Model</a>
+              <a href="../projects/superstore-sales-prediction.html">Superstore Sales &amp; Profit Prediction</a>
+              <a href="../projects/nhs-waiting-list-analytics.html">NHS Waiting List Analytics</a>
+            </div>
+            <div class="nav-col"><p class="nav-col-hd">Explore</p>
+              <a href="../index.html#projects">All featured projects</a>
+              <a href="../portfolio.html">Full portfolio</a>
+            </div>
+          </div></div>
+        </div>
+        <div class="nav-item">
+          <button type="button" class="nav-top" aria-expanded="false" aria-controls="nav-panel-blog">Blog<svg class="nav-chev" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav-panel" id="nav-panel-blog"><div class="nav-panel-in">
+            <div class="nav-col"><p class="nav-col-hd">Subjects</p>
+              <a href="../blog.html">All posts</a>
+              <a href="../blog.html#power-bi">Power BI &amp; DAX</a>
+              <a href="../blog.html#sql">SQL &amp; Databases</a>
+              <a href="../blog.html#python">Python &amp; Automation</a>
+              <a href="../blog.html#finance">Finance &amp; Accounting</a>
+              <a href="../blog.html#notes">Study notes</a>
+            </div>
+            <div class="nav-col"><p class="nav-col-hd">Latest post</p>
+              <a href="../blog/check-ai-confidence-before-you-trust-it.html">Check an AI Confidence Score Before You Trust It</a>
+              <a href="../blog/say-only-what-the-data-shows.html">Say Only What the Data Shows</a>
+              <a href="../blog/put-your-rules-in-the-project-not-the-prompt.html">Put Your Rules in the Project, Not the Prompt</a>
+              <a href="../blog/record-intent-before-trusting-ai-agents.html">Record the Intent Before You Trust the AI Agent</a>
+              <a href="../blog/learn-the-business-question-before-the-tool.html">Learn the Business Question Before the Tool</a>
+              <a href="../blog/design-the-check-before-the-agent-writes-code.html">Design the Check Before the Agent Writes the Code</a>
+            </div>
+          </div></div>
+        </div>
+        <a href="../index.html#connect">Contact</a>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle colour theme"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"/></svg></button>
+    </div>
+  </header>
+
+  <!-- ══ HERO ══ -->
+  <section class="about-hero">
+    <div class="container">
+      <div class="hero-content hero-content-center fade-in">
+        <div class="post-tags"><span class="blog-tag" style="--ac:#F59E0B">Python</span><span class="blog-tag" style="--ac:#F59E0B">AI</span></div>
+        <h1 class="hero-title">Check an AI Confidence Score Before You Trust It</h1>
+        <p class="hero-subtitle">Why a language model’s confidence score is usually written, not measured, and how to build one from evidence, with a finance example.</p>
+        <p class="post-meta">By Teslim Adeyanju · <time datetime="2026-12-25">25 December 2026</time> · <span data-read-time>3 min read</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ POST ══ -->
+  <section class="about-section" id="main">
+    <div class="post-wrap">
+      <article class="post-article" data-subject="python">
+        <div class="post-summary">
+          <p>Ask a language model how sure it is and it may answer "0.85". Francesco Gadaleta explains why that number is usually written, not measured, and how to build a confidence score that has been checked against real results. This post sets out his argument step by step, then adds a short Python example and a table for finance work, both my own.</p>
+        </div>
+
+        <div data-toc></div>
+
+        <h2>About the episode</h2>
+        <p>These are my own notes on "Your LLM's confidence score is made up (Ep. 324)" from <strong>Data Science at Home</strong>, published on 27 November 2026. Francesco Gadaleta presents the episode, and he is the only speaker in the parts I saved. LLM stands for large language model, the kind of system behind tools such as ChatGPT.</p>
+        <p><strong>Show notes:</strong> the notes sum the episode up in one line. When a model says "0.85" it is writing a likely next token, not reading a gauge, so a score you can trust has to be built outside the model from observable signals, a base rate and a track record checked against real outcomes.</p>
+
+        <h2>A precise number can be pure theatre</h2>
+        <p>Gadaleta opens with an experiment. He says the capital of Australia is Canberra, and that he is 92 percent sure. Not 91 and not 93. It sounds scientific, as if he had a gauge in his head. Then he admits he made the number up, because 92 sounds like something a knowledgeable person would say.</p>
+        <p>He says millions of people ask language models to do exactly this every day, then put the number in a dashboard and make business decisions from it. His phrase for such a number is that it is "a costume", not a measurement.</p>
+
+        <h2>Where a real confidence figure comes from</h2>
+        <p>His comparison is a weather forecaster who is 70 percent confident that it will rain tomorrow. That figure comes from information, and there are two kinds:</p>
+        <ul>
+          <li><strong>What can be measured now:</strong> air pressure, humidity, wind and the clouds on the radar.</li>
+          <li><strong>What happened before:</strong> years of records showing how often it rained after days that looked like this one.</li>
+        </ul>
+        <p>Turning that information into a confidence figure is, in theory, a calculation and not an opinion. Two forecasters with the same information who both calculate correctly must reach the same number. If they disagree, he sees only two reasons: they have different information, or at least one of them did the sums badly.</p>
+        <p>Now take a day two weeks away. There is no radar and there are no clouds to look at, only the past. If it rains on 30 percent of days in this season, the honest answer is 30 percent, which he calls boring but correct. As the day gets closer, the number may move, because new information arrives. He points out that updating in this way is very common in Bayesian statistics, the branch of statistics that revises a belief as evidence comes in.</p>
+
+        <h2>Check the score over many cases, not one</h2>
+        <p>One day proves nothing. If the forecaster says 70 percent and it rains, she may look right, but rain would also have been possible had she said 10 percent. You have to collect every day on which she said 70 percent and count how often it rained:</p>
+        <table>
+          <thead><tr><th>She said</th><th>It rained on</th><th>What it means</th></tr></thead>
+          <tbody>
+            <tr><td>70 percent</td><td>About 70 percent of those days</td><td>She is calibrated: her numbers match what happens</td></tr>
+            <tr><td>70 percent</td><td>40 percent of those days</td><td>She is overconfident</td></tr>
+            <tr><td>70 percent</td><td>90 percent of those days</td><td>She is underconfident</td></tr>
+          </tbody>
+        </table>
+
+        <h2>A score can match reality and still be useless</h2>
+        <p>Calibration alone is not enough. Gadaleta describes a lazy forecaster who ignores the sky and says 30 percent every single day, because 30 percent is the seasonal average. Over the year it does rain on about 30 percent of those days, so he is perfectly calibrated. He is also completely useless, because his number never says anything about tomorrow.</p>
+        <p>He compares this to the person at the bar who tells you that markets go up and down. It is true, and it gives you no information.</p>
+        <p>A good forecaster is calibrated too, but her numbers spread out. Many days sit near 10 percent and many near 90 percent, because she is using what she can see in the sky. So there are two questions to ask of any score: does it match the results, and does it change when the evidence changes?</p>
+
+        <h2>Without a notebook, nobody knows who is good</h2>
+        <p>Somebody has to write down every forecast and what actually happened. Without that record, he says, there is no way to know whether anyone is any good. He asks listeners to write down the two things a reliable confidence number needs:</p>
+        <ol class="steps">
+          <li>It reflects how much information the prediction is based on.</li>
+          <li>It is checked against what actually happened on the same kind of question.</li>
+        </ol>
+
+        <h2>Why the model's own number fails both tests</h2>
+        <p>A language model writes one piece at a time. Each piece, called a token, is a word or part of a word, chosen on the basis of everything that came before it. Gadaleta describes it as a very sophisticated autocomplete.</p>
+        <p>When you ask how confident it is, it usually writes 0.85 in the same way that it writes any other word, because 0.85 is a plausible way to continue the conversation. He offers two comparisons. One is a cheap bathroom scale with a sticker that says 72 kilograms: clearly printed, and measuring nothing. The other is an actor improvising the part of a doctor, who says "95" when asked how sure he is. The actor is not lying. The number is a line in a play.</p>
+        <p>Against the two tests, the result is:</p>
+        <ul>
+          <li><strong>Does it reflect the information?</strong> Most of the time, no. It continues the text and does not summarise any evidence.</li>
+          <li><strong>Has it been checked against reality?</strong> No. The model learned what confidence looks like in writing. It did not learn to make its scores match its accuracy.</li>
+        </ul>
+        <div class="callout note"><p><strong>The exception he gives:</strong> a model may be using a separate tool that calculates the number, and only reporting the result. He says most do not.</p></div>
+
+        <h2>Three experiments that move the number</h2>
+        <p>He describes three ways to see the problem for yourself. The figures are his illustrations, not test results.</p>
+        <ol class="steps">
+          <li><strong>Ask again.</strong> The same question might give 0.85 the first time and 0.7 the second. The evidence is identical, so a real rule would give an identical answer.</li>
+          <li><strong>Change the wording.</strong> Swap "how confident are you" for "are you sure" and the number usually moves. He compares it to a friend who is certain about the restaurant until you ask "are you sure?". That is social pressure, not new information.</li>
+          <li><strong>Look at the text before the number.</strong> If the model has just written "this is clearly the correct answer", a high score is the natural thing to write next. It is like a student who ends a confident essay by saying they are 98 percent sure it is right.</li>
+        </ol>
+        <p>In each case the number follows the words and not the evidence.</p>
+
+        <h2>Build the score outside the model in five steps</h2>
+        <p>His answer is to do what the forecaster does. The model still writes the reply, but the confidence comes from a rule that you build and keep checking. His example is a customer support agent that searches a help centre and drafts replies, where doubtful replies should reach a person before they reach the customer.</p>
+        <ol class="steps">
+          <li><strong>Choose the information.</strong> List what you can observe without asking the model how it feels. Did the search find an article, and how many? Has the agent answered this type of question before? If you ask twice, do the two replies agree?</li>
+          <li><strong>Start with the past.</strong> If a person has checked 200 past replies and 150 were correct, every new reply starts at 75 percent.</li>
+          <li><strong>Write everything down.</strong> For each reply, save the information, the confidence your rule gave and what happened. Decide what counts as correct, such as a reviewer approving it or the customer not having to ask again.</li>
+          <li><strong>Update the rule from the record.</strong> Group past replies by their information and see how often each group was right. In his example, replies with a matching article and two agreeing answers were right 95 percent of the time, so the next one like that gets about 95 percent. Replies with no matching article were right 40 percent of the time, so they get 40 percent.</li>
+          <li><strong>Keep checking.</strong> Every week or so, compare each confidence level with how often those replies were correct. If the 90 percent replies are right only 70 percent of the time, you were overconfident, and the new records show you how to fix it.</li>
+        </ol>
+        <p>The groups are tiny at first, so the rule starts out rough and becomes sharper as the record grows. The benefit is that the same information gives the same confidence every time, however the question is worded.</p>
+
+        <h2>Let the model write and the system measure</h2>
+        <p>Gadaleta is not against these models. He calls them spectacular at producing fluent, useful language: drafting, summarising, translating, explaining, writing code and turning a messy request into something structured. What they are not is a measuring instrument. Asking one for a probability is like asking the world's best storyteller to also be an auditor.</p>
+        <p>He divides the work in three:</p>
+        <ul>
+          <li><strong>The model</strong> handles the language: it reads the document, extracts the fields and proposes the answer.</li>
+          <li><strong>The system around it</strong> does the measuring: it counts the evidence, checks agreement, compares with past outcomes and records what happened.</li>
+          <li><strong>People</strong> do the judging where being wrong is expensive.</li>
+        </ul>
+        <p>The question he keeps returning to is what it costs to be wrong. If the answer is not much, let the agent do the job. If the answer is a lawsuit, the rule built from real records decides who looks at it.</p>
+
+        <h2>A small Python example for invoice coding</h2>
+        <p>This example is mine and is not from the episode. Imagine a model that suggests a ledger code for each supplier invoice. The score comes from a log of checked suggestions, not from the model. The ten rows are invented, and the code uses only standard Python. The results shown in the comments come from running it on those rows.</p>
+<pre><code>from collections import defaultdict
+
+# Each past suggestion: (supplier seen before, two runs agreed, code was correct)
+# These ten rows are invented for the example
+log = [
+    (True,  True,  True), (True,  True,  True), (True,  True,  True),
+    (True,  True,  True), (True,  True,  False),
+    (False, False, True), (False, False, False), (False, False, False),
+    (False, False, True), (False, False, False),
+]
+
+# Step two: the base rate is the share of all past suggestions that were correct
+base_rate = sum(correct for _, _, correct in log) / len(log)
+
+# Step four: group past suggestions by the signals we can observe
+groups = defaultdict(list)
+for supplier_seen, runs_agree, correct in log:
+    groups[(supplier_seen, runs_agree)].append(correct)
+
+def confidence(supplier_seen, runs_agree):
+    """Return the past accuracy of similar suggestions, or the base rate if there are none."""
+    past = groups.get((supplier_seen, runs_agree))
+    return sum(past) / len(past) if past else base_rate
+
+print(confidence(True, True))    # known supplier, runs agree: 0.8
+print(confidence(False, False))  # new supplier, runs disagree: 0.4
+print(confidence(True, False))   # nothing similar yet, so the base rate: 0.6</code></pre>
+        <div class="callout warning"><p>Ten rows are far too few to rely on. The example shows the method only. A real log needs many more checked cases before the groups mean anything.</p></div>
+
+        <h2>In practice for finance work</h2>
+        <p>These are my own illustrations for a finance analyst, built on the speaker's ideas. They are not claims he made or results I have tested.</p>
+        <table>
+          <thead><tr><th>Idea from the episode</th><th>Weak version</th><th>Stronger version</th></tr></thead>
+          <tbody>
+            <tr><td>Observable signals</td><td>Asking the model how sure it is about a ledger code</td><td>Checking whether the supplier is known, the purchase order matches and two runs agree</td></tr>
+            <tr><td>Base rate</td><td>Treating every new suggestion as 95 percent certain</td><td>Starting from the share of past suggestions that a reviewer accepted</td></tr>
+            <tr><td>The notebook</td><td>Correcting a wrong code in the ledger and moving on</td><td>Logging the suggestion, the score and the final code</td></tr>
+            <tr><td>Regular checks</td><td>Showing an average confidence figure on a dashboard</td><td>Showing the score beside the actual accuracy for each confidence level</td></tr>
+            <tr><td>Cost of being wrong</td><td>One approval limit for everything</td><td>Small, routine invoices go through; large or unusual ones go to a person</td></tr>
+          </tbody>
+        </table>
+
+        <div class="post-takeaways">
+          <ul>
+            <li>A confidence score written by a language model is usually a likely next word, not a measurement.</li>
+            <li>If the score moves when only the wording changes, it is not following the evidence.</li>
+            <li>Build the score from signals you can observe, a base rate and a log of real outcomes.</li>
+            <li>Check two things: that the score matches the results, and that it changes when the evidence changes.</li>
+            <li>Send a case to a person according to what it would cost to be wrong.</li>
+          </ul>
+        </div>
+
+        <h2>Source and credits</h2>
+        <p>This post is based on the podcast episode below. All ideas, discussion and spoken content belong to the person named here and to the podcast's owners and producers.</p>
+        <ul>
+          <li><strong>Podcast:</strong> Data Science at Home</li>
+          <li><strong>Episode:</strong> Your LLM's confidence score is made up (Ep. 324)</li>
+          <li><strong>Owner and producer:</strong> not named in the show notes I have</li>
+          <li><strong>Host:</strong> Francesco Gadaleta</li>
+          <li><strong>Published:</strong> 27 November 2026</li>
+          <li><strong>Original episode:</strong> <a href="https://share.snipd.com/episode/9290fb0d-741d-43ea-b57e-54d4c7b2e7d1" target="_blank" rel="noopener">Listen to the full episode</a></li>
+          <li><strong>Show notes:</strong> <a href="https://datascienceathome.podbean.com/e/your-llms-confidence-score-is-made-up-ep-324/" target="_blank" rel="noopener">Episode page on datascienceathome.podbean.com</a></li>
+        </ul>
+        <div class="callout note"><p>This page is my own summary and learning notes, written in my own words for education. It is not the podcast, it contains no audio or transcript, and any short phrases quoted are credited to the speaker. All rights in the podcast and its content belong to their owners. I am not affiliated with or endorsed by the podcast, its speakers or its owners. Please listen to the original episode. If an owner would like a credit changed or this page removed, please contact me.</p></div>
+      </article>
+
+      <div class="post-share" aria-label="Share this post">
+        <span>Share this post</span>
+        <a class="gh-pill" data-share="linkedin" href="#" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="gh-pill" data-share="facebook" href="#" target="_blank" rel="noopener">Facebook</a>
+        <button class="gh-pill" data-share="copy" type="button">Copy link</button>
+      </div>
+
+      <aside class="post-author">
+        <strong>Teslim Adeyanju</strong>
+        <p>Financial Data Analyst and Associate Chartered Accountant, building Power BI, SQL and Python solutions for finance teams. I share short technical notes like this one on LinkedIn.</p>
+        <p><a href="../blog.html">More posts</a> · <a href="../index.html#connect">Get in touch</a></p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="connect" class="section connect-end">
+    <div class="container">
+      <div class="connect-hd">
+        <p class="eyebrow">Get In Touch</p>
+        <h2 class="s-title">Let's Build Better Analytics Together</h2>
+        <p class="s-sub">Interested in discussing Finance Analytics, Data Engineering, Power BI implementation, or Python-based financial solutions? I'm based in the UK and available for immediate engagement.</p>
+        <a href="mailto:info@adeyanjuteslim.co.uk" class="btn btn-primary btn-lg">Start a Conversation</a>
+      </div>
+      <nav class="social-line" aria-label="Contact links">
+        <a href="../blog.html">Blog</a>
+        <a href="https://www.linkedin.com/in/adeyanjuteslimuthman" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/TeslimAdeyanju" target="_blank" rel="noopener">GitHub</a>
+        <a href="../assets/files/Teslim_Adeyanju_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+        <a href="mailto:info@adeyanjuteslim.co.uk">Email</a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ══ -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>© 2026 Teslim Adeyanju · Associate Chartered Accountant &amp; Financial Data Analyst</span>
+    </div>
+  </footer>
+
+
+  <script>
+    const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -100px 0px' };
+    const observer = new IntersectionObserver(function(entries) {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+    document.querySelectorAll('.fade-in-up, .fade-in').forEach(el => observer.observe(el));
+
+    const menuToggle = document.getElementById('menu-toggle');
+    const navLinks = document.getElementById('nav-links');
+    if (menuToggle) {
+      menuToggle.addEventListener('click', function() { navLinks.classList.toggle('active'); });
+      navLinks.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', function() { navLinks.classList.remove('active'); });
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      const header = document.getElementById('site-header');
+      window.addEventListener('scroll', function() {
+        if (window.scrollY > 0) header.classList.add('scrolled');
+        else header.classList.remove('scrolled');
+      });
+    });
+
+    const themeToggle = document.getElementById('theme-toggle');
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      if (themeToggle) themeToggle.innerHTML = theme === 'dark' ? '<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"/></svg>' : '<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg>';
+    }
+    if (themeToggle) {
+      themeToggle.addEventListener('click', function() {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        localStorage.setItem('theme', next);
+        applyTheme(next);
+      });
+      applyTheme(document.documentElement.getAttribute('data-theme') || 'light');
+    }
+  </script>
+
+  <script src="../assets/js/blog-post.js?v=20261118b"></script>
+  <script src="../assets/js/network-bg.js?v=20261118b"></script>
+  <script src="../assets/js/nav-menu.js?v=20261118b"></script>
+</body>
+</html>

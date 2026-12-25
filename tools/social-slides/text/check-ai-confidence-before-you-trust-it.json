@@ -1,0 +1,6 @@
+[
+  {"title": "Your AI tool says it is 85 percent sure, but nothing measured that", "text": ["A language model usually writes its confidence score the way it writes any other word: it picks a likely next one.", "That number can still end up on your dashboard."]},
+  {"title": "The number follows the words, not the evidence", "text": ["Ask the same question twice and you might get 0.85, then 0.7. No fact has changed.", "Swap “How confident are you?” for “Are you sure?” and the score usually moves again."]},
+  {"title": "Build a score you can check", "points": [["Start from the record", "If 150 of 200 checked answers were right, begin at 75 percent."], ["Use evidence you can see", "Was a source found? Do two attempts give the same answer?"], ["Compare it every week", "If the 90 percent answers are right 70 percent of the time, the score is too confident."]]},
+  {"title": "A score can match the results and still be useless", "text": ["It can be right on average all year and tell you nothing about the next answer. How?", "My blog post explains it, plus the five steps for building your own score."], "points": [["Read More:", "Check an AI Confidence Score Before You Trust It"], ["On my blog", "Tap the link in my profile."]]}
+]

@@ -13,10 +13,10 @@
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NHS Waiting List Analytics — Case Study | Teslim Adeyanju</title>
-  <meta name="description" content="An analysis of NHS England Referral to Treatment statistics, testing whether falling waiting lists always mean better access to treatment." />
+  <meta name="description" content="An analysis of NHS England Referral to Treatment statistics, testing whether a falling waiting list means more people are being treated." />
   <meta name="author" content="Teslim Adeyanju" />
   <meta property="og:title" content="NHS Waiting List Analytics — Case Study" />
-  <meta property="og:description" content="An analysis of NHS England Referral to Treatment statistics, testing whether falling waiting lists always mean better access to treatment." />
+  <meta property="og:description" content="An analysis of NHS England Referral to Treatment statistics, testing whether a falling waiting list means more people are being treated." />
   <meta property="og:url" content="https://adeyanjuteslim.co.uk/projects/nhs-waiting-list-analytics.html" />
   <meta property="og:image" content="https://adeyanjuteslim.co.uk/assets/img/og-card.png" />
   <meta property="og:type" content="article" />
@@ -33,7 +33,7 @@
   "@context": "https://schema.org",
   "@type": "SoftwareSourceCode",
   "name": "NHS Waiting List Analytics",
-  "description": "An analysis of NHS England Referral to Treatment statistics, testing whether falling waiting lists always mean better access to treatment.",
+  "description": "An analysis of NHS England Referral to Treatment statistics, testing whether a falling waiting list means more people are being treated.",
   "url": "https://adeyanjuteslim.co.uk/projects/nhs-waiting-list-analytics.html",
   "codeRepository": "https://github.com/TeslimAdeyanju/NHS-Waiting-List-Analytics",
   "author": {
@@ -123,11 +123,11 @@
             </div>
             <div class="nav-col"><p class="nav-col-hd">Latest post</p>
               <a href="../blog/say-only-what-the-data-shows.html">Say Only What the Data Shows</a>
+              <a href="../blog/put-your-rules-in-the-project-not-the-prompt.html">Put Your Rules in the Project, Not the Prompt</a>
               <a href="../blog/record-intent-before-trusting-ai-agents.html">Record the Intent Before You Trust the AI Agent</a>
               <a href="../blog/learn-the-business-question-before-the-tool.html">Learn the Business Question Before the Tool</a>
               <a href="../blog/design-the-check-before-the-agent-writes-code.html">Design the Check Before the Agent Writes the Code</a>
               <a href="../blog/give-ai-agents-limits-before-access.html">Give AI Agents Limits Before You Give Them Access</a>
-              <a href="../blog/vrio-resources-and-capabilities.html">Use VRIO to Test Whether a Resource Gives Lasting Advantage</a>
             </div>
           </div></div>
         </div>
@@ -142,7 +142,7 @@
     <div class="container">
       <div class="hero-content hero-content-center fade-in">
         <h1 class="hero-title">NHS Waiting List Analytics</h1>
-        <p class="hero-subtitle">An analysis of NHS England Referral to Treatment statistics, testing whether falling waiting lists always mean better access to treatment</p>
+        <p class="hero-subtitle">An analysis of NHS England Referral to Treatment statistics, testing whether a falling waiting list means more people are being treated</p>
         <a href="https://github.com/TeslimAdeyanju/NHS-Waiting-List-Analytics" target="_blank" rel="noopener" class="gh-pill"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg><span>GitHub</span></a>
       </div>
     </div>
@@ -166,8 +166,8 @@
     <div class="container">
       <div class="content-block fade-in-up" style="text-align: center;">
         <h2 class="section-heading">Overview</h2>
-        <p>A falling waiting list looks like progress, but the total alone can hide what is happening to demand and access. This project analyses NHS England Referral to Treatment statistics to ask whether changes in waiting lists come from treatment capacity or from changes in the number of patients starting treatment pathways.</p>
-        <p>Python scripts turn the published Excel files into standard datasets, a MySQL dimensional model and Databricks SQL workflows support trend and trust level comparison, and the repository includes Power BI measures and a dashboard design. The figures below are approximate and come from the project's own analysis, which the repository says has not been recalculated independently. The Power BI dashboard is still awaiting publication.</p>
+        <p>A falling waiting list looks like progress, but the total alone can hide what is happening to demand and access. I used NHS England Referral to Treatment statistics from April 2019 to March 2025 to ask whether the list falls because more patients are treated, or because fewer start a treatment pathway.</p>
+        <p>The answer depends on the period. In early COVID-19 the list fell because new pathways dropped even more than treatments did. In 2024/25 it fell while both rose, with treatments rising faster. I rolled the list forward like a control account, and every month of data loaded agrees to NHS England's published totals. The data shows what happened, not why. A Power BI report is designed but not built yet.</p>
       </div>
     </div>
   </section>
@@ -180,20 +180,20 @@
       </div>
       <div class="impact-grid">
         <div class="impact-card fade-in-up" style="--delay: 0.1s">
-          <div class="impact-metric">7.5M</div>
-          <div class="impact-desc">Patients waiting in financial year 2024/25, up from about 4.4 million before COVID-19</div>
+          <div class="impact-metric">7.42M</div>
+          <div class="impact-desc">Pathways waiting in March 2025, down from a peak of 7.75 million in August 2023 and up from 4.42 million in February 2020</div>
         </div>
         <div class="impact-card fade-in-up" style="--delay: 0.2s">
-          <div class="impact-metric">3.2M</div>
-          <div class="impact-desc">Patients waiting in the early COVID-19 period, when new treatment pathways fell sharply</div>
+          <div class="impact-metric">&minus;53%</div>
+          <div class="impact-desc">New pathways a month from March to May 2020, against the ten months before. Completed treatments fell by 44%</div>
         </div>
         <div class="impact-card fade-in-up" style="--delay: 0.3s">
-          <div class="impact-metric">300,000+</div>
-          <div class="impact-desc">Patients waiting over 52 weeks in 2024/25, from fewer than 2,000 before COVID-19</div>
+          <div class="impact-metric">+4.0%</div>
+          <div class="impact-desc">Completed treatments in 2024/25 against 2023/24. New pathways rose by 2.0%, and the list fell</div>
         </div>
         <div class="impact-card fade-in-up" style="--delay: 0.4s">
-          <div class="impact-metric">38%</div>
-          <div class="impact-desc">Pathways breaching the 18 week standard in 2024/25, from about 16% before COVID-19</div>
+          <div class="impact-metric">180,243</div>
+          <div class="impact-desc">Pathways waiting over 52 weeks in March 2025, down from 436,127 in March 2021</div>
         </div>
       </div>
     </div>
@@ -208,7 +208,7 @@
       <div class="tech-grid">
         <div class="tech-col">
           <h3 class="tech-cat">Data Engineering</h3>
-          <p>Python scripts that extract and standardise the NHS England Referral to Treatment Excel publications</p>
+          <p>Python scripts that standardise the NHS England Excel files and stop if a month does not agree to the published totals</p>
         </div>
         <div class="tech-col">
           <h3 class="tech-cat">Dimensional Modelling and SQL</h3>
@@ -220,7 +220,7 @@
         </div>
         <div class="tech-col">
           <h3 class="tech-cat">Power BI</h3>
-          <p>Measures and a dashboard design covering national trends, long waits, regional performance and trust comparison</p>
+          <p>DAX measures and a page design for national trends, long waits, regions and trusts. The report is not built yet</p>
         </div>
       </div>
     </div>
@@ -231,7 +231,7 @@
     <div class="container">
       <div class="content-block block-center fade-in-up" style="text-align: center; max-width: 720px;">
         <h2 class="section-heading">Project README</h2>
-        <p>The research question: are changes in NHS waiting lists driven by treatment capacity, or by changes in the number of patients starting treatment pathways? The full analysis is below.</p>
+        <p>The research question: when the NHS waiting list falls, is it because more patients are being treated, or because fewer are starting a pathway? The full analysis is below.</p>
       </div>
       <div class="readme-box">
         <div class="readme-content" data-readme-repo="TeslimAdeyanju/NHS-Waiting-List-Analytics" data-readme-branch="main" data-readme-autoload></div>
@@ -244,7 +244,7 @@
     <div class="container">
       <div class="cta-block fade-in-up">
         <h2>Explore the Code</h2>
-        <p>The pipeline, SQL, Databricks notebooks and full project documentation are on GitHub.</p>
+        <p>The pipeline, SQL, notebook and full project documentation are on GitHub.</p>
         <nav class="cb-row" aria-label="Project links">
           <a class="cb-cell" href="https://github.com/TeslimAdeyanju/NHS-Waiting-List-Analytics" target="_blank" rel="noopener"><span class="cb-k">Source code</span><span class="cb-v"><svg class="cb-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>GitHub</span></a>
           <a class="cb-cell" href="../portfolio.html"><span class="cb-k">More work</span><span class="cb-v">Full portfolio</span></a>

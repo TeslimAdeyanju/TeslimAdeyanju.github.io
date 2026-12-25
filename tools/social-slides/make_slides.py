@@ -34,10 +34,8 @@ def font(w):
 
 FONTS = font(400) + font(600)
 
-# Teslim's signature, the same on every slide, at Teslim's request. The wording is that of
-# the website footer. No email address or phone number.
-SIGNATURE = """<b>Teslim Adeyanju</b><br>
-Associate Chartered Accountant &amp; Financial Data Analyst<br>adeyanjuteslim.co.uk"""
+# The signature at the foot of every slide: only the website address, at Teslim's request.
+SIGNATURE = "adeyanjuteslim.co.uk"
 
 def page(slide, number, colours):
     bg, mid, ac = colours
@@ -54,8 +52,7 @@ p{{font-size:{52 if art else 64}px;line-height:1.3;width:100%;text-align:justify
 p.short{{text-align:center;text-wrap:balance}}
 svg{{width:820px;height:688px;overflow:visible;font-family:G;font-weight:600}}
 i{{display:block;width:120px;height:12px;background:var(--ac)}}
-footer{{position:absolute;left:0;width:1080px;top:1410px;text-align:center;font-size:32px;line-height:1.35}}
-footer b{{font-size:40px;font-weight:600}}
+footer{{position:absolute;left:0;width:1080px;top:1450px;text-align:center;font-size:42px;font-weight:600}}
 </style><main><i></i><h1>{html.escape(slide['title'])}</h1>{text}{art}</main>
 <footer>{SIGNATURE}</footer>"""
 

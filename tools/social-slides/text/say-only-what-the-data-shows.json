@@ -1,6 +1,6 @@
 [
-  {"title": "20 to 30 is not double. So why does the chart say it is?", "art": "say-only-what-the-data-shows"},
-  {"title": "Same numbers, two pictures", "art": "say-only-what-the-data-shows-axis", "text": "20 to 30 is a rise of 50 percent. Start the axis at 10 and it looks like 100 percent."},
-  {"title": "Start every bar chart at zero", "text": "People read the height of a bar before they read the axis. If a small change really matters, use another chart type and label the cut in words."},
-  {"title": "Read the full notes", "text": "Including the one case where cutting the axis can be fair.", "art": "website"}
+  {"title": "20 to 30 is not double. So why does the chart say it is?", "text": ["Because the axis does not start at zero.", "People read the height of a bar in an instant, before they read the numbers. Cut the axis and a small change looks like a big one, even when every figure on the chart is correct."]},
+  {"title": "Same numbers, two pictures", "text": "20 to 30 is a rise of 50 percent. Start the axis at 10 and the second bar is twice as tall, so it looks like 100 percent.", "art": "say-only-what-the-data-shows-axis"},
+  {"title": "Check these before you share a chart", "points": [["Start at zero", "Every bar chart, every time."], ["Match the headline to the data", "“Revenue is declining” is a finding. “We need a new sales programme” is not in the chart."], ["Test it on a colleague", "Cover the headline and ask what the chart says."]]},
+  {"title": "When is a cut axis fair?", "text": ["When a tiny difference really matters, such as 99.94 against 99.95 percent uptime. Even then, do not use bars, and say in words that the axis is cut.", "Read the full notes on my website for tables or graphs, where to put context, and how to say “I do not know”."]}
 ]

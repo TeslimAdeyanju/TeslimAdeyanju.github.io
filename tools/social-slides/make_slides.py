@@ -6,10 +6,11 @@ Run from the repository root, after the post and its drawing exist:
 
 Slide text is tools/social-slides/text/<slug>.json, a list of 2 to 4 slides about the
 post's one key point (4 at most, at Teslim's request), the last one sending people to the
-website with the shared drawing "website". No podcast details: those are in the post.
-  {"title": "...", "text": "...", "art": "<name>"}
-"text" and "art" are optional. "art" is a drawing in tools/blog-image/art/ (without .svg);
-the first slide normally uses the post's own drawing.
+website. No podcast details: those are in the post.
+  {"title": "...", "text": "...", "points": [["Lead", "detail"], ...], "art": "<name>"}
+All but "title" are optional. "text" can also be a list of paragraphs. The slides are mainly
+written information, at Teslim's request: use at most one small drawing in the whole set, and
+only where it explains the fact. "art" is a drawing in tools/blog-image/art/ (without .svg).
 It writes 1080 x 1920 JPG files to assets/img/social/<slug>/1.jpg, 2.jpg and so on.
 Everything is centred and longer text is justified, at Teslim's request.
 JPG, because TikTok does not take PNG. Colours follow the post's subject.
@@ -36,27 +37,35 @@ def font(w):
 FONTS = font(400) + font(600)
 
 # The signature at the foot of every slide: only the website address, at Teslim's request.
-# The "website" drawing already shows the address, so that slide has no second one.
 SIGNATURE = "adeyanjuteslim.co.uk"
 
 def page(slide, number, colours):
     bg, mid, ac = colours
     art = (BLOG / f"art/{slide['art']}.svg").read_text() if slide.get("art") else ""
-    text = f"<p>{html.escape(slide['text'])}</p>" if slide.get("text") else ""
+    paragraphs = slide.get("text", [])
+    if isinstance(paragraphs, str):
+        paragraphs = [paragraphs]
+    text = "".join(f"<p>{html.escape(t)}</p>" for t in paragraphs)
+    # Each point is a bold lead with its detail under it, separated by hairlines
+    points = "".join(f"<section><h2>{html.escape(a)}</h2><p>{html.escape(b)}</p></section>"
+                     for a, b in slide.get("points", []))
     # TikTok covers the right edge and the bottom of the screen with its own buttons and
     # caption, so the content box keeps clear of both
     return f"""<!doctype html><meta charset="utf-8"><style>{FONTS}
 *{{margin:0;box-sizing:border-box}}
 body{{--ink:#0F172A;--paper:#FFFFFF;--mid:{mid};--ac:{ac};width:1080px;height:1920px;background:{bg};color:var(--ink);font-family:G;overflow:hidden}}
-main{{position:absolute;left:130px;top:190px;width:820px;height:1180px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:52px}}
-h1{{font-size:{104 if number == 1 else 88}px;line-height:1.05;font-weight:600;letter-spacing:-.015em;text-align:center;text-wrap:balance}}
-p{{font-size:{52 if art else 64}px;line-height:1.3;width:100%;text-align:justify;text-align-last:center;text-wrap:pretty}}
+main{{position:absolute;left:130px;top:190px;width:820px;height:1180px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:44px}}
+h1{{font-size:{100 if number == 1 else 84}px;line-height:1.05;font-weight:600;letter-spacing:-.015em;text-align:center;text-wrap:balance}}
+p{{font-size:{50 if art or points else 58}px;line-height:1.3;width:100%;text-align:justify;text-align-last:center;text-wrap:pretty}}
 p.short{{text-align:center;text-wrap:balance}}
-svg{{width:820px;height:688px;overflow:visible;font-family:G;font-weight:600}}
+section{{width:100%;border-top:3px solid var(--mid);padding-top:26px}}
+section+section{{margin-top:-8px}}
+h2{{font-size:56px;line-height:1.15;font-weight:600;color:var(--ac);text-align:center;margin-bottom:8px}}
+svg{{width:540px;height:453px;flex:none;overflow:visible;font-family:G;font-weight:600}}
 i{{display:block;width:120px;height:12px;background:var(--ac)}}
 footer{{position:absolute;left:0;width:1080px;top:1450px;text-align:center;font-size:42px;font-weight:600}}
-</style><main><i></i><h1>{html.escape(slide['title'])}</h1>{text}{art}</main>
-<footer>{'' if slide.get('art') == 'website' else SIGNATURE}</footer>"""
+</style><main><i></i><h1>{html.escape(slide['title'])}</h1>{text}{points}{art}</main>
+<footer>{SIGNATURE}</footer>"""
 
 # Text of one or two lines is centred. Longer text is justified, at the size (up to 12px
 # smaller) that leaves the smallest gaps between words.

@@ -3552,12 +3552,6 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .proj-featured .proj-impact { font-size: 1rem; }
 }
 
-/* ── More projects card: tags fill each row evenly on phones ── */
-@media (max-width: 700px) {
-  .proj-more .ptags { display: flex; flex-wrap: wrap; gap: 8px; }
-  .proj-more .ptags .ptag { flex: 1 1 auto; text-align: center; margin: 0; }
-}
-
 /* ── Contact cards: full handle text on small screens ── */
 .social-card .sc-handle { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
 @media (max-width: 480px) {
@@ -4150,10 +4144,12 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .bs-title { font-weight: 400; }
 
 /* ── Homepage project cards: one line of plain tags separated by | ── */
-.proj-card:not(.proj-more) .ptags { display: flex; flex-wrap: wrap; gap: 4px 0; align-items: center; }
-.proj-card:not(.proj-more) .ptags .ptag { background: none !important; padding: 0 10px 0 0; margin-right: 10px; border-radius: 0; font-size: .8rem; line-height: 1.4; position: relative; white-space: nowrap; }
-.proj-card:not(.proj-more) .ptags .ptag:not(:last-child)::after { content: "|"; position: absolute; right: -3px; color: var(--gray-300, #cbd2d9); font-weight: 400; }
-.proj-card:not(.proj-more) .ptags .ptag:last-child { margin-right: 0; padding-right: 0; }
+.proj-card .ptags { display: flex; flex-wrap: wrap; gap: 4px 0; align-items: center; }
+.proj-card .ptags .ptag { background: none !important; padding: 0 10px 0 0; margin-right: 10px; border-radius: 0; font-size: .8rem; line-height: 1.4; position: relative; white-space: nowrap; }
+/* The separator sits before each tag, so overflow hides it when a tag starts a new line */
+.proj-card .ptags { overflow: hidden; }
+.proj-card .ptags .ptag:not(:first-child)::before { content: "|"; position: absolute; right: calc(100% + 7px); color: var(--gray-300, #cbd2d9); font-weight: 400; }
+.proj-card .ptags .ptag:last-child { margin-right: 0; padding-right: 0; }
 
 /* ── Project pages: Key Results, smaller and black ── */
 .impact-metric { font-size: clamp(1.1rem, 1vw + .8rem, 1.35rem); font-weight: 700; color: #0B1220; margin-bottom: 4px; line-height: 1.25; white-space: normal; overflow-wrap: anywhere; }

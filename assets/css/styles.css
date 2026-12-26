@@ -1541,7 +1541,7 @@ a:hover { text-decoration: none; }
 /* All projects expand */
 /* "More projects" card: same box as the selected projects, spanning the full row, links to the Portfolio */
 .proj-more {
-  grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; gap: 24px;
+  grid-column: 1 / -1; flex-direction: column; align-items: center; gap: 18px; text-align: center;
   text-decoration: none; color: inherit;
 }
 .proj-more, .proj-more:hover, .proj-more:focus, .proj-more:active, .proj-more:visited,
@@ -1552,13 +1552,6 @@ a:hover { text-decoration: none; }
 .pm-kicker { margin: 0; font-size: .78rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--blue); }
 .pm-title { margin: 0; font-size: 1.25rem; line-height: 1.3; color: var(--dark); }
 .proj-more .ptags { margin-top: 2px; }
-.pm-btn {
-  flex: none; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 24px;
-  font-size: .92rem; font-weight: 700; color: var(--blue); background: color-mix(in srgb, var(--blue) 10%, var(--white));
-  border: 1px solid color-mix(in srgb, var(--blue) 35%, transparent); border-radius: 10px;
-  transition: background-color .2s, color .2s, border-color .2s;
-}
-.proj-more:hover .pm-btn { background: var(--blue); color: #fff; border-color: var(--blue); }
 .proj-more:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
 @keyframes pmPulse {
   0%, 70%, 100% { box-shadow: 0 0 0 0 rgba(59,130,246,0); }
@@ -1567,13 +1560,6 @@ a:hover { text-decoration: none; }
 }
 [data-theme="dark"] .pm-title { color: #F1F5F9; }
 [data-theme="dark"] .pm-kicker { color: #93C5FD; }
-[data-theme="dark"] .pm-btn { color: #93C5FD; background: rgba(59,130,246,.15); border-color: rgba(147,197,253,.35); }
-[data-theme="dark"] .proj-more:hover .pm-btn { color: #fff; background: #3B82F6; }
-@media (max-width: 700px) {
-  .proj-more { flex-direction: column; align-items: stretch; gap: 18px; }
-  .pm-btn { width: 100%; }
-}
-@media (prefers-reduced-motion: reduce) { .pm-btn { animation: none; } }
 
 /* ── Study grid 8 ────────────────────────────────────────────── */
 .study-grid-8 {
@@ -4150,6 +4136,19 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .proj-card .ptags { overflow: hidden; }
 .proj-card .ptags .ptag:not(:first-child)::before { content: "|"; position: absolute; right: calc(100% + 7px); color: var(--gray-300, #cbd2d9); font-weight: 400; }
 .proj-card .ptags .ptag:last-child { margin-right: 0; padding-right: 0; }
+
+/* ── More projects card: centred, with the same GitHub pill as the project cards ── */
+.proj-more .ptags { justify-content: center; }
+.proj-more .proj-desc { text-align: center; text-wrap: balance; }
+.proj-more:hover .gh-pill { color: #24292F; border-color: #24292F; }
+[data-theme="dark"] .proj-more:hover .gh-pill { color: #fff; border-color: #94A3B8; }
+@media (max-width: 520px) {
+  /* Two centred rows: three tags, then two. The fourth tag starts row two, so it drops its separator */
+  .proj-more .ptags { width: 100%; max-width: 290px; margin-inline: auto; }
+  .proj-more .ptags .ptag:nth-child(3) { margin-right: 0; padding-right: 0; }
+  .proj-more .ptags .ptag:nth-child(4)::before { content: none; }
+}
+@media (max-width: 340px) { .proj-more .ptags .ptag { font-size: .75rem; } }
 
 /* ── Project pages: Key Results, smaller and black ── */
 .impact-metric { font-size: clamp(1.1rem, 1vw + .8rem, 1.35rem); font-weight: 700; color: #0B1220; margin-bottom: 4px; line-height: 1.25; white-space: normal; overflow-wrap: anywhere; }

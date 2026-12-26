@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4DHPYHV2EH"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-4DHPYHV2EH');
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Define Risk Before You Call Cash Safe | Teslim Adeyanju</title>
+  <meta name="description" content="Notes from The Art of Investing podcast on why cash and bonds can be riskier than shares over 30 years, with the figures checked and a short Python example." />
+  <meta name="author" content="Teslim Adeyanju" />
+  <meta property="og:title" content="Define Risk Before You Call Cash Safe" />
+  <meta property="og:description" content="Notes from The Art of Investing podcast on why cash and bonds can be riskier than shares over 30 years, with the figures checked and a short Python example." />
+  <meta property="og:url" content="https://adeyanjuteslim.co.uk/blog/define-risk-before-you-call-cash-safe.html" />
+  <meta property="og:image" content="https://adeyanjuteslim.co.uk/assets/img/blog/define-risk-before-you-call-cash-safe.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:type" content="article" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://adeyanjuteslim.co.uk/assets/img/blog/define-risk-before-you-call-cash-safe.png" />
+  <link rel="canonical" href="https://adeyanjuteslim.co.uk/blog/define-risk-before-you-call-cash-safe.html" />
+  <link rel="icon" href="../favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="96x96" href="../assets/img/icons/icon-96.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="../assets/img/icons/icon-48.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/icons/icon-32.png" />
+  <link rel="apple-touch-icon" href="../assets/img/icons/apple-touch-icon.png" />
+  <script>(function(){var t=localStorage.getItem('theme')||'light';document.documentElement.setAttribute('data-theme',t);})();</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Define Risk Before You Call Cash Safe",
+  "description": "Notes from The Art of Investing podcast on why cash and bonds can be riskier than shares over 30 years, with the figures checked and a short Python example.",
+  "url": "https://adeyanjuteslim.co.uk/blog/define-risk-before-you-call-cash-safe.html",
+  "datePublished": "2026-12-26",
+  "author": { "@type": "Person", "name": "Teslim Adeyanju", "url": "https://adeyanjuteslim.co.uk" }
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261224a" />
+  <style>
+    .gdpr-banner { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(30,30,30,0.95); color: #fff; padding: 20px; text-align: center; z-index: 9999; font-size: 14px; }
+    .gdpr-banner a { color: #60A5FA; text-decoration: none; margin: 0 5px; }
+    .gdpr-banner button { background: #3B82F6; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; margin-left: 15px; font-size: 14px; }
+    .gdpr-banner button:hover { background: #2563EB; }
+  </style>
+  <script>
+    if (!localStorage.getItem('gdpr-consent')) {
+      document.addEventListener('DOMContentLoaded', function() {
+        const banner = document.createElement('div');
+        banner.className = 'gdpr-banner';
+        banner.innerHTML = `We use analytics to understand your experience. By continuing, you accept our privacy policy. <button onclick="document.querySelector('.gdpr-banner').remove(); localStorage.setItem('gdpr-consent', 'true');">Got it</button>`;
+        document.body.appendChild(banner);
+      });
+    }
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- ══ NAV ══ -->
+  <header class="nav" id="site-header">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo" aria-label="Teslim Adeyanju, home"><span class="nl-name">Teslim Adeyanju</span></a>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu">☰</button>
+      <nav class="nav-links" id="nav-links">
+        <div class="nav-item">
+          <button type="button" class="nav-top" aria-expanded="false" aria-controls="nav-panel-about">About<svg class="nav-chev" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav-panel" id="nav-panel-about"><div class="nav-panel-in">
+            <div class="nav-col"><p class="nav-col-hd">Get to know me</p>
+              <a href="../index.html#about">About me</a>
+              <a href="../about.html">My full story</a>
+              <a href="https://coreinsightadvisory.co.uk/" target="_blank" rel="noopener">CoreInsight</a>
+              <a href="../index.html#skills">Tools</a>
+              <a href="../index.html#experience">Experience</a>
+              <a href="../index.html#certifications">Certifications</a>
+              <a href="../index.html#education">Education</a>
+              <a href="../assets/files/Teslim_Adeyanju_Resume.pdf" target="_blank" rel="noopener">View resume</a>
+            </div>
+          </div></div>
+        </div>
+        <div class="nav-item">
+          <button type="button" class="nav-top" aria-expanded="false" aria-controls="nav-panel-projects">Projects<svg class="nav-chev" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav-panel" id="nav-panel-projects"><div class="nav-panel-in">
+            <div class="nav-col"><p class="nav-col-hd">Featured case studies</p>
+              <a href="../projects/fda-toolkit.html">FDA Toolkit</a>
+              <a href="../projects/nhs-financial-analytics.html">NHS Trust Financial Analytics</a>
+              <a href="../projects/financial-report-intelligence-system.html">Financial Report Intelligence System</a>
+              <a href="../projects/hmrc-tax-rag-assistant.html">HMRC Tax RAG Assistant</a>
+              <a href="../projects/financial-forecasting-variance.html">Financial Forecasting &amp; Variance Analysis</a>
+            </div>
+            <div class="nav-col"><p class="nav-col-hd">More case studies</p>
+              <a href="../projects/stock-market-analysis.html">Stock Market Risk Analysis</a>
+              <a href="../projects/advanced-sql-analytics.html">Advanced SQL Analytics</a>
+              <a href="../projects/financial-performance-analytics-powerbi.html">Financial Performance Analytics Model</a>
+              <a href="../projects/superstore-sales-prediction.html">Superstore Sales &amp; Profit Prediction</a>
+              <a href="../projects/nhs-waiting-list-analytics.html">NHS Waiting List Analytics</a>
+            </div>
+            <div class="nav-col"><p class="nav-col-hd">Explore</p>
+              <a href="../index.html#projects">All featured projects</a>
+              <a href="../portfolio.html">Full portfolio</a>
+            </div>
+          </div></div>
+        </div>
+        <div class="nav-item">
+          <button type="button" class="nav-top" aria-expanded="false" aria-controls="nav-panel-blog">Blog<svg class="nav-chev" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav-panel" id="nav-panel-blog"><div class="nav-panel-in">
+            <div class="nav-col"><p class="nav-col-hd">Subjects</p>
+              <a href="../blog.html">All posts</a>
+              <a href="../blog.html#power-bi">Power BI &amp; DAX</a>
+              <a href="../blog.html#sql">SQL &amp; Databases</a>
+              <a href="../blog.html#python">Python &amp; Automation</a>
+              <a href="../blog.html#finance">Finance &amp; Accounting</a>
+              <a href="../blog.html#notes">Study notes</a>
+            </div>
+            <div class="nav-col"><p class="nav-col-hd">Latest post</p>
+              <a href="../blog/define-risk-before-you-call-cash-safe.html">Define Risk Before You Call Cash Safe</a>
+              <a href="../blog/value-chain-and-value-system.html">Use the Value Chain to Find Where Value Is Created</a>
+              <a href="../blog/check-ai-confidence-before-you-trust-it.html">Check an AI Confidence Score Before You Trust It</a>
+              <a href="../blog/say-only-what-the-data-shows.html">Say Only What the Data Shows</a>
+              <a href="../blog/put-your-rules-in-the-project-not-the-prompt.html">Put Your Rules in the Project, Not the Prompt</a>
+              <a href="../blog/record-intent-before-trusting-ai-agents.html">Record the Intent Before You Trust the AI Agent</a>
+            </div>
+          </div></div>
+        </div>
+        <a href="../index.html#connect">Contact</a>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle colour theme"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"/></svg></button>
+    </div>
+  </header>
+
+  <!-- ══ HERO ══ -->
+  <section class="about-hero">
+    <div class="container">
+      <div class="hero-content hero-content-center fade-in">
+        <div class="post-tags"><span class="blog-tag" style="--ac:#F59E0B">Finance</span><span class="blog-tag" style="--ac:#F59E0B">Risk</span></div>
+        <h1 class="hero-title">Define Risk Before You Call Cash Safe</h1>
+        <p class="hero-subtitle">Cash protects the balance, but not what the balance can buy. What a pensions debate teaches about measuring risk.</p>
+        <p class="post-meta">By Teslim Adeyanju · <time datetime="2026-12-26">26 December 2026</time> · <span data-read-time>3 min read</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ POST ══ -->
+  <section class="about-section" id="main">
+    <div class="post-wrap">
+      <article class="post-article" data-subject="finance">
+        <div class="post-summary">
+          <p>Cash feels safe because the balance never falls. On The Art of Investing podcast, Kieron Lynch argues that over 30 years it can be the riskier choice, because inflation takes away what the money can buy. This post sets out the argument and the figures behind it, then adds my own check of the numbers, a short Python example and a table for finance work.</p>
+        </div>
+
+        <div data-toc></div>
+
+        <h2>About the episode</h2>
+        <p>These are my own notes on "Cash or Equities: Which Is Riskier Over 30 Years?" from <strong>The Art of Investing</strong>, published on 11 December 2026. The hosts are Rich McDonald, Mark Holden and Chris Fellingham, and Kieron Lynch joins them as a guest. The show is brought to you by IG, which it describes as a global investment platform. Equities is another word for company shares.</p>
+        <p><strong>Show notes:</strong> the notes ask why pension schemes in the United Kingdom have moved from equities to bonds, and say that for younger investors, bonds and cash may be the riskier choice. They also state that the podcast is for education and is not personal investment advice.</p>
+        <div class="callout warning"><p>This post is about how risk is defined and measured. It is not investment advice. The value of investments can fall as well as rise, and past returns do not tell you future ones.</p></div>
+
+        <h2>Risk depends on how long you have</h2>
+        <p>The question in the title only has an answer once you fix two things: how long the money will be invested, and what counts as a loss. If a loss means the balance going down this year, cash wins easily. If a loss means being able to buy less in 30 years, the answer can turn around.</p>
+
+        <h2>Nobody is in charge when Bitcoin needs a fix</h2>
+        <p>The show notes say Bitcoin fell 55 percent in a matter of weeks, on fears that artificial intelligence could break the cryptography that protects it. Chris Fellingham explains why the fall was so sharp. When a company has a security breach, somebody there has to fix it. A cryptocurrency has no such centre, so the holders must agree on a change between them, and he compares organising them to "herding cats".</p>
+        <p>He adds that Bitcoin already has a solution lined up, but a majority has to agree to it, and that takes time. Until then the market fills the gap with whatever story it likes. He expects institutions that bought Bitcoin to take a long time to return.</p>
+
+        <h2>A quiet December makes rumours louder</h2>
+        <p>Two dramatic stories were going round that week: that NVIDIA is another Enron, and that Bitcoin is going to zero. Kieron Lynch says stories like these would be dismissed in the middle of March. In the middle of December there are fewer trades, people are closing their positions for the year, and nobody wants to stand against a trend "no matter how ridiculous".</p>
+
+        <h2>Another large company may leave the London market</h2>
+        <p>Mark Holden reports that shares in Melrose, the aerospace and defence company, rose 23 percent after a possible bid from two American firms, Advent International and Bain Capital, at a 31 percent premium. He counts it as the eighth or ninth FTSE 100 company in 12 months to be taken over or approached, depending on whether you include EasyJet. He finds that sad, because each one is a company disappearing from the market in the United Kingdom.</p>
+
+        <h2>How pension schemes moved from shares to bonds</h2>
+        <p>Chris Fellingham turns to the Purple Book, a yearly study of defined benefit pension schemes. The difference between the two main types of pension matters here:</p>
+        <ul>
+          <li><strong>Defined benefit:</strong> the employer promises the pension and carries the investment risk.</li>
+          <li><strong>Defined contribution:</strong> the pension depends on how the investments perform, so the employee carries the risk.</li>
+        </ul>
+        <p>He says most private sector workers have moved from the first type to the second since 2000. The number of defined benefit schemes fell from 7,751 in the 2006 survey to 4,655 now. He also says their money moved from 52.6 percent in equities and 22.6 percent in bonds to 13 percent in equities and 70 percent in bonds.</p>
+        <h3>My check of these figures</h3>
+        <p>I looked for the published figures. The two scheme counts match. The allocation figures do not match exactly, and the reason is a useful lesson in reading averages:</p>
+        <table>
+          <thead><tr><th>Figure</th><th>Quoted in the episode</th><th>Published by the Pension Protection Fund</th></tr></thead>
+          <tbody>
+            <tr><td>Equities, 2006</td><td>52.6 percent</td><td>About 61 percent of total assets</td></tr>
+            <tr><td>Bonds, 2006</td><td>22.6 percent</td><td>About 28 percent of total assets</td></tr>
+            <tr><td>Equities, latest</td><td>13 percent</td><td>15.5 percent of total assets</td></tr>
+            <tr><td>Bonds, latest</td><td>70 percent</td><td>69.8 percent of total assets</td></tr>
+          </tbody>
+        </table>
+        <p>The Purple Book reports two kinds of average. A weighted average adds up all the money, so large schemes count for more. A simple average gives every scheme the same weight. The episode may be quoting the simple average for some of its figures, but I could not open the full tables to confirm that. The direction is the same on either measure: a very large move out of shares and into bonds.</p>
+
+        <h2>De-risking for whom?</h2>
+        <p>The pensions industry calls this move "de-risking". Kieron Lynch thinks the word hides what is really happening. In his view the schemes are not moving from risky assets to safe ones. They are moving from real assets to nominal assets:</p>
+        <ul>
+          <li><strong>Nominal assets</strong> pay a fixed amount of money, whatever that money can buy at the time. Cash and ordinary bonds are examples.</li>
+          <li><strong>Real assets</strong> have a chance of keeping up with prices. He lists shares, inflation-linked bonds and perhaps property and gold.</li>
+        </ul>
+
+        <h3>When bonds really are the safest choice</h3>
+        <p>He is clear that the schemes are being logical. Most of them are closed, so they know who they must pay and roughly when, and nearly all of it falls in the next 20 years or so. A bond pays a known amount on a known date. If you buy bonds that pay out when each pension is due, the ups and downs in between stop mattering.</p>
+        <p>So bonds are the safest choice when three things are true:</p>
+        <ol class="steps">
+          <li>You know how much you must pay.</li>
+          <li>You know when you must pay it.</li>
+          <li>The amount is fixed in money, or the bond is linked to inflation in the same way as the payment.</li>
+        </ol>
+        <p>The first two conditions come from the discussion. The third is my own addition. A person who is 30 years from retirement usually fails all three, which is why copying a closed pension scheme can be the wrong lesson.</p>
+
+        <h2>Why cash can be the riskier choice</h2>
+        <p>Rich McDonald points out that this is the opposite of what most people believe. Lynch answers that the biggest risk for anyone with a long life ahead is inflation. Put your money in the bank for a year and all of it will still be there. If prices rose by 3.5 percent and it earned nothing, it buys about 3.5 percent less.</p>
+        <p>Bonds with a fixed rate have a second problem. If interest rates go up, the fixed payment you bought looks less attractive, so the value of the bond falls. You will get the full amount back at the end, but nobody can tell you what it will buy by then.</p>
+        <p>He does not claim that shares are calm. They crash, and he says that is exactly why they pay more over time. When his own portfolio falls sharply, he reminds himself that this risk is the reason he owns them.</p>
+
+        <h2>What happened to each choice since 2006</h2>
+        <p>Chris Fellingham gives the yearly returns since 2006, and Mark Holden adds that inflation averaged "3% pretty much". The last column is my own arithmetic. It shows what £1,000 becomes after 20 full years at each rate, before any fees or tax.</p>
+        <table>
+          <thead><tr><th>Choice</th><th>Return a year</th><th>£1,000 after 20 years</th></tr></thead>
+          <tbody>
+            <tr><td>Government bonds with more than 15 years to run</td><td>2.14 percent</td><td>£1,527</td></tr>
+            <tr><td>Needed to keep up with prices</td><td>About 3 percent</td><td>£1,806</td></tr>
+            <tr><td>FTSE 100</td><td>6.64 percent</td><td>£3,617</td></tr>
+            <tr><td>MSCI World</td><td>10 percent</td><td>£6,727</td></tr>
+          </tbody>
+        </table>
+        <p>On these figures the bonds grew over the period and still lost about 15 percent of their buying power. That is the whole argument in one row.</p>
+        <p>The table also explains a line that is easy to misread. Fellingham says the MSCI World "generated 4.4 times the return" on long-dated bonds, and the FTSE 100 2.4 times. The yearly rates are not 4.4 times apart. The final amounts are: £6,727 divided by £1,527 is 4.4, and £3,617 divided by £1,527 is 2.4.</p>
+        <div class="callout note"><p><strong>Read this with care:</strong> one 20 year period is one result, not a rule. Bonds paid low rates for much of this period and then fell when rates rose, so a different start date would give a different gap. The episode does not say which currency the MSCI World figure uses or whether every figure includes dividends.</p></div>
+
+        <h3>What a longer record shows</h3>
+        <p>This paragraph is my own addition. Barclays has compared shares and cash in the United Kingdom using returns since 1899. Shares beat cash in about 70 percent of two year periods and 91 percent of ten year periods. So cash won about three times in ten over two years, but fewer than one time in ten over ten years. The time you have changes the answer.</p>
+
+        <h2>Look at what your pension really holds</h2>
+        <p>Fellingham's advice is practical: log in to your pension provider's website and see where the money is invested, then ask questions. Lynch adds that when a provider asks how much risk you will accept, it is really asking what mix of real and nominal assets you want. In his example, a very low risk answer could put you entirely in bonds and cash, and a very high one could mean about 70 percent in shares.</p>
+        <p>He would rather the form asked the direct question. For someone aged 20, 30 or 40, he thinks real assets are the better match, because inflation is the bigger threat.</p>
+
+        <h2>One rate rise, two messages</h2>
+        <p>The Federal Reserve, the central bank of the United States, raised interest rates by 0.25 percentage points, with all 12 voting members in favour. Mark Holden says the written statement sounded tough on inflation, and markets reacted by selling shares. Half an hour later the chairman's press conference sounded softer. He mentioned the strong dollar and tighter borrowing conditions, and the dollar gave back about half a percent.</p>
+        <p>Holden took this as good news. If borrowing has already become harder, the central bank may not need to raise rates as far.</p>
+
+        <h2>The show adds a little gold</h2>
+        <p>The team runs a model portfolio for education. This week it raised gold from 5 to 7.5 percent and paid for it from cash, which fell from 15 to 12.5 percent. Fellingham says people worried about the financial system used to choose gold or Bitcoin, and Bitcoin now has a problem to solve first. Holden notes that gold was heading for its worst year since 2013 and was about a third below its highest price, so they were not buying at the top.</p>
+
+        <h2>A small Python check</h2>
+        <p>This example is mine and is not from the episode. It turns the yearly rates above into final amounts and buying power, using only standard Python. The results in the comments come from running it.</p>
+<pre><code># Yearly returns since 2006, as quoted in the episode
+rates = {"Long-dated bonds": 0.0214, "FTSE 100": 0.0664, "MSCI World": 0.10}
+inflation = 0.03   # "3% pretty much", as quoted in the episode
+years = 20
+start = 1000       # pounds invested at the beginning
+
+# What the starting amount must grow to just to keep up with prices
+needed = start * (1 + inflation) ** years
+
+for name, rate in rates.items():
+    final = start * (1 + rate) ** years      # compound growth
+    change = final / needed - 1              # gain or loss in buying power
+    print(f"{name}: £{final:,.0f}, buying power {change:+.0%}")
+
+# Long-dated bonds: £1,527, buying power -15%
+# FTSE 100: £3,617, buying power +100%
+# MSCI World: £6,727, buying power +272%</code></pre>
+
+        <h2>In practice for finance work</h2>
+        <p>These are my own illustrations for a finance analyst, built on the discussion. They are not claims the speakers made or results I have tested.</p>
+        <table>
+          <thead><tr><th>Idea from the episode</th><th>Weak version</th><th>Stronger version</th></tr></thead>
+          <tbody>
+            <tr><td>Define risk first</td><td>Labelling cash "low risk" in a board paper</td><td>Stating the risk, the period and the measure, such as buying power over ten years</td></tr>
+            <tr><td>Real and nominal</td><td>Showing five years of revenue growth in cash terms only</td><td>Showing growth before and after inflation side by side</td></tr>
+            <tr><td>Matching</td><td>Choosing investments for reserves by return alone</td><td>Lining up the date each investment pays out with the date each bill is due</td></tr>
+            <tr><td>Averages</td><td>Quoting "the average scheme" without saying which average</td><td>Naming it as weighted or simple, and showing both when they differ</td></tr>
+            <tr><td>Multiples</td><td>Writing "4.4 times the return"</td><td>Writing "ended with 4.4 times as much money after 20 years"</td></tr>
+          </tbody>
+        </table>
+
+        <div class="post-takeaways">
+          <ul>
+            <li>Ask "risk of what, and by when?" before you call anything safe.</li>
+            <li>Cash protects the balance. It does not protect what the balance can buy.</li>
+            <li>On the episode's figures, long-dated government bonds returned less than inflation from 2006.</li>
+            <li>Bonds are safest when they match a known payment on a known date.</li>
+            <li>Check whether an average is weighted or simple before you compare it.</li>
+          </ul>
+        </div>
+
+        <h2>Source and credits</h2>
+        <p>This post is based on the podcast episode below. All ideas, discussion and spoken content belong to the people named here and to the podcast's owners and producers.</p>
+        <ul>
+          <li><strong>Podcast:</strong> The Art of Investing</li>
+          <li><strong>Episode:</strong> Cash or Equities: Which Is Riskier Over 30 Years?</li>
+          <li><strong>Presented by:</strong> IG</li>
+          <li><strong>Hosts:</strong> Rich McDonald, Mark Holden and Chris Fellingham</li>
+          <li><strong>Guest:</strong> Kieron Lynch</li>
+          <li><strong>Published:</strong> 11 December 2026</li>
+          <li><strong>Original episode:</strong> <a href="https://share.snipd.com/episode/92005cd7-bd1d-4433-93e8-90bc16ebd805" target="_blank" rel="noopener">Listen to the full episode</a></li>
+          <li><strong>Show notes:</strong> <a href="https://share.transistor.fm/s/f7ca915a" target="_blank" rel="noopener">Episode page on transistor.fm</a></li>
+        </ul>
+        <p>Published figures I added or compared:</p>
+        <ul>
+          <li>Pension Protection Fund, <a href="https://www.ppf.co.uk/Purple-Book" target="_blank" rel="noopener">The Purple Book</a>, for the scheme counts and the 2006 allocation.</li>
+          <li>Actuarial Post, <a href="https://www.actuarialpost.co.uk/article/ppf-publishes-21st-edition-of-the-purple-book-28502.htm" target="_blank" rel="noopener">report on the 2026 edition</a>, for the latest allocation.</li>
+          <li>Barclays Private Bank, <a href="https://privatebank.barclays.com/insights/market-perspectives-october-10-2025/a-behavioural-review-of-2025-so-far/" target="_blank" rel="noopener">October 2025 note</a>, for shares compared with cash.</li>
+        </ul>
+        <div class="callout note"><p>This page is my own summary and learning notes, written in my own words for education. It is not the podcast, it contains no audio or transcript, and any short phrases quoted are credited to the speaker. All rights in the podcast and its content belong to their owners. I am not affiliated with or endorsed by the podcast, its speakers or its owners. Please listen to the original episode. If an owner would like a credit changed or this page removed, please contact me.</p></div>
+      </article>
+
+      <div class="post-share" aria-label="Share this post">
+        <span>Share this post</span>
+        <a class="gh-pill" data-share="linkedin" href="#" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="gh-pill" data-share="facebook" href="#" target="_blank" rel="noopener">Facebook</a>
+        <button class="gh-pill" data-share="copy" type="button">Copy link</button>
+      </div>
+
+      <aside class="post-author">
+        <strong>Teslim Adeyanju</strong>
+        <p>Financial Data Analyst and Associate Chartered Accountant, building Power BI, SQL and Python solutions for finance teams. I share short technical notes like this one on LinkedIn.</p>
+        <p><a href="../blog.html">More posts</a> · <a href="../index.html#connect">Get in touch</a></p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="connect" class="section connect-end">
+    <div class="container">
+      <div class="connect-hd">
+        <p class="eyebrow">Get In Touch</p>
+        <h2 class="s-title">Let's Build Better Analytics Together</h2>
+        <p class="s-sub">Interested in discussing Finance Analytics, Data Engineering, Power BI implementation, or Python-based financial solutions? I'm based in the UK and available for immediate engagement.</p>
+        <a href="mailto:info@adeyanjuteslim.co.uk" class="btn btn-primary btn-lg">Start a Conversation</a>
+      </div>
+      <nav class="social-line" aria-label="Contact links">
+        <a href="../blog.html">Blog</a>
+        <a href="https://www.linkedin.com/in/adeyanjuteslimuthman" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/TeslimAdeyanju" target="_blank" rel="noopener">GitHub</a>
+        <a href="../assets/files/Teslim_Adeyanju_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+        <a href="mailto:info@adeyanjuteslim.co.uk">Email</a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ══ -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>© 2026 Teslim Adeyanju · Associate Chartered Accountant &amp; Financial Data Analyst</span>
+    </div>
+  </footer>
+
+
+  <script>
+    const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -100px 0px' };
+    const observer = new IntersectionObserver(function(entries) {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+    document.querySelectorAll('.fade-in-up, .fade-in').forEach(el => observer.observe(el));
+
+    const menuToggle = document.getElementById('menu-toggle');
+    const navLinks = document.getElementById('nav-links');
+    if (menuToggle) {
+      menuToggle.addEventListener('click', function() { navLinks.classList.toggle('active'); });
+      navLinks.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', function() { navLinks.classList.remove('active'); });
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      const header = document.getElementById('site-header');
+      window.addEventListener('scroll', function() {
+        if (window.scrollY > 0) header.classList.add('scrolled');
+        else header.classList.remove('scrolled');
+      });
+    });
+
+    const themeToggle = document.getElementById('theme-toggle');
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      if (themeToggle) themeToggle.innerHTML = theme === 'dark' ? '<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"/></svg>' : '<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg>';
+    }
+    if (themeToggle) {
+      themeToggle.addEventListener('click', function() {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        localStorage.setItem('theme', next);
+        applyTheme(next);
+      });
+      applyTheme(document.documentElement.getAttribute('data-theme') || 'light');
+    }
+  </script>
+
+  <script src="../assets/js/blog-post.js?v=20261118b"></script>
+  <script src="../assets/js/network-bg.js?v=20261118b"></script>
+  <script src="../assets/js/nav-menu.js?v=20261118b"></script>
+</body>
+</html>

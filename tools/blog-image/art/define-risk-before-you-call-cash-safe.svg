@@ -1,0 +1,10 @@
+<svg viewBox="0 0 560 470" xmlns="http://www.w3.org/2000/svg">
+<path d="M34 408C34 384 84 390 118 380C150 370 190 366 280 366C380 366 410 368 442 384C470 396 530 388 530 412C530 436 470 428 430 436C390 446 350 432 290 440C230 448 200 434 150 438C100 442 34 434 34 408z" fill="var(--ink)" />
+<path d="M172 92C176 60 206 62 240 58C280 54 300 74 336 72C372 70 392 88 396 122C400 160 412 196 414 240C416 290 432 330 452 372C458 392 430 394 408 392H150C124 394 100 392 108 372C130 330 142 290 146 240C150 190 166 150 172 92z" fill="var(--mid)" />
+<path d="M206 104C200 140 196 156 190 184" fill="none" stroke="var(--paper)" stroke-width="16" stroke-linecap="round" />
+<circle cx="284" cy="250" r="88" fill="var(--ac)" />
+<circle cx="284" cy="250" r="67" fill="none" stroke="var(--paper)" stroke-width="8" />
+<text x="284" y="285" fill="var(--paper)" font-size="104" font-weight="600" text-anchor="middle">£</text>
+<path d="M452 196C468 222 476 234 476 248A24 24 0 0 1 428 248C428 234 436 222 452 196z" fill="var(--ink)" />
+<path d="M104 250C118 273 125 283 125 295A21 21 0 0 1 83 295C83 283 90 273 104 250z" fill="var(--ink)" />
+</svg>

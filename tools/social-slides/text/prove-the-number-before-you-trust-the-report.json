@@ -1,0 +1,6 @@
+[
+  {"title": "A wrong number can look perfectly normal in your report", "text": ["In 2012 a JPMorgan risk spreadsheet divided by a sum when it should have used an average.", "The bank’s own review said this probably halved the volatility it measured, so the risk looked smaller than it was."]},
+  {"title": "Assume it is wrong until you prove it right", "points": [["Rebuild last year’s figure", "If you cannot reach the approved total, find out why before you change anything."], ["Check every account", "Two errors can cancel out and leave the total looking right."], ["Test on a copy", "Do not touch the live report until every number agrees."]]},
+  {"title": "Use AI to build it, not to give you the number", "points": [["The answer can change", "Ask AI the same question twice and you may get two results."], ["Let it write the first draft", "It can suggest the steps and the code."], ["Save the calculation in Power BI", "One tested measure uses the same method every day."]]},
+  {"title": "What if last year’s figure was the wrong one?", "text": ["You cannot quietly replace it. Accounting rules say what happens when the error is material.", "My blog post explains the five steps."], "points": [["Read More:", "Prove the Number Before You Trust the Report"], ["On my blog", "Tap the link in my profile."]]}
+]

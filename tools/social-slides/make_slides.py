@@ -36,7 +36,8 @@ def font(w):
 
 FONTS = font(400) + font(600)
 
-# The signature at the foot of every slide: only the website address, at Teslim's request.
+# The foot of every slide: only the website address, at Teslim's request, with the slide
+# number under it so that he can upload the slides in the right order.
 SIGNATURE = "adeyanjuteslim.co.uk"
 
 def page(slide, number, colours):
@@ -64,8 +65,9 @@ h2{{font-size:56px;line-height:1.15;font-weight:600;color:var(--ac);text-align:c
 svg{{width:540px;height:453px;flex:none;overflow:visible;font-family:G;font-weight:600}}
 i{{display:block;width:120px;height:12px;background:var(--ac)}}
 footer{{position:absolute;left:0;width:1080px;top:1450px;text-align:center;font-size:42px;font-weight:600}}
+footer b{{display:block;margin-top:14px;font-size:56px;line-height:1;color:var(--ac)}}
 </style><main><i></i><h1>{html.escape(slide['title'])}</h1>{text}{points}{art}</main>
-<footer>{SIGNATURE}</footer>"""
+<footer>{SIGNATURE}<b>{number}</b></footer>"""
 
 # Text of one or two lines is centred. Longer text is justified, at the size (up to 12px
 # smaller) that leaves the smallest gaps between words.

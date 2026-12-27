@@ -1,0 +1,15 @@
+<svg viewBox="0 0 560 470" xmlns="http://www.w3.org/2000/svg">
+<path d="M280 120V170M90 220V170H470V220M280 170V220" fill="none" stroke="var(--ink)" stroke-width="8" />
+<path d="M280 170H470V220M470 300V340M400 390V340H530V390" fill="none" stroke="var(--ac)" stroke-width="12" />
+<rect x="170" y="10" width="220" height="112" rx="14" fill="var(--ink)" />
+<path d="M200 44L250 62L296 54L348 92" fill="none" stroke="var(--paper)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M362 104L334 100L354 76z" fill="var(--paper)" />
+<rect x="24" y="214" width="132" height="86" rx="12" fill="var(--mid)" />
+<path d="M56 257H124" stroke="var(--ink)" stroke-width="10" stroke-linecap="round" />
+<rect x="214" y="214" width="132" height="86" rx="12" fill="var(--mid)" />
+<path d="M246 257H314" stroke="var(--ink)" stroke-width="10" stroke-linecap="round" />
+<rect x="404" y="214" width="132" height="86" rx="12" fill="var(--ac)" />
+<path d="M470 230V270M450 260L470 284L490 260" fill="none" stroke="var(--paper)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="400" cy="416" r="26" fill="var(--mid)" />
+<circle cx="530" cy="416" r="46" fill="var(--ac)" />
+</svg>

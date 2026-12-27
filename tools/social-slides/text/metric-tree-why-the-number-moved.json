@@ -1,0 +1,6 @@
+[
+  {"title": "Your overall figure can rise while every group inside it falls", "text": ["Between 2000 and 2013, median pay in the United States rose 0.9 percent after inflation.", "Yet it fell at every level of education, from people who left school early to those with a degree.", "Source: The New York Times, 2013"]},
+  {"title": "The mix changed, and it hid the fall", "text": ["By 2013 many more workers had degrees. Graduates earn more, so they lifted the overall figure while pay inside each group fell.", "Your profit margin works the same way. Sell more of a low margin product and the total can fall, even if no product got worse."]},
+  {"title": "Find the driver before you explain the change", "points": [["Write down the drivers", "Revenue is customers, times orders per customer, times average order value."], ["Find the one that moved", "Compare each driver with last month and start with the biggest change."], ["Split it by group", "Check each group’s result and its share of the total."]]},
+  {"title": "How much of your change is performance, and how much is mix?", "text": ["Two short calculations separate them. My blog post works through both, using a margin example and DAX code."], "points": [["Read More:", "Use a Metric Tree to Find Why the Number Moved"], ["On my blog", "Tap the link in my profile."]]}
+]

@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4DHPYHV2EH"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-4DHPYHV2EH');
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Use a Metric Tree to Find Why the Number Moved | Teslim Adeyanju</title>
+  <meta name="description" content="Vijay Subramanian on the Data Engineering Podcast: how metric trees link a result to its drivers, with a margin example and DAX to split performance from mix." />
+  <meta name="author" content="Teslim Adeyanju" />
+  <meta property="og:title" content="Use a Metric Tree to Find Why the Number Moved" />
+  <meta property="og:description" content="Vijay Subramanian on the Data Engineering Podcast: how metric trees link a result to its drivers, with a margin example and DAX to split performance from mix." />
+  <meta property="og:url" content="https://adeyanjuteslim.co.uk/blog/metric-tree-why-the-number-moved.html" />
+  <meta property="og:image" content="https://adeyanjuteslim.co.uk/assets/img/blog/metric-tree-why-the-number-moved.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:type" content="article" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://adeyanjuteslim.co.uk/assets/img/blog/metric-tree-why-the-number-moved.png" />
+  <link rel="canonical" href="https://adeyanjuteslim.co.uk/blog/metric-tree-why-the-number-moved.html" />
+  <link rel="icon" href="../favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="96x96" href="../assets/img/icons/icon-96.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="../assets/img/icons/icon-48.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/icons/icon-32.png" />
+  <link rel="apple-touch-icon" href="../assets/img/icons/apple-touch-icon.png" />
+  <script>(function(){var t=localStorage.getItem('theme')||'light';document.documentElement.setAttribute('data-theme',t);})();</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Use a Metric Tree to Find Why the Number Moved",
+  "description": "Vijay Subramanian on the Data Engineering Podcast: how metric trees link a result to its drivers, with a margin example and DAX to split performance from mix.",
+  "url": "https://adeyanjuteslim.co.uk/blog/metric-tree-why-the-number-moved.html",
+  "datePublished": "2026-12-27",
+  "author": { "@type": "Person", "name": "Teslim Adeyanju", "url": "https://adeyanjuteslim.co.uk" }
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261226b" />
+  <style>
+    .gdpr-banner { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(30,30,30,0.95); color: #fff; padding: 20px; text-align: center; z-index: 9999; font-size: 14px; }
+    .gdpr-banner a { color: #60A5FA; text-decoration: none; margin: 0 5px; }
+    .gdpr-banner button { background: #3B82F6; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; margin-left: 15px; font-size: 14px; }
+    .gdpr-banner button:hover { background: #2563EB; }
+  </style>
+  <script>
+    if (!localStorage.getItem('gdpr-consent')) {
+      document.addEventListener('DOMContentLoaded', function() {
+        const banner = document.createElement('div');
+        banner.className = 'gdpr-banner';
+        banner.innerHTML = `We use analytics to understand your experience. By continuing, you accept our privacy policy. <button onclick="document.querySelector('.gdpr-banner').remove(); localStorage.setItem('gdpr-consent', 'true');">Got it</button>`;
+        document.body.appendChild(banner);
+      });
+    }
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- ══ NAV ══ -->
+  <header class="nav" id="site-header">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo" aria-label="Teslim Adeyanju, home"><span class="nl-name">Teslim Adeyanju</span></a>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu">☰</button>
+      <nav class="nav-links" id="nav-links">
+        <div class="nav-item">
+          <button type="button" class="nav-top" aria-expanded="false" aria-controls="nav-panel-about">About<svg class="nav-chev" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav-panel" id="nav-panel-about"><div class="nav-panel-in">
+            <div class="nav-col"><p class="nav-col-hd">Get to know me</p>
+              <a href="../index.html#about">About me</a>
+              <a href="../about.html">My full story</a>
+              <a href="../assets/files/Teslim_Adeyanju_Resume.pdf" target="_blank" rel="noopener">View resume</a>
+              <a href="https://coreinsightadvisory.co.uk/" target="_blank" rel="noopener">My consulting</a>
+            </div>
+            <div class="nav-col"><p class="nav-col-hd">Skills &amp; experience</p>
+              <a href="../index.html#skills">Tools</a>
+              <a href="../index.html#education">Education</a>
+              <a href="../index.html#certifications">Certifications</a>
+              <a href="../index.html#experience">Experience</a>
+            </div>
+          </div></div>
+        </div>
+        <div class="nav-item">
+          <button type="button" class="nav-top" aria-expanded="false" aria-controls="nav-panel-projects">Projects<svg class="nav-chev" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav-panel" id="nav-panel-projects"><div class="nav-panel-in">
+            <div class="nav-col"><p class="nav-col-hd">Featured case studies</p>
+              <a href="../projects/fda-toolkit.html">FDA Toolkit</a>
+              <a href="../projects/nhs-financial-analytics.html">NHS Trust Financial Analytics</a>
+              <a href="../projects/financial-report-intelligence-system.html">Financial Report Intelligence System</a>
+              <a href="../projects/hmrc-tax-rag-assistant.html">HMRC Tax RAG Assistant</a>
+              <a href="../projects/financial-forecasting-variance.html">Financial Forecasting &amp; Variance Analysis</a>
+            </div>
+            <div class="nav-col"><p class="nav-col-hd">More case studies</p>
+              <a href="../projects/stock-market-analysis.html">Stock Market Risk Analysis</a>
+              <a href="../projects/advanced-sql-analytics.html">Advanced SQL Analytics</a>
+              <a href="../projects/financial-performance-analytics-powerbi.html">Financial Performance Analytics Model</a>
+              <a href="../projects/superstore-sales-prediction.html">Superstore Sales &amp; Profit Prediction</a>
+              <a href="../projects/nhs-waiting-list-analytics.html">NHS Waiting List Analytics</a>
+            </div>
+            <div class="nav-col"><p class="nav-col-hd">Explore</p>
+              <a href="../index.html#projects">All featured projects</a>
+              <a href="../portfolio.html">Full portfolio</a>
+            </div>
+          </div></div>
+        </div>
+        <div class="nav-item">
+          <button type="button" class="nav-top" aria-expanded="false" aria-controls="nav-panel-blog">Blog<svg class="nav-chev" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav-panel" id="nav-panel-blog"><div class="nav-panel-in">
+            <div class="nav-col"><p class="nav-col-hd">Subjects</p>
+              <a href="../blog.html">All posts</a>
+              <a href="../blog.html#power-bi">Power BI &amp; DAX</a>
+              <a href="../blog.html#sql">SQL &amp; Databases</a>
+              <a href="../blog.html#python">Python &amp; Automation</a>
+              <a href="../blog.html#finance">Finance &amp; Accounting</a>
+              <a href="../blog.html#notes">Study notes</a>
+            </div>
+            <div class="nav-col"><p class="nav-col-hd">Latest post</p>
+              <a href="../blog/metric-tree-why-the-number-moved.html">Use a Metric Tree to Find Why the Number Moved</a>
+              <a href="../blog/prove-the-number-before-you-trust-the-report.html">Prove the Number Before You Trust the Report</a>
+              <a href="../blog/value-chain-and-value-system.html">Use the Value Chain to Find Where Value Is Created</a>
+              <a href="../blog/check-ai-confidence-before-you-trust-it.html">Check an AI Confidence Score Before You Trust It</a>
+              <a href="../blog/say-only-what-the-data-shows.html">Say Only What the Data Shows</a>
+              <a href="../blog/put-your-rules-in-the-project-not-the-prompt.html">Put Your Rules in the Project, Not the Prompt</a>
+            </div>
+          </div></div>
+        </div>
+        <a href="../index.html#connect">Contact</a>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle colour theme"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"/></svg></button>
+    </div>
+  </header>
+
+  <!-- ══ HERO ══ -->
+  <section class="about-hero">
+    <div class="container">
+      <div class="hero-content hero-content-center fade-in">
+        <div class="post-tags"><span class="blog-tag" style="--ac:#F59E0B">Power BI</span><span class="blog-tag" style="--ac:#F59E0B">Financial Analysis</span></div>
+        <h1 class="hero-title">Use a Metric Tree to Find Why the Number Moved</h1>
+        <p class="hero-subtitle">A dashboard tells you that margin fell. A metric tree helps you find the driver, and shows whether it was performance or mix.</p>
+        <p class="post-meta">By Teslim Adeyanju · <time datetime="2026-12-27">27 December 2026</time> · <span data-read-time>3 min read</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ POST ══ -->
+  <section class="about-section" id="main">
+    <div class="post-wrap">
+      <article class="post-article" data-subject="power-bi">
+        <div class="post-summary">
+          <p>A dashboard shows that a number moved. It rarely shows why. Vijay Subramanian, founder of Trace, explains metric trees: a way to connect a result such as revenue to the drivers behind it. This post sets out his ideas, then adds a worked margin example, two short calculations and the DAX for splitting a change into performance and mix.</p>
+        </div>
+
+        <div data-toc></div>
+
+        <h2>About the episode</h2>
+        <p>These are my own notes on "The Data Model That Captures Your Business: Metric Trees Explained" from the <strong>Data Engineering Podcast</strong>, published on 5 October 2025. Tobias Macey talks to Vijay Subramanian, founder and chief executive of Trace, a company that builds analytics on metric trees. He has a commercial interest in the idea, so read his predictions with that in mind.</p>
+        <p><strong>Show notes:</strong> the notes say that modern data tools have led to many dashboards without a clear way for business users to reason about cause, effect and action. They describe metric trees as a new approach to data modelling that directly captures a company's business model.</p>
+
+        <h2>More dashboards did not mean more answers</h2>
+        <p>Subramanian joined Rent the Runway in 2010 to lead its data work and stayed for almost ten years, until the company was heading for the stock market. Early reporting was in spreadsheets, then Tableau, then Looker. The data warehouse moved from Vertica to Snowflake.</p>
+        <p>He saw the tools improve for the people who produce data. He saw much less improvement for the people who use it. In his view, making production easier helped dashboards and models to multiply, without enough thought about how a business user would piece them together.</p>
+
+        <h2>Start from the business, then design the data</h2>
+        <p>His short definition is that a metric tree is "the data model that captures the business model". He links it to Ralph Kimball and Bill Inmon, two classic authors on data warehouses, who began with what the business needed and worked backwards to the tables.</p>
+        <p>He suggests asking a team which five or six results it cares about and what drives each one. Those answers become the trees. Only then do you design the data needed to fill them.</p>
+
+        <h2>A metric is a function of its drivers</h2>
+        <p>A semantic layer, sometimes called a metrics layer, answers a question about one metric, such as the number of rides in New York in September. A metric tree goes further and defines a result as a function of other metrics. His example is a ride company such as Uber, where revenue depends on:</p>
+        <ul>
+          <li>the number of rides and how often people ride</li>
+          <li>the average price of a ride</li>
+          <li>any promotion rate</li>
+          <li>the share of the fare that the company keeps after paying the driver</li>
+        </ul>
+        <p>An existing semantic layer can feed the tree, but he says you do not need one to begin.</p>
+        <div class="callout note"><p><strong>A finance link, added by me:</strong> accountants have used this idea for more than a century. The Hagley Museum and Library credits Donaldson Brown of DuPont with building the return on investment measure in 1914. The DuPont method that grew from it is a small metric tree: return on equity equals net profit margin, multiplied by asset turnover, multiplied by the equity multiplier.</p></div>
+
+        <h2>Get as close to the business model as you can</h2>
+        <p>Subramanian does not criticise Kimball's method. He says it was useful for generating metrics. Users now want to act on data and decide quickly, so he wants the model to move one step closer to how the business works. The tree then becomes a base for calculations that support a decision.</p>
+
+        <h2>Your colleagues already have a tree in their heads</h2>
+        <p>If you ask business teams about their targets and the levers they can pull, he says you soon find a rough mental model that looks like a metric tree. They would not call it that. You can see it when somebody opens one dashboard, notes a number, then opens another and applies a filter. They are tracing the links by hand.</p>
+        <p>Dashboards multiply because these needs arrive one request at a time: a cut of this data, then a cut of that metric. The job is to sit down with the business and draw out the whole picture. He calls it simple to say and hard to do.</p>
+
+        <h2>A tree you cannot question is only a picture</h2>
+        <p>This is the most useful part for an analyst. Suppose revenue is down 5 percent. In his hypothetical example, a calculation on the tree shows that ride frequency explains 4.3 of the 5 points. You then split ride frequency by market, and there are two possible reasons:</p>
+        <ol>
+          <li>People in some markets are riding less often.</li>
+          <li>Nobody is riding less, but a market with frequent riders, such as New York, now makes up a smaller share of the total.</li>
+        </ol>
+        <p>The overall figure looks the same in both cases, yet the action is very different. He says boxes and arrows filled with numbers have some value, like a dashboard of dashboards. The larger value comes when you can run calculations on the tree and break any branch down further.</p>
+
+        <h2>From dashboards to daily work</h2>
+        <p>His most ambitious view is that metric trees could one day replace business intelligence as we know it, with the analysis placed directly inside the work people do. He is open that nobody knows how this will play out. Existing tools may simply add metric trees, and he mentions that Mixpanel is already doing so.</p>
+
+        <h2>Give AI the map, not only the tables</h2>
+        <p>Many AI tools let a user ask a question and receive a data set, with the SQL written for them. Subramanian is not convinced that this is the right problem. Most business users do not want a data set. They want to know what is working, what is not and what to do next. It is also hard to make sure that generated numbers are accurate every time.</p>
+        <p>He is more excited by AI agents that receive the tree, which shows how the business connects its metrics, together with a set of ready made calculations. The agent then combines the two and does not have to begin with raw data.</p>
+
+        <h2>Look after a tree like any other data asset</h2>
+        <p>A metric tree is an extension of the data pipeline, so the usual questions apply. Is it up to date? Does it run reliably? Is it accurate? What happens when somebody changes it? He sees this as familiar work for a data team and not a new discipline.</p>
+
+        <h2>It shows relationships, not proof of cause</h2>
+        <p>Subramanian says that 90 to 95 percent of how a business operates can be modelled through relationships, either as arithmetic or as cuts by group. That is his own estimate from working with companies. The rest is harder. A tree can hint at cause, but it cannot work out cause by itself.</p>
+
+        <h2>Test the links people assume</h2>
+        <p>Some links are not arithmetic. He gives the example of customer service: a team believes that faster replies keep more customers. People discuss this kind of idea at length, but he says few companies take the two metrics and run a regression, which is a test of how closely they move together.</p>
+        <p>His advice is to write the assumed link down and check it. Finding a correlation does not prove cause, but finding none is a good reason to pause before spending money.</p>
+
+        <h2>Say what you expect before you experiment</h2>
+        <p>Large, advanced companies can run controlled experiments to isolate the effect of one change. Most cannot. He hopes that a tree gives everyone else a simple way to have the same conversation: which driver do we expect to move, and what should it do to the result?</p>
+
+        <h2>Trees can follow a customer too</h2>
+        <p>The obvious trees use totals over time, such as revenue and users. Trace has also built trees for customer journeys. You take a group of customers, follow them through the important moments and build up to their lifetime value. The tree then compares what customers do with what the business wants them to do.</p>
+
+        <h2>Good tools, weak understanding of the drivers</h2>
+        <p>What has surprised him most is how many companies are still at an early stage in knowing how their metrics connect, even after investing heavily in data. He says this does not depend on size. He has also seen two companies with almost the same business model describe their trees quite differently, with one clearly doing it better.</p>
+
+        <h2>When every group falls and the total still rises</h2>
+        <p>This section and the next two are my own additions. They build on the point about ride frequency and changing markets.</p>
+        <p>In May 2013 Floyd Norris of The New York Times published figures on median pay in the United States, after inflation, from 2000 to 2013:</p>
+        <table>
+          <thead><tr><th>Group</th><th>Change in median pay</th></tr></thead>
+          <tbody>
+            <tr><td>Did not finish high school</td><td>Down 7.9 percent</td></tr>
+            <tr><td>High school graduates, no college</td><td>Down 4.7 percent</td></tr>
+            <tr><td>Some college</td><td>Down 7.6 percent</td></tr>
+            <tr><td>Bachelor's degree or higher</td><td>Down 1.2 percent</td></tr>
+            <tr><td><strong>All groups together</strong></td><td><strong>Up 0.9 percent</strong></td></tr>
+          </tbody>
+        </table>
+        <p>The figures are correct. The groups changed size. There were many more graduates at work by 2013, and graduates earn more, so the overall figure rose while pay fell in every group. Statisticians call this Simpson's paradox. Accountants meet the same thing as a mix effect.</p>
+
+        <h2>Two calculations that separate performance from mix</h2>
+        <p>The figures below are invented to show the method. A company sells two products and total revenue stays at £1,000,000:</p>
+        <table>
+          <thead><tr><th>Product</th><th>Revenue last month</th><th>Margin last month</th><th>Revenue this month</th><th>Margin this month</th></tr></thead>
+          <tbody>
+            <tr><td>Software</td><td>£600,000</td><td>40%</td><td>£400,000</td><td>41%</td></tr>
+            <tr><td>Hardware</td><td>£400,000</td><td>20%</td><td>£600,000</td><td>21%</td></tr>
+            <tr><td><strong>Total</strong></td><td><strong>£1,000,000</strong></td><td><strong>32%</strong></td><td><strong>£1,000,000</strong></td><td><strong>29%</strong></td></tr>
+          </tbody>
+        </table>
+        <p>Both products improved by one point, yet the total margin fell by three points. Two calculations explain it:</p>
+        <ol class="steps">
+          <li><strong>Performance effect.</strong> For each product, multiply this month's share of revenue by the change in its margin. Software: 40% × 1 point = 0.4. Hardware: 60% × 1 point = 0.6. Together that is <strong>1 point up</strong>.</li>
+          <li><strong>Mix effect.</strong> For each product, multiply the change in its share of revenue by the gap between its old margin and the old total margin. Software: a 20 point smaller share × 8 points above the total = 1.6 down. Hardware: a 20 point larger share × 12 points below the total = 2.4 down. Together that is <strong>4 points down</strong>.</li>
+        </ol>
+        <p>One point up and four points down gives three points down, which matches the total. The products did not get worse. The company sold more of the product that earns less. The question for the sales team is why the mix moved, not why the margins fell.</p>
+
+        <h2>The same split in DAX</h2>
+        <p>This example is mine and is not from the episode. It assumes a <code>Sales</code> table with <code>Revenue</code> and <code>Cost</code> columns, a <code>Product</code> table with a <code>Category</code> column, and a <code>Date</code> table marked as a date table. Filter the page to one month. I have checked the arithmetic above, but I have not run this code against a live model, so test it on a copy first.</p>
+<pre><code>-- Base measures: the first branches of the tree
+Revenue = SUM ( Sales[Revenue] )
+Gross Profit = [Revenue] - SUM ( Sales[Cost] )
+Margin % = DIVIDE ( [Gross Profit], [Revenue] )
+
+-- The same measures one month earlier
+Revenue LM = CALCULATE ( [Revenue], DATEADD ( 'Date'[Date], -1, MONTH ) )
+Margin % LM = CALCULATE ( [Margin %], DATEADD ( 'Date'[Date], -1, MONTH ) )
+
+-- Performance: this month's share x change in each category's margin
+Performance Effect =
+VAR TotalNow = CALCULATE ( [Revenue], ALLSELECTED ( 'Product'[Category] ) )
+RETURN
+    SUMX (
+        VALUES ( 'Product'[Category] ),
+        DIVIDE ( [Revenue], TotalNow ) * ( [Margin %] - [Margin % LM] )
+    )
+
+-- Mix: change in share x gap between the old category margin
+-- and the old total margin
+Mix Effect =
+VAR TotalNow = CALCULATE ( [Revenue], ALLSELECTED ( 'Product'[Category] ) )
+VAR TotalLM = CALCULATE ( [Revenue LM], ALLSELECTED ( 'Product'[Category] ) )
+VAR MarginLM = CALCULATE ( [Margin % LM], ALLSELECTED ( 'Product'[Category] ) )
+RETURN
+    SUMX (
+        VALUES ( 'Product'[Category] ),
+        ( DIVIDE ( [Revenue], TotalNow ) - DIVIDE ( [Revenue LM], TotalLM ) )
+            * ( [Margin % LM] - MarginLM )
+    )
+
+-- Check: this should be zero
+Unexplained =
+[Margin %] - [Margin % LM] - [Performance Effect] - [Mix Effect]</code></pre>
+        <div class="callout warning"><p>Read the check at the total level, because one category's own margin change does not equal its share of the two effects. Show new and discontinued products separately. They have no margin in one of the two months, so the split between performance and mix has little meaning for them.</p></div>
+
+        <h2>In practice for finance work</h2>
+        <p>These are my own illustrations for a finance analyst, built on the discussion. They are not claims the speakers made or results I have tested.</p>
+        <table>
+          <thead><tr><th>Idea from the episode</th><th>Weak version</th><th>Stronger version</th></tr></thead>
+          <tbody>
+            <tr><td>Drivers behind a result</td><td>"Revenue is down 5 percent"</td><td>"Revenue is down 5 percent, and most of it comes from fewer orders per customer"</td></tr>
+            <tr><td>Changing mix</td><td>"Margin fell, so costs must be up"</td><td>"Margin fell because we sold more hardware. Both product margins improved"</td></tr>
+            <tr><td>Business first</td><td>Asking which charts people want</td><td>Asking which result they own and what moves it</td></tr>
+            <tr><td>Assumed links</td><td>"Faster replies keep customers"</td><td>Testing reply time against retention before funding the project</td></tr>
+            <tr><td>Cause</td><td>Presenting the driver as the reason</td><td>Naming the driver, then asking the team what happened there</td></tr>
+          </tbody>
+        </table>
+
+        <div class="post-takeaways">
+          <ul>
+            <li>Write each important result as a function of its drivers, then find the driver that moved.</li>
+            <li>Split that driver by group, and look at each group's share as well as its result.</li>
+            <li>A total can move because of mix, even when every group moves the other way.</li>
+            <li>Separate the performance effect from the mix effect before you explain a change in margin.</li>
+            <li>A metric tree shows where a change happened. You still need evidence for why.</li>
+          </ul>
+        </div>
+
+        <h2>Source and credits</h2>
+        <p>This post is based on the podcast episode below. All ideas, discussion and spoken content belong to the people named here and to the podcast's owners and producers.</p>
+        <ul>
+          <li><strong>Podcast:</strong> Data Engineering Podcast</li>
+          <li><strong>Episode:</strong> The Data Model That Captures Your Business: Metric Trees Explained</li>
+          <li><strong>Owner and producer:</strong> not named separately in the show notes I have</li>
+          <li><strong>Host:</strong> Tobias Macey</li>
+          <li><strong>Guest:</strong> Vijay Subramanian, founder and chief executive of Trace</li>
+          <li><strong>Published:</strong> 5 October 2025</li>
+          <li><strong>Original episode:</strong> <a href="https://share.snipd.com/episode/4958120b-2717-47e9-b8c8-7bfeb2e21723" target="_blank" rel="noopener">Listen to the full episode</a></li>
+          <li><strong>Show notes:</strong> <a href="https://www.dataengineeringpodcast.com/metric-tree-business-modeling-episode-483" target="_blank" rel="noopener">Data Engineering Podcast episode page</a></li>
+        </ul>
+        <p>Sources for the parts I added:</p>
+        <ul>
+          <li>Floyd Norris, "Can Every Group Be Worse Than Average? Yes.", The New York Times, 1 May 2013, as reproduced by <a href="https://firstbusinessnews.net/economix-blog-can-every-group-be-worse-than-average-yes/" target="_blank" rel="noopener">First Business News</a>.</li>
+          <li>Hagley Museum and Library, <a href="https://www.hagley.org/librarynews/father-roi-donaldson-brown" target="_blank" rel="noopener">The Father of ROI: Donaldson Brown</a>.</li>
+        </ul>
+        <div class="callout note"><p>This page is my own summary and learning notes, written in my own words for education. It is not the podcast, it contains no audio or transcript, and any short phrases quoted are credited to the speaker. All rights in the podcast and its content belong to their owners. I am not affiliated with or endorsed by the podcast, its speakers or its owners. Please listen to the original episode. If an owner would like a credit changed or this page removed, please contact me.</p></div>
+      </article>
+
+      <div class="post-share" aria-label="Share this post">
+        <span>Share this post</span>
+        <a class="gh-pill" data-share="linkedin" href="#" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="gh-pill" data-share="facebook" href="#" target="_blank" rel="noopener">Facebook</a>
+        <button class="gh-pill" data-share="copy" type="button">Copy link</button>
+      </div>
+
+      <aside class="post-author">
+        <strong>Teslim Adeyanju</strong>
+        <p>Financial Data Analyst and Associate Chartered Accountant, building Power BI, SQL and Python solutions for finance teams. I share short technical notes like this one on LinkedIn.</p>
+        <p><a href="../blog.html">More posts</a> · <a href="../index.html#connect">Get in touch</a></p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="connect" class="section connect-end">
+    <div class="container">
+      <div class="connect-hd">
+        <p class="eyebrow">Get In Touch</p>
+        <h2 class="s-title">Let's Build Better Analytics Together</h2>
+        <p class="s-sub">Interested in discussing Finance Analytics, Data Engineering, Power BI implementation, or Python-based financial solutions? I'm based in the UK and available for immediate engagement.</p>
+        <a href="mailto:info@adeyanjuteslim.co.uk" class="btn btn-primary btn-lg">Start a Conversation</a>
+      </div>
+      <nav class="social-line" aria-label="Contact links">
+        <a href="../blog.html">Blog</a>
+        <a href="https://www.linkedin.com/in/adeyanjuteslimuthman" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/TeslimAdeyanju" target="_blank" rel="noopener">GitHub</a>
+        <a href="../assets/files/Teslim_Adeyanju_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+        <a href="mailto:info@adeyanjuteslim.co.uk">Email</a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ══ -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>© 2026 Teslim Adeyanju · Associate Chartered Accountant &amp; Financial Data Analyst</span>
+    </div>
+  </footer>
+
+
+  <script>
+    const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -100px 0px' };
+    const observer = new IntersectionObserver(function(entries) {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+    document.querySelectorAll('.fade-in-up, .fade-in').forEach(el => observer.observe(el));
+
+    const menuToggle = document.getElementById('menu-toggle');
+    const navLinks = document.getElementById('nav-links');
+    if (menuToggle) {
+      menuToggle.addEventListener('click', function() { navLinks.classList.toggle('active'); });
+      navLinks.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', function() { navLinks.classList.remove('active'); });
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      const header = document.getElementById('site-header');
+      window.addEventListener('scroll', function() {
+        if (window.scrollY > 0) header.classList.add('scrolled');
+        else header.classList.remove('scrolled');
+      });
+    });
+
+    const themeToggle = document.getElementById('theme-toggle');
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      if (themeToggle) themeToggle.innerHTML = theme === 'dark' ? '<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"/></svg>' : '<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg>';
+    }
+    if (themeToggle) {
+      themeToggle.addEventListener('click', function() {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        localStorage.setItem('theme', next);
+        applyTheme(next);
+      });
+      applyTheme(document.documentElement.getAttribute('data-theme') || 'light');
+    }
+  </script>
+
+  <script src="../assets/js/blog-post.js?v=20261118b"></script>
+  <script src="../assets/js/network-bg.js?v=20261118b"></script>
+  <script src="../assets/js/nav-menu.js?v=20261118b"></script>
+</body>
+</html>

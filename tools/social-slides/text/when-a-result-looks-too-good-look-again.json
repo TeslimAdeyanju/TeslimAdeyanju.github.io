@@ -1,0 +1,6 @@
+[
+  {"title": "The best number in your report may be an error", "text": ["A team redesigned its product and active users went up. Everybody was happy.", "Later they found a bug. It had been inflating the count of active users."]},
+  {"title": "The analyst had a doubt and kept it quiet", "text": ["The growth curve looked odd, but every log the analyst checked seemed fine. With no proof, the analyst said nothing.", "Twyman’s Law is a warning for moments like this: any figure that looks interesting or different is usually wrong."]},
+  {"title": "What to do when a result looks too good", "points": [["Test each stage", "Ask if the raw data, the method and the result make sense."], ["Say it early", "Tell the business it looks odd, and ask for time to dig."], ["Get a second pair of eyes", "Ask another analyst to review the work."]]},
+  {"title": "Every record is correct. How can the total still be wrong?", "text": ["It happens in finance data too. My blog post shows the cause in a revenue report, and the short SQL check that finds it."], "points": [["Read More:", "When a Result Looks Too Good, Look Again"], ["On my blog", "Tap the link in my profile."]]}
+]

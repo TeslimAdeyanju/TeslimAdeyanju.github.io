@@ -167,7 +167,7 @@
         <div class="callout note"><p><strong>Background, added by me:</strong> the law is credited to Tony Twyman, a British media and market researcher. It is usually quoted as "any figure that looks interesting or different is usually wrong". The reasoning is simple. Errors in collecting and processing data are more common than real changes of the same size.</p></div>
 
         <h2>Every invoice is right and the total is still wrong</h2>
-        <p>The episode is about product data. This section and the three after it are my own additions, and they put the same problem into a month end close. You trace individual records, each one is correct, and the total is still inflated.</p>
+        <p>The episode is about product data. This section and the four after it are my own additions, and they put the same problem into a month end close. You trace individual records, each one is correct, and the total is still inflated.</p>
         <p>The figures are invented to show the method. A company raised four invoices in November and four in December. An analyst wants the revenue on invoices that have been paid, so they join the invoices to the payments:</p>
 <pre><code>-- Revenue on paid invoices, by month
 SELECT i.invoice_month, SUM(i.amount) AS revenue
@@ -238,6 +238,13 @@ HAVING COUNT(*) > 1;</code></pre>
         <p>It returns one row: INV-06, counted twice, overstated by £52,000. That is the whole difference between £260,000 and £208,000. I ran all four queries in SQLite on the invented data above and they return the figures shown. They use standard SQL, but test them on your own database first.</p>
         <div class="callout tip"><p>Then agree the total to something that did not pass through your query, such as the sales ledger for the same month. A row count finds this fault. An independent total can also find the ones you did not think of.</p></div>
         <div class="callout warning"><p>Do not hide the problem with <code>SUM(DISTINCT amount)</code>. Two different invoices can have the same amount, and one of them would disappear from the total. My post on <a href="https://adeyanjuteslim.co.uk/mysql-exists">EXISTS in MySQL</a> covers the safer pattern.</p></div>
+
+        <h2>Three checks before you report a strong month</h2>
+        <ol class="steps">
+          <li><strong>The ledger.</strong> Compare the report with the sales ledger total for the same month. If they differ, hold the commentary.</li>
+          <li><strong>The rows.</strong> In a report that should have one row for each invoice, compare the two counts. More rows than invoices means that something is counted more than once.</li>
+          <li><strong>The cash.</strong> Compare the rise in revenue with cash received and money owed by customers. If neither went up, the extra revenue may not be real.</li>
+        </ol>
 
         <h2>One error, four finance jobs</h2>
         <p>Titles vary between companies, but this is how the work usually divides:</p>

@@ -1,74 +1,76 @@
 [
   {
-    "title": "Your best month for revenue may be one invoice counted twice",
-    "text": [
-      "The report refreshes. Revenue has beaten the budget. Every invoice behind it is correct.",
-      "The total can still be wrong, and month end is the time to find out."
-    ]
-  },
-  {
-    "title": "How one invoice gets counted twice",
+    "title": "When Revenue Looks Too Good, Look Again",
+    "text": "Run three checks before you report a strong month:",
     "points": [
       [
-        "The customer pays in parts",
-        "One invoice is settled with two separate payments."
+        "1. The ledger",
+        "Does it agree to the sales ledger?"
       ],
       [
-        "The report joins the tables",
-        "Invoices are matched to payments, so that invoice appears on two rows."
+        "2. The rows",
+        "Are there more rows than invoices?"
       ],
       [
-        "The total adds both rows",
-        "The full value of the invoice goes into revenue twice."
+        "3. The cash",
+        "Did cash or customer debt rise too?"
       ]
     ]
   },
   {
-    "title": "It can turn a missed budget into a good news story",
+    "title": "Check 1: agree revenue to the sales ledger",
     "points": [
       [
-        "Variance",
-        "An adverse variance can be reported as a favourable one."
+        "Do this",
+        "Compare the report with the ledger total for the same month."
       ],
       [
-        "Forecast",
-        "Next year starts from a figure that never happened."
+        "If they agree",
+        "Go on and explain the variance."
       ],
       [
-        "Cash",
-        "Revenue goes up, but the money does not arrive."
+        "If they differ",
+        "Hold the commentary and run check 2."
       ]
     ]
   },
   {
-    "title": "Checking more invoices will not find it",
-    "text": [
-      "Each invoice agrees. Each payment agrees. The error exists only in the total.",
-      "Twyman’s Law is a useful warning here: any figure that looks interesting or different is usually wrong."
-    ]
-  },
-  {
-    "title": "What good finance people do before they explain the month",
+    "title": "Check 2: count the rows, not only the pounds",
     "points": [
       [
-        "Agree it",
-        "Match the revenue report to the sales ledger."
+        "Do this",
+        "Compare the number of rows with the number of invoices."
       ],
       [
-        "Question it",
-        "Ask what changed: price, volume or product mix."
+        "If there are more rows",
+        "An invoice may be counted twice."
       ],
       [
-        "Say it early",
-        "Tell the budget holder that the figure looks odd, even without proof."
+        "A common cause",
+        "One invoice was paid in two instalments, and the report added it once for each payment."
       ]
     ]
   },
   {
-    "title": "The ledger does not agree. Which invoice was counted twice?",
-    "text": [
-      "My blog post works through a month end example, with the short SQL check that names the invoice."
-    ],
+    "title": "Check 3: follow the cash",
+    "points": [
+      [
+        "Do this",
+        "Compare the rise in revenue with cash received and money customers owe."
+      ],
+      [
+        "If neither went up",
+        "The extra revenue may not be real."
+      ],
+      [
+        "Tell the budget holder",
+        "“This looks high and I am checking it.”"
+      ]
+    ]
+  },
+  {
+    "title": "You found the double count. How do you fix the report?",
+    "text": "My blog post gives you the SQL that names the invoice, and the corrected query to use.",
     "points": [
       [
         "Read More:",

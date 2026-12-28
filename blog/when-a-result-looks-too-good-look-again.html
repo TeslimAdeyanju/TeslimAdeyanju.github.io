@@ -12,11 +12,11 @@
     gtag('config', 'G-4DHPYHV2EH');
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>When a Result Looks Too Good, Look Again | Teslim Adeyanju</title>
-  <meta name="description" content="Arik Friedman on The Analytics Power Hour: why a surprisingly good result deserves a second look, with a SQL check that finds revenue counted twice." />
+  <title>When Revenue Looks Too Good, Look Again | Teslim Adeyanju</title>
+  <meta name="description" content="How a management accountant or finance analyst can test a strong month: a revenue total counted twice, the false variance it creates and the SQL check that finds it." />
   <meta name="author" content="Teslim Adeyanju" />
-  <meta property="og:title" content="When a Result Looks Too Good, Look Again" />
-  <meta property="og:description" content="Arik Friedman on The Analytics Power Hour: why a surprisingly good result deserves a second look, with a SQL check that finds revenue counted twice." />
+  <meta property="og:title" content="When Revenue Looks Too Good, Look Again" />
+  <meta property="og:description" content="How a management accountant or finance analyst can test a strong month: a revenue total counted twice, the false variance it creates and the SQL check that finds it." />
   <meta property="og:url" content="https://adeyanjuteslim.co.uk/blog/when-a-result-looks-too-good-look-again.html" />
   <meta property="og:image" content="https://adeyanjuteslim.co.uk/assets/img/blog/when-a-result-looks-too-good-look-again.png" />
   <meta property="og:image:width" content="1200" />
@@ -35,8 +35,8 @@
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "When a Result Looks Too Good, Look Again",
-  "description": "Arik Friedman on The Analytics Power Hour: why a surprisingly good result deserves a second look, with a SQL check that finds revenue counted twice.",
+  "headline": "When Revenue Looks Too Good, Look Again",
+  "description": "How a management accountant or finance analyst can test a strong month: a revenue total counted twice, the false variance it creates and the SQL check that finds it.",
   "url": "https://adeyanjuteslim.co.uk/blog/when-a-result-looks-too-good-look-again.html",
   "datePublished": "2026-12-28",
   "author": { "@type": "Person", "name": "Teslim Adeyanju", "url": "https://adeyanjuteslim.co.uk" }
@@ -124,7 +124,7 @@
               <a href="../blog.html#notes">Study notes</a>
             </div>
             <div class="nav-col"><p class="nav-col-hd">Latest post</p>
-              <a href="../blog/when-a-result-looks-too-good-look-again.html" aria-current="page">When a Result Looks Too Good, Look Again</a>
+              <a href="../blog/when-a-result-looks-too-good-look-again.html" aria-current="page">When Revenue Looks Too Good, Look Again</a>
               <a href="../blog/metric-tree-why-the-number-moved.html">Use a Metric Tree to Find Why the Number Moved</a>
               <a href="../blog/prove-the-number-before-you-trust-the-report.html">Prove the Number Before You Trust the Report</a>
               <a href="../blog/value-chain-and-value-system.html">Use the Value Chain to Find Where Value Is Created</a>
@@ -143,9 +143,9 @@
   <section class="about-hero">
     <div class="container">
       <div class="hero-content hero-content-center fade-in">
-        <div class="post-tags"><span class="blog-tag" style="--ac:#F59E0B">SQL</span><span class="blog-tag" style="--ac:#F59E0B">Financial Analysis</span></div>
-        <h1 class="hero-title">When a Result Looks Too Good, Look Again</h1>
-        <p class="hero-subtitle">Good news gets fewer questions than bad news. Here is how to test a surprising result, and a SQL check for a total that is counted twice.</p>
+        <div class="post-tags"><span class="blog-tag" style="--ac:#F59E0B">Management Accounting</span><span class="blog-tag" style="--ac:#F59E0B">SQL</span></div>
+        <h1 class="hero-title">When Revenue Looks Too Good, Look Again</h1>
+        <p class="hero-subtitle">A strong month can be one invoice counted twice. Here is how it changes the variance, and how to find it before the board pack goes out.</p>
         <p class="post-meta">By Teslim Adeyanju · <time datetime="2026-12-28">28 December 2026</time> · <span data-read-time>3 min read</span></p>
       </div>
     </div>
@@ -154,9 +154,9 @@
   <!-- ══ POST ══ -->
   <section class="about-section" id="main">
     <div class="post-wrap">
-      <article class="post-article" data-subject="sql">
+      <article class="post-article" data-subject="finance">
         <div class="post-summary">
-          <p>Active users jumped after a redesign and everybody was pleased. Later, part of the rise turned out to be a bug. Arik Friedman of Atlassian explains the lesson from that, why "about right" can beat "exactly wrong", and how to check work before it reaches a decision maker. This post sets out those ideas, then adds a worked revenue example in SQL where every record is correct and the total is still wrong.</p>
+          <p>Revenue is up 30 percent and the budget has been beaten. Before a management accountant explains that to the board, one question matters: is it real? This post works through a case where every invoice is correct and the total is still wrong, shows what that does to the budget variance, and gives the SQL that finds it. It then sets out what Arik Friedman of Atlassian says about results that look too good, and what each point means for finance work.</p>
         </div>
 
         <div data-toc></div>
@@ -166,49 +166,8 @@
         <p><strong>Show notes:</strong> the notes describe Twyman's Law as the idea that if data looks too good to be true, it probably is. They add that intuition is sometimes the last line of defence against an embarrassing mistake.</p>
         <div class="callout note"><p><strong>Background, added by me:</strong> the law is credited to Tony Twyman, a British media and market researcher. It is usually quoted as "any figure that looks interesting or different is usually wrong". The reasoning is simple. Errors in collecting and processing data are more common than real changes of the same size.</p></div>
 
-        <h2>The rise in active users that was partly a bug</h2>
-        <p>Friedman tells a story from some time ago. A product team had invested heavily in a large change to the user interface. Friedman and another data scientist tested it with an A/B test, where one group of users sees the new version and another keeps the old one. The result looked like a big improvement. The feature was rolled out, active users went up as expected, and everybody was happy.</p>
-        <p>Over time the curve began to look suspicious. Friedman knew how growth in that data normally looked, and this did not look like it. The search went as far as individual trace logs, which are the detailed records of what the system did. Everything checked out. With no clear evidence of a fault, Friedman said nothing.</p>
-        <p>Some time later another data scientist and a software engineer kept looking and found it. A bug had been inflating the measure of active use. It was an unpleasant surprise for the product team, and it left Friedman asking what could have been done differently.</p>
-
-        <h2>Say that it looks odd, even without proof</h2>
-        <p>Friedman's answer is about speaking up, not about a better query. The old habit was to stay impartial and let the data speak. Friedman now thinks analysts are expected to have an opinion.</p>
-        <p>An opinion is not enough by itself, and you will still be asked for evidence. It is a way to start the conversation. You can say that the data looks a little odd and that you would like more time. The business can then decide that the checks were sufficient, or give you space to dig further. In this case Friedman made that decision alone and never shared the doubt.</p>
-
-        <h2>Accurate and precise are not the same thing</h2>
-        <p>At school, Friedman says, one wrong digit in a long multiplication loses all the marks, so we grow up believing that accurate and precise mean the same. The example given is 2,124 × 3,926. Two thousand times four thousand is about 8 million. That answer is accurate without being precise. The exact answer is 8,338,824.</p>
-        <p>Friedman sees the same habit at work, where analysts reach for advanced methods partly out of pride in the craft. Sometimes a very simple SQL query gives an answer that is good enough, and gives it sooner.</p>
-        <p>Friedman quotes the statistician John Tukey, from the 1962 paper "The Future of Data Analysis": far better an approximate answer to the right question than an exact answer to the wrong one.</p>
-
-        <h2>When exact figures distract from the decision</h2>
-        <p>Tim Wilson points out that spreadsheets and dashboards have taught people to expect exact figures. Wilson suggests rounding on purpose, even when you hold the exact number. If two sources differ slightly in the later digits, the exact version invites an argument about a difference that does not matter. Few people will object to "about 8 million".</p>
-        <p>Friedman adds an important limit. It depends on the question. With financial data you do want to be precise. Many other business questions only ask about direction, and there the extra digits can pull attention to the wrong thing.</p>
-
-        <h2>Sometimes the exact figure shows that you did the work</h2>
-        <p>Precision can also act as a signal. Some stakeholders see a detailed number as proof of effort. Friedman says the better position is to build trust first, so that your partner accepts your judgement about the method. Until then, a precise figure may matter to them, and that is worth knowing before you round it.</p>
-
-        <h2>Ask "does this make sense?" at every stage</h2>
-        <p>This is the check Friedman would most like to see people do more often:</p>
-        <ol class="steps">
-          <li><strong>The raw data.</strong> Does it make sense, or is something off?</li>
-          <li><strong>The method.</strong> Does it make sense in this business context?</li>
-          <li><strong>The result.</strong> Does the outcome make sense?</li>
-        </ol>
-        <p>Wilson raises the obvious problem: a result can make sense and still be wrong. Moe Kiss adds that the question should also go to stakeholders at checkpoints along the way, not only to yourself. Friedman agrees. Your own check comes first and catches some of the issues. After that, Friedman wants peer review for everything.</p>
-
-        <h2>Two different answers, and nobody made a mistake</h2>
-        <p>Friedman's team once worked on measures of how effectively internal developers could work. Friedman and another data scientist calculated the same metric separately and got completely different results. Neither had made a technical error.</p>
-        <p>They went through the calculations step by step until the numbers matched. The gap came from different assumptions about what the data meant and what they wanted to measure. The exercise gave them one shared definition, and confidence that they were measuring the right thing.</p>
-
-        <h2>Agree the assumptions before the meeting</h2>
-        <p>Wilson recommends writing assumptions down as you make them. Another analyst reviewing the work sees all of them, perhaps 20. The business partner sees the three or four that matter most, and sees them before the presentation. If somebody rejects an assumption on your opening slide, Wilson says, you should have shared it earlier.</p>
-        <p>Kiss says assumptions often sit in small text at the bottom of a slide, where people pass over them. Kiss would love more senior people to challenge them. Wilson suggests a short message to the partner you work with: is it safe to assume this? Wilson also prefers "we assumed", not "I assumed", because the choice is shared.</p>
-
-        <h2>Let the chart carry its own source</h2>
-        <p>Charts get copied into other people's slides and lose their context. Friedman attaches a link to the full analysis and a short footnote with the main details. You do not want to crowd a chart with every assumption. A pointer is enough for a reader to find the rest, although Friedman accepts that you cannot control where a chart ends up.</p>
-
         <h2>Every invoice is right and the total is still wrong</h2>
-        <p>This section and the next are my own additions. The episode does not say what the bug was. This is a common fault in finance data that behaves in the same way: you trace individual records, each one is correct, and the total is still inflated.</p>
+        <p>The episode is about product data. This section and the three after it are my own additions, and they put the same problem into a month end close. You trace individual records, each one is correct, and the total is still inflated.</p>
         <p>The figures are invented to show the method. A company raised four invoices in November and four in December. An analyst wants the revenue on invoices that have been paid, so they join the invoices to the payments:</p>
 <pre><code>-- Revenue on paid invoices, by month
 SELECT i.invoice_month, SUM(i.amount) AS revenue
@@ -228,6 +187,18 @@ ORDER BY i.invoice_month;</code></pre>
           </tbody>
         </table>
         <p>The last column shows what the query added up. One customer paid INV-06 in two instalments of £26,000. The join returns that invoice once for each payment, so its full value is added twice. Open any invoice and it is correct. Open any payment and it is correct. The real rise is 4 percent.</p>
+
+        <h2>What it does to the budget variance</h2>
+        <p>Suppose the December budget was £210,000. The same error changes the story that finance tells:</p>
+        <table>
+          <thead><tr><th></th><th>As reported</th><th>Corrected</th></tr></thead>
+          <tbody>
+            <tr><td>Actual revenue</td><td>£260,000</td><td>£208,000</td></tr>
+            <tr><td>Budget</td><td>£210,000</td><td>£210,000</td></tr>
+            <tr><td><strong>Variance</strong></td><td><strong>£50,000 favourable</strong></td><td><strong>£2,000 adverse</strong></td></tr>
+          </tbody>
+        </table>
+        <p>A month that beat the budget by 24 percent in fact missed it by about 1 percent. The error then travels. Commentary explains growth that did not happen, a forecast built on December starts too high, and a sales bonus based on the report could be overpaid. Revenue also rises with no matching rise in cash received or money owed by customers, which is often the first clue.</p>
 
         <h2>The check that finds it: count the rows, not only the values</h2>
         <p>Looking at more records does not help, because no single record is wrong. Compare the number of rows with the number of invoices:</p>
@@ -254,31 +225,97 @@ WHERE EXISTS (SELECT 1 FROM payments AS p
               WHERE p.invoice_id = i.invoice_id)
 GROUP BY i.invoice_month
 ORDER BY i.invoice_month;</code></pre>
-        <p>December is now £208,000. I ran all three queries in SQLite on the invented data above and they return the figures shown. They use standard SQL, but test them on your own database first.</p>
+        <p>December is now £208,000. To name the invoice, list every one that the join repeats:</p>
+<pre><code>-- Which invoices appear more than once after the join?
+SELECT i.invoice_id,
+       i.amount,
+       COUNT(*)                  AS times_counted,
+       (COUNT(*) - 1) * i.amount AS overstated_by
+FROM invoices AS i
+JOIN payments AS p ON p.invoice_id = i.invoice_id
+GROUP BY i.invoice_id, i.amount
+HAVING COUNT(*) > 1;</code></pre>
+        <p>It returns one row: INV-06, counted twice, overstated by £52,000. That is the whole difference between £260,000 and £208,000. I ran all four queries in SQLite on the invented data above and they return the figures shown. They use standard SQL, but test them on your own database first.</p>
         <div class="callout tip"><p>Then agree the total to something that did not pass through your query, such as the sales ledger for the same month. A row count finds this fault. An independent total can also find the ones you did not think of.</p></div>
         <div class="callout warning"><p>Do not hide the problem with <code>SUM(DISTINCT amount)</code>. Two different invoices can have the same amount, and one of them would disappear from the total. My post on <a href="https://adeyanjuteslim.co.uk/mysql-exists">EXISTS in MySQL</a> covers the safer pattern.</p></div>
 
-        <h2>In practice for finance work</h2>
-        <p>These are my own illustrations for a finance analyst, built on the discussion. They are not claims the speakers made or results I have tested.</p>
+        <h2>One error, four finance jobs</h2>
+        <p>Titles vary between companies, but this is how the work usually divides:</p>
         <table>
-          <thead><tr><th>Idea from the episode</th><th>Weak version</th><th>Stronger version</th></tr></thead>
+          <thead><tr><th>Role</th><th>What to do when revenue looks too good</th></tr></thead>
           <tbody>
-            <tr><td>Twyman's Law</td><td>Sending the record month straight to the board</td><td>Checking the best and worst figures first</td></tr>
-            <tr><td>Voicing a doubt</td><td>"I found nothing, so I said nothing"</td><td>"The records agree, but the rise looks unusual. I would like one more day"</td></tr>
-            <tr><td>Rounding</td><td>"Revenue should reach £8,338,824 next year"</td><td>"We expect about £8.3 million", with exact figures kept for the accounts</td></tr>
-            <tr><td>Two different answers</td><td>Arguing about whose margin is right</td><td>Going through both calculations until the definitions match</td></tr>
-            <tr><td>Assumptions</td><td>A note in small text on the last slide</td><td>Three key assumptions agreed before the meeting</td></tr>
-            <tr><td>Charts that travel</td><td>A chart with no source</td><td>A footnote with the data date and a link to the workings</td></tr>
+            <tr><td><strong>Management accountant</strong></td><td>Agree the report to the sales ledger before the month is closed, and explain any difference</td></tr>
+            <tr><td><strong>Finance analyst</strong></td><td>Check that the variance is real before writing the commentary or changing the forecast</td></tr>
+            <tr><td><strong>Financial data analyst</strong></td><td>Build the row count and ledger check into the model, so that they run at every refresh</td></tr>
+            <tr><td><strong>Finance business partner</strong></td><td>Tell the budget holder early that the figure looks odd, and ask what changed in price, volume or mix</td></tr>
+          </tbody>
+        </table>
+
+        <h2>The rise in active users that was partly a bug</h2>
+        <p>Friedman tells a story from some time ago. A product team had invested heavily in a large change to the user interface. Friedman and another data scientist tested it with an A/B test, where one group of users sees the new version and another keeps the old one. The result looked like a big improvement. The feature was rolled out, active users went up as expected, and everybody was happy.</p>
+        <p>Over time the curve began to look suspicious. Friedman knew how growth in that data normally looked, and this did not look like it. The search went as far as individual trace logs, which are the detailed records of what the system did. Everything checked out. With no clear evidence of a fault, Friedman said nothing.</p>
+        <p>Some time later another data scientist and a software engineer kept looking and found it. A bug had been inflating the measure of active use. It was an unpleasant surprise for the product team, and it left Friedman asking what could have been done differently.</p>
+
+        <h2>Say that it looks odd, even without proof</h2>
+        <p>Friedman's answer is about speaking up, not about a better query. The old habit was to stay impartial and let the data speak. Friedman now thinks analysts are expected to have an opinion.</p>
+        <p>An opinion is not enough by itself, and you will still be asked for evidence. It is a way to start the conversation. You can say that the data looks a little odd and that you would like more time. The business can then decide that the checks were sufficient, or give you space to dig further. In this case Friedman made that decision alone and never shared the doubt.</p>
+        <p><strong>In finance:</strong> this is a business partnering skill. A budget holder would much sooner hear "this looks high and I am checking it" on day three than a correction after the board has met.</p>
+
+        <h2>Accurate and precise are not the same thing</h2>
+        <p>At school, Friedman says, one wrong digit in a long multiplication loses all the marks, so we grow up believing that accurate and precise mean the same. The example given is 2,124 × 3,926. Two thousand times four thousand is about 8 million. That answer is accurate without being precise. The exact answer is 8,338,824.</p>
+        <p>Friedman sees the same habit at work, where analysts reach for advanced methods partly out of pride in the craft. Sometimes a very simple SQL query gives an answer that is good enough, and gives it sooner.</p>
+        <p>Friedman quotes the statistician John Tukey, from the 1962 paper "The Future of Data Analysis": far better an approximate answer to the right question than an exact answer to the wrong one.</p>
+
+        <h2>When exact figures distract from the decision</h2>
+        <p>Tim Wilson points out that spreadsheets and dashboards have taught people to expect exact figures. Wilson suggests rounding on purpose, even when you hold the exact number. If two sources differ slightly in the later digits, the exact version invites an argument about a difference that does not matter. Few people will object to "about 8 million".</p>
+        <p>Friedman adds an important limit. It depends on the question. With financial data you do want to be precise. Many other business questions only ask about direction, and there the extra digits can pull attention to the wrong thing.</p>
+        <p><strong>In finance:</strong> the two rules belong to different documents. The ledger and the reconciliation are exact. The forecast conversation with a budget holder can use "about £8.3 million".</p>
+
+        <h2>Sometimes the exact figure shows that you did the work</h2>
+        <p>Precision can also act as a signal. Some stakeholders see a detailed number as proof of effort. Friedman says the better position is to build trust first, so that your partner accepts your judgement about the method. Until then, a precise figure may matter to them, and that is worth knowing before you round it.</p>
+
+        <h2>Ask "does this make sense?" at every stage</h2>
+        <p>This is the check Friedman would most like to see people do more often:</p>
+        <ol class="steps">
+          <li><strong>The raw data.</strong> Does it make sense, or is something off?</li>
+          <li><strong>The method.</strong> Does it make sense in this business context?</li>
+          <li><strong>The result.</strong> Does the outcome make sense?</li>
+        </ol>
+        <p>Wilson raises the obvious problem: a result can make sense and still be wrong. Moe Kiss adds that the question should also go to stakeholders at checkpoints along the way, not only to yourself. Friedman agrees. Your own check comes first and catches some of the issues. After that, Friedman wants peer review for everything.</p>
+
+        <h2>Two different answers, and nobody made a mistake</h2>
+        <p>Friedman's team once worked on measures of how effectively internal developers could work. Friedman and another data scientist calculated the same metric separately and got completely different results. Neither had made a technical error.</p>
+        <p>They went through the calculations step by step until the numbers matched. The gap came from different assumptions about what the data meant and what they wanted to measure. The exercise gave them one shared definition, and confidence that they were measuring the right thing.</p>
+        <p><strong>In finance:</strong> this is the meeting where sales and finance bring different revenue figures. Often one counts orders and the other counts invoices, or one is before credit notes. A short bridge between the two figures settles it faster than an argument.</p>
+
+        <h2>Agree the assumptions before the meeting</h2>
+        <p>Wilson recommends writing assumptions down as you make them. Another analyst reviewing the work sees all of them, perhaps 20. The business partner sees the three or four that matter most, and sees them before the presentation. If somebody rejects an assumption on your opening slide, Wilson says, you should have shared it earlier.</p>
+        <p>Kiss says assumptions often sit in small text at the bottom of a slide, where people pass over them. Kiss would love more senior people to challenge them. Wilson suggests a short message to the partner you work with: is it safe to assume this? Wilson also prefers "we assumed", not "I assumed", because the choice is shared.</p>
+        <p><strong>In finance:</strong> a budget is mostly assumptions. Price rises, headcount start dates and exchange rates should be agreed with the budget holder before the figures are presented.</p>
+
+        <h2>Let the chart carry its own source</h2>
+        <p>Charts get copied into other people's slides and lose their context. Friedman attaches a link to the full analysis and a short footnote with the main details. You do not want to crowd a chart with every assumption. A pointer is enough for a reader to find the rest, although Friedman accepts that you cannot control where a chart ends up.</p>
+
+        <h2>In practice for finance work</h2>
+        <p>These are my own illustrations, built on the discussion. They are not claims the speakers made or results I have tested.</p>
+        <table>
+          <thead><tr><th>Finance task</th><th>Weak version</th><th>Stronger version</th></tr></thead>
+          <tbody>
+            <tr><td>Month end close</td><td>"The report refreshed, so revenue is final"</td><td>"Revenue agrees to the sales ledger"</td></tr>
+            <tr><td>Variance commentary</td><td>"Revenue beat budget because of strong demand"</td><td>"The variance is real, and it comes from volume in one region"</td></tr>
+            <tr><td>Forecast</td><td>Rolling a record month forward</td><td>Testing the record month first, then deciding if it will repeat</td></tr>
+            <tr><td>Business partnering</td><td>"I found nothing, so I said nothing"</td><td>"The invoices agree, but the rise looks unusual. I would like one more day"</td></tr>
+            <tr><td>Board pack</td><td>A chart with no source</td><td>A footnote with the data date and a link to the workings</td></tr>
           </tbody>
         </table>
 
         <div class="post-takeaways">
           <ul>
-            <li>Give a surprisingly good result the same scrutiny as a bad one.</li>
-            <li>Say that a number looks odd before you can prove it, and let the business decide how far to dig.</li>
-            <li>Be exact in the accounts. Round when the question is only about direction.</li>
-            <li>When two answers differ, compare the assumptions before you look for a mistake.</li>
-            <li>Correct records can still add up to a wrong total, so compare the row count with the number of real items.</li>
+            <li>Give a favourable variance the same scrutiny as an adverse one.</li>
+            <li>Every invoice can be correct while the revenue total is wrong, so compare the row count with the number of invoices.</li>
+            <li>Agree revenue to the sales ledger before you write the commentary or change the forecast.</li>
+            <li>Tell the budget holder that a figure looks odd before you can prove it.</li>
+            <li>When finance and sales disagree, compare the definitions before you look for a mistake.</li>
           </ul>
         </div>
 

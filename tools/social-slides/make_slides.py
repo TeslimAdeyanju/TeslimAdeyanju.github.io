@@ -4,8 +4,8 @@
 Run from the repository root, after the post and its drawing exist:
   python3 tools/social-slides/make_slides.py <slug>
 
-Slide text is tools/social-slides/text/<slug>.json, a list of 2 to 4 slides about the
-post's one key point (4 at most, at Teslim's request), the last one sending people to the
+Slide text is tools/social-slides/text/<slug>.json, a list of 2 to 8 slides about the
+post's one key point (4 is the usual length, more when the detail needs it), the last one sending people to the
 website. No podcast details: those are in the post.
   {"title": "...", "text": "...", "points": [["Lead", "detail"], ...], "art": "<name>"}
 All but "title" are optional. "text" can also be a list of paragraphs. The slides are mainly
@@ -97,7 +97,7 @@ ALIGN = """() => document.querySelectorAll('p').forEach(p => {
 slug = sys.argv[1]
 subject = re.search(r'data-subject="([a-z-]+)"', pathlib.Path(f"blog/{slug}.html").read_text()).group(1)
 slides = json.loads(pathlib.Path(f"tools/social-slides/text/{slug}.json").read_text())
-assert 2 <= len(slides) <= 4, "use 2 to 4 slides"
+assert 2 <= len(slides) <= 8, "use 2 to 8 slides"
 out = pathlib.Path(f"assets/img/social/{slug}")
 out.mkdir(parents=True, exist_ok=True)
 for old in out.glob("*.jpg"):  # a shorter new set must not leave old slides behind

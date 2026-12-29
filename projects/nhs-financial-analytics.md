@@ -1,274 +1,99 @@
 # NHS Trust Financial Analytics
 
-> **The NHS sector moved from a £1.6bn surplus in 2021/22 to a £1.6bn deficit in 2023/24 — a £3.2bn swing in two years.**
-> This project builds an end-to-end analytics pipeline to surface that story from raw NHS England public data.
+**I rebuilt the financial statements of England's NHS trusts from published data, covering five years and at least 200 trusts a year, and reconciled the result to NHS England's official accounts.**
 
----
+The question behind the project is simple: **how healthy are the finances of NHS trusts, and where is the pressure greatest?**    
 
-## What this project is
+The sector moved from a £562 million surplus in 2021/22 to a £2.3 billion deficit in 2023/24. By 2025/26 the deficit was down to £501 million, but about one provider in three still spent more than it earned.
 
-An end-to-end financial analytics pipeline using **real NHS England Trust Accounts Consolidation (TAC) data**, covering **206 NHS Trusts and Foundation Trusts** across **three financial years (2021/22 – 2023/24)**.
+[See the Findings](financial_insights/README.md) | [Understand the Data](data_guide/README.md) | [See How It Was Built](data_pipeline/README.md) | [Read the Full Documentation](project_guide/project_documentation.md)
 
-It models the work of an NHS Trust finance analytics function: ingesting annual accounts data, computing sector KPIs against NHS FReM conventions, and producing board-ready outputs in Power BI.
+## Key Findings
 
-**Why it exists:** NHS England already publishes this data — it just doesn't publish it in usable form. TAC data is released as six separate Excel workbooks a year, in a long/narrow SubCode format designed for archival completeness, not analysis. There is no consolidated, multi-year, trust-level view anywhere in the public data as published. Building one means combining six files across three years, resolving inconsistent formats between them, and pivoting a SubCode taxonomy that isn't self-explanatory without a data dictionary — and the numbers it surfaces describe a sector in genuine distress (see [Key findings](#key-findings) below).
+<img src="project_guide/images/nhs_provider_deficit_chart.svg" alt="Column chart of the official NHS provider result. 2021/22: surplus of £562 million, 74 of 215 providers in deficit. 2022/23: deficit of £457 million, 105 of 212. 2023/24: deficit of £2,312 million, 136 of 211. 2024/25: deficit of £553 million, 112 of 210. 2025/26: deficit of £501 million, 72 of 205." width="100%" />
 
-**Objectives:**
+**Overall conclusion:** the sector has stabilised but has not recovered. The deficit is well below its 2023/24 peak, yet trusts still spend more than they earn, and they depend on new government capital to pay for buildings and equipment.
 
-1. Ingest and consolidate three years of published TAC data — six workbooks, 206 NHS organisations — into a single, queryable data warehouse
-2. Build a reusable, idempotent pipeline that can absorb a new year's data without manual rework or risk of duplication
-3. Compute the core NHS financial KPIs against NHS England's own published RAG thresholds, not an invented scoring system
-4. Keep the data model auditable — every figure traceable back to the exact source file, TAC schedule, and SubCode it came from
-5. Deliver the result as an interactive dashboard usable by a non-technical audience — a finance director or board — not just query output for another analyst
+### What the Financial Statements Show
 
-Full technical documentation, including the full business case, methodology, and stage-by-stage build notes: [PROJECT_DOCUMENTATION.md](PROJECT_DOCUMENTATION.md)
+All four main statements were rebuilt from the published account codes. Read together, they explain how a sector in deficit continues to operate and invest. Figures are for 2025/26 unless stated.
 
----
+**[Statement of Comprehensive Income](financial_insights/financial_statements/01_soci_comprehensive_income.ipynb): the loss is mostly an accounting one.** Income of £145.8bn did not cover operating costs of £147.1bn. Finance costs took the deficit for the year to £3.2bn. Of that, £2.7bn was impairment, a fall in the value of buildings and equipment that uses no cash. Without it, the deficit was £489m.
 
-## The six-stage pipeline
+**[Statement of Financial Position](financial_insights/financial_statements/02_sofp_financial_position.ipynb): short-term finances have weakened.** Trusts held net assets of £48.5bn, but current liabilities of £20.7bn now exceed current assets of £18.7bn. In 2021/22 the position was the other way round. Cash fell from £15.6bn to £10.0bn over the same period.
 
-Data moves in one direction only — source to dashboard — with each stage owned by a different technology:
+**[Statement of Changes in Equity](financial_insights/financial_statements/03_socie_changes_in_equity.ipynb): government funding is holding up the reserves.** Equity rose by £2.2bn despite the deficit, because trusts received £5.8bn of new public dividend capital. Over four years, the accumulated deficit in the income and expenditure reserve grew from £11.5bn to £26.9bn, partly because of a change in the accounting rules for private finance schemes.
 
-<p align="center">
-<img src="docs/images/pipeline_architecture.png" width="480" alt="Six-stage pipeline architecture: NHS England source files are manually downloaded into data/raw/, ingested by load_tac_data.py into MySQL staging (nhs_bronze), joined and upserted into MySQL analytics (nhs_silver) as a star schema, pivoted by SQL views into nhs_gold, exported by export_for_powerbi.py to CSV, and imported into the Power BI dashboard." />
-</p>
+**[Statement of Cash Flows](financial_insights/financial_statements/04_socf_cash_flows.ipynb): services generate cash, but not enough to fund investment.** Operations brought in £5.4bn. Trusts spent £8.1bn on property, equipment and intangible assets, and government capital covered the gap.
 
-| Stage | What it does |
-|-------|--------------|
-| ① NHS England (source) | NHS England's annual TAC publication — audited Trust accounts, consolidated and published as public data |
-| ② Raw Excel files | Six workbooks (~170MB) downloaded manually into `data/raw/` — a fixed, reproducible snapshot |
-| ③ MySQL staging (`nhs_bronze`) | `load_tac_data.py` lands the data close to verbatim — minimal transformation, full auditability |
-| ④ MySQL analytics (`nhs_silver` → `nhs_gold`) | Staging data resolved to ODS codes and upserted into a star schema (`nhs_silver`); SQL views in `nhs_gold` pivot SubCodes into KPI-ready and full statutory P&L/Balance Sheet tables |
-| ⑤ CSV exports | `export_for_powerbi.py` writes 11 flat CSVs — portable, no database connection required |
-| ⑥ Power BI dashboard | 5-page interactive report — the only stage a non-technical end user actually interacts with |
+### Where the Pressure Sits
 
-Full detail on each stage — including the schema, SQL, and design rationale — is in [PROJECT_DOCUMENTATION.md](PROJECT_DOCUMENTATION.md).
+Five studies take the analysis below the national total, to sectors, regions and individual trusts. They use the operating result each trust reported.
 
----
+**[Financial Pressure](financial_insights/financial_performance/01_financial_pressure.ipynb): the recovery has not reached acute hospitals.** Of 115 acute trusts, 73 made an operating loss, with a combined deficit of £1.27bn. Ambulance, community and specialist trusts were in surplus as groups.
 
-## Key findings
+**[Cost Drivers](financial_insights/financial_performance/02_cost_drivers.ipynb): pay absorbed most of the new funding.** Income rose by £30.2bn over four years and staff costs by £22.9bn, which is 69% of the whole cost increase. The cost of each full time equivalent member of staff at the median acute trust rose from £52.6k to £65.5k.
 
-| Metric | 2021/22 | 2022/23 | 2023/24 |
-|--------|---------|---------|---------|
-| Total NHS income | £110.3bn | £118.4bn | £129.2bn |
-| Total NHS expenditure | £108.7bn | £118.2bn | £130.8bn |
-| Sector operating surplus / (deficit) | **+£1.6bn** | +£148m | **−£1.6bn** |
-| Trusts in deficit | 37 of 211 | 85 of 207 | **124 of 206** |
-| Average EBITDA margin | 4.6% | 4.3% | 3.6% |
+**[Peer Benchmarking](financial_insights/financial_performance/03_peer_benchmarking.ipynb): a weak result needs explaining, not just ranking.** The acute trust with the lowest margin, Airedale, reported −15.5%. Impairments explain about two thirds of its deficit. The rest is a shortfall in running costs, with pay taking 74.2% of income.
 
-**The headline:** Pay inflation following the 2023 Agenda for Change uplift, combined with clinical supply cost pressures, drove expenditure growth of 10.7% in 2023/24 against income growth of 9.1%. More than half of all NHS Trusts ended 2023/24 in deficit — the worst collective financial position since NHS provider finance reporting began in its current form.
+**[Sector Trends](financial_insights/financial_performance/04_sector_trends.ipynb): margins have recovered less than half of what they lost.** The EBITDA margin fell from 4.70% to 3.71% by 2023/24 and is now 4.15%. For the 197 trusts present in all five years, income and costs both grew by 5.5% in the latest year.
 
----
+**[Benchmarking](financial_insights/financial_performance/05_benchmarking.ipynb): location matters more than size.** Two in three North West trusts made an operating loss, against fewer than one in four in London, the only region in surplus. The smallest and largest trusts had the same margin.
 
-## NHS domain coverage
+The [2025/26 Financial Review](financial_insights/reports/nhs_sector_financial_review_2526.md) brings these findings together in one report.
 
-This project applies real NHS finance conventions throughout:
+## Can the Figures Be Trusted?
 
-| Convention | Implementation |
-|-----------|----------------|
-| NHS Financial Reporting Manual (FReM) | IFRS-aligned chart of accounts, SoCI structure |
-| TAC worksheet mapping | TAC02 (I&E) · TAC08 (expenditure) · TAC09 (workforce) |
-| NHS period labels | M01 (April) → M12 (March); financial year not calendar year |
-| ODS organisation codes | 3-character provider codes (`org_code`) across all dimensions |
-| Agenda for Change pay context | Pay as % of income KPI; WTE cost benchmarking |
-| EBITDA margin RAG thresholds | ≥5% Green · 2–5% Amber · <2% Red (NHS England standard) |
-| Financial year labelling | `YYYY/YY` (e.g. `2023/24`); no calendar-month grain — TAC is an annual return |
+I tested the figures the way an auditor would expect:
 
----
+- **They agree to the official accounts.** Rebuilt on NHS England's own basis, the sector result is within £22 million of the published figure in every year. The number of trusts in deficit matches exactly in two years and is no more than two apart in the others.
+- **Every total re-adds.** Each total in the four main statements was recalculated from its lines, for every trust and every year, with no difference.
+- **The statements agree with each other.** The only cash differences, in six cases, are bank overdrafts, which the balance sheet and the cash flow statement show differently by design.
+- **Every load is controlled.** The load stops if a trust cannot be matched or a figure is duplicated, and each amount can be traced to its source file.
 
-## Technical skills demonstrated
+The working paper is the [Financial Reconciliation](financial_insights/reports/nhs_financial_reconciliation.md), and the reference copy of the [official 2025/26 accounts](data_guide/official_accounts/README.md) is in this repository.
 
-| Skill | Implementation |
-|-------|---------------|
-| Data engineering | Python pipeline ingesting 6 NHS Excel TAC files (~170MB) into MySQL |
-| Dimensional modelling | Star schema: `dim_trust` · `dim_financial_year` · `dim_worksheet` · `dim_subcode` → `fct_tac` (2.18M rows) |
-| SQL analytics | Analytical views for I&E, expenditure, workforce, KPIs, and sector scorecard |
-| Data quality | 10-query validation suite with expected-value assertions |
-| Financial KPIs | EBITDA margin · Pay % of income · Cost per WTE · Net surplus margin |
-| Power BI | 11-CSV export pipeline · 51 DAX measures · 5-page dashboard |
-| NHS domain knowledge | TAC subcode taxonomy · FReM conventions · sector benchmarks |
+## Explore the Project
 
----
+- **[Financial Insights](financial_insights/README.md):** what I found. The four financial statements, five performance studies, the ratios and the reports.
+- **[Data Guide](data_guide/README.md):** what the data means. It explains the NHS accounts in plain English, so any code can be followed to a line in a trust's accounts.
+- **[Data Pipeline](data_pipeline/README.md):** how I built it. The Python, SQL and Power BI, with a page for each.
+- **[Project Guide](project_guide/README.md):** how the project was run. The full documentation and the six stages.
 
-## Database schema
+**Short of time?** Open the [Statement of Comprehensive Income](financial_insights/financial_statements/01_soci_comprehensive_income.ipynb). It shows each SQL query with its result underneath, and needs nothing installed.
 
-Three MySQL databases, medallion-style:
+## How It Was Built
 
-**`nhs_bronze`** — raw landing layer
+<img src="project_guide/images/how_the_project_was_built.svg" alt="Six steps: published NHS England accounts in ten Excel workbooks, loaded and checked by Python, stored in MySQL as Bronze source records, a Silver clean ledger and Gold reporting views, then shown in notebooks and a Power BI report." width="100%" />
 
-| Table | Description |
-|-------|-------------|
-| `stg_tac_raw` | Raw ingest from all 6 TAC Excel files |
-| `stg_provider_list` | ODS provider reference |
+- **Python** loads the workbooks, matches every trust and runs the control checks.
+- **SQL** holds the ledger, lays out the financial statements and measures performance. No query names a year or a trust, so a new year needs no rewriting.
+- **Power BI** presents the results in a six page report, with its data model and [DAX measures](data_pipeline/power_bi/dax_measures.md) in this repository. The report is built and will be published next.
 
-**`nhs_silver`** — conformed layer
+## Skills Shown
 
-| Table | Rows | Description |
-|---|---|---|
-| `dim_trust` | 215 | Provider master — ODS code, sector, region, trust type |
-| `fct_tac` | 2,179,740 | Fact table: one row per org / year / subcode / data type |
-| `dim_subcode` | ~1,000 | SubCode → label reference, all 28 real TAC worksheets |
+- **Financial reporting:** all four main statements rebuilt from account codes: [Comprehensive Income](financial_insights/financial_statements/01_soci_comprehensive_income.ipynb), [Financial Position](financial_insights/financial_statements/02_sofp_financial_position.ipynb), [Changes in Equity](financial_insights/financial_statements/03_socie_changes_in_equity.ipynb) and [Cash Flows](financial_insights/financial_statements/04_socf_cash_flows.ipynb).
+- **Reconciliation:** project figures [agreed to the published accounts](financial_insights/reports/nhs_financial_reconciliation.md), with every remaining difference explained or reported.
+- **Financial analysis:** a [profit bridge](financial_insights/financial_performance/02_cost_drivers.ipynb), [peer benchmarking](financial_insights/financial_performance/03_peer_benchmarking.ipynb), [trend analysis](financial_insights/financial_performance/04_sector_trends.ipynb) and [key ratios](financial_insights/measures/key_ratios.md).
+- **SQL:** window functions, medians, rollups and reusable views. The [techniques are listed](financial_insights/README.md#sql-techniques-shown) with the query that uses each one.
+- **Python:** [data loading, validation and tests](data_pipeline/python/README.md).
+- **Data modelling:** a [star schema](project_guide/stages/04_data_modelling_and_analytics/README.md) for reporting in MySQL and Power BI.
 
-**`nhs_gold`** — curated analytical views, referencing `nhs_silver.*` tables
+## Points to Know
 
-| View | Rows | Description |
-|---|---|---|
-| `v_income_expenditure` | 624 | I&E summary per trust per year (SoCI — TAC02) |
-| `v_profit_and_loss` | 624 | Full statutory P&L — every real TAC02 SoCI/SOC line |
-| `v_expenditure_breakdown` | 624 | Pay / non-pay / drugs / depreciation split (TAC08) |
-| `v_workforce` | 624 | Staff costs and WTE (TAC09) |
-| `v_balance_sheet` | 624 | Full statutory Balance Sheet — all 40 TAC03 SoFP `BAL*` lines |
-| `v_kpis` | 624 | Computed KPIs with RAG status |
-| `v_trust_annual_scorecard` | 624 | Wide view combining all metrics |
+- **Two measures of deficit are used.** The chart shows NHS England's official measure, which leaves out falls in asset values and transfers between bodies. The performance notebooks use the operating result each trust reported, which includes falls in asset values but not finance costs. That is why they count 103 trusts in deficit in 2025/26 and the official figure is 72.
+- **Some trusts are missing.** The data leaves out trusts whose accounts were not final. In 2025/26 it holds 200 of the 205 providers, and the [missing trusts are listed](financial_insights/reports/nhs_financial_reconciliation.md#53-the-missing-trusts). Totals for different years therefore cover slightly different trusts.
+- **2023/24 is not fully comparable.** Its deficit includes £1.094 billion from a change in the accounting for private finance schemes under IFRS 16.
+- **The figures are annual and actual.** The data holds no budgets, forecasts or monthly results.
 
----
+**Data source:** [NHS England Trust Accounts Consolidation data](https://www.england.nhs.uk/financial-accounting-and-reporting/nhs-providers-tac-data-publications/).
 
-## Project structure
+**Official accounts:** [2021/22](https://www.gov.uk/government/publications/consolidated-nhs-provider-accounts-2021-to-2022) | [2022/23](https://www.gov.uk/government/publications/consolidated-nhs-provider-accounts-2022-to-2023) | [2023/24](https://www.gov.uk/government/publications/consolidated-nhs-provider-accounts-2023-to-2024) | [2024/25](https://www.england.nhs.uk/long-read/consolidated-nhs-provider-accounts-2024-25/) | [2025/26](https://www.gov.uk/government/publications/consolidated-nhs-provider-accounts-2025-to-2026)
 
-```text
-portfolio-01-nhs-trust-financial-analytics/
-│
-├── README.md                          ← Quick-start summary
-├── PROJECT_DOCUMENTATION.md           ← Full technical documentation
-├── CLAUDE.md                          ← AI coding assistant instructions; real architecture reference
-│
-├── agent_docs/                        ← Domain knowledge reference (see note under stage ④ re: scope)
-│   ├── data_dictionary.md             ← TAC columns and SubCode reference
-│   ├── kpi_definitions.md             ← KPI formulas and RAG thresholds
-│   └── report_calendar.md             ← NHS period table and reporting cycle
-│
-├── data/                              ← git-ignored; regenerated by the pipeline, not committed
-│   ├── raw/                           ← Source NHS Excel files — stage ②
-│   │   ├── TAC_NHS_trusts_2021-22.xlsx
-│   │   ├── TAC_NHS_foundation_trusts_2021-22.xlsx
-│   │   ├── TAC_NHS_trusts_2022-23.xlsx
-│   │   ├── TAC_NHS_foundation_trusts_2022-23.xlsx
-│   │   ├── TAC_NHS_trusts_2023-24.xlsx
-│   │   └── TAC_NHS_foundation_trusts_2023-24.xlsx
-│   └── processed/
-│       ├── validation_report.csv      ← Output of validate_tac_data.py — stage ④
-│       └── powerbi_export/            ← Eleven CSV files for Power BI — stage ⑤
-│           ├── dim_trust.csv
-│           ├── dim_financial_year.csv
-│           ├── ie_summary.csv
-│           ├── expenditure_breakdown.csv
-│           ├── workforce.csv
-│           ├── kpis.csv
-│           ├── income_detail.csv
-│           ├── expenditure_detail.csv
-│           ├── profit_and_loss.csv
-│           ├── balance_sheet.csv
-│           └── sector_benchmarks.csv
-│
-├── docs/
-│   └── images/                        ← Screenshots and diagrams embedded in PROJECT_DOCUMENTATION.md
-│       ├── pipeline_architecture.png
-│       ├── mysql_client_server.png
-│       ├── star_schema.png
-│       └── powerbi_model.png
-│
-├── python/
-│   ├── CLAUDE.md                      ← Python layer coding standards
-│   ├── ingestion/
-│   │   ├── load_tac_data.py           ← Main ingestion script — stages ③④
-│   │   └── build_subcode_reference.py ← One-off dim_subcode label generator (not in the daily pipeline)
-│   ├── transformation/                ← Enrichment and validation — stage ④
-│   │   ├── transform_tac_data.py
-│   │   └── validate_tac_data.py
-│   └── reporting/
-│       └── export_for_powerbi.py      ← CSV export script — stage ⑤
-│
-├── sql/
-│   ├── CLAUDE.md                      ← SQL layer coding standards
-│   ├── schema/
-│   │   ├── create_tables_mysql.sql    ← Full schema: staging + dims + fact + views — stages ③④
-│   │   └── create_tables.sql          ← PostgreSQL equivalent (reference)
-│   ├── views/                         ← Standalone, canonical version of each v_* view — stage ④
-│   │   ├── v_income_expenditure.sql
-│   │   ├── v_profit_and_loss.sql
-│   │   ├── v_expenditure_breakdown.sql
-│   │   ├── v_workforce.sql
-│   │   ├── v_balance_sheet.sql
-│   │   ├── v_kpis.sql
-│   │   ├── v_trust_annual_scorecard.sql
-│   │   └── v_validation_checks.sql    ← 10 data quality checks with expected values
-│   └── analysis/                      ← Standalone, presentation-ready analytical queries
-│       ├── sector_trend_analysis.sql
-│       └── benchmarking_analysis.sql
-│
-├── power_bi/
-│   ├── CLAUDE.md                      ← Power BI coding standards
-│   ├── setup_guide.md                 ← Model relationships, DAX, page specs — stage ⑥
-│   ├── dax_measures.md                ← All 51 measures, human-readable — stage ⑥
-│   └── dax/
-│       └── _Measures.tmdl             ← Exact createOrReplace export from Power BI Desktop
-│
-├── reports/
-│   ├── CLAUDE.md                      ← Report narrative standards (FReM)
-│   └── nhs_sector_financial_review_2324.md ← Annual sector outturn narrative built on this data
-│
-└── notebook/                           ← Stage-by-stage build notes kept while developing the pipeline
-    ├── stage_01_nhs_england_source.md
-    ├── stage_02_raw_excel_files.md
-    ├── stage_03_mysql_staging.md
-    ├── stage_04_mysql_analytics.md
-    ├── stage_05_csv_exports.md
-    └── stage_06_powerbi_dashboard.md
-```
+**Run it yourself:** the steps are in the [project documentation](project_guide/project_documentation.md#31-running-the-pipeline). The NHS workbooks are free to download and are not stored here.
 
----
+This is an independent portfolio project. It is not produced or endorsed by NHS England.
 
-## Power BI outputs
+## Author
 
-| File | Rows | Purpose |
-|------|------|---------|
-| `dim_trust.csv` | 215 | Trust slicer — sector, region, trust type |
-| `dim_financial_year.csv` | 5 | Year slicer |
-| `kpis.csv` | 624 | KPI scorecards and scatter plots |
-| `ie_summary.csv` | 624 | I&E waterfall and trend lines |
-| `expenditure_breakdown.csv` | 624 | Pay vs non-pay breakdown |
-| `workforce.csv` | 624 | WTE and staff cost analysis |
-| `income_detail.csv` | 9,144 | Income drilldown by TAC line item |
-| `expenditure_detail.csv` | 11,856 | Cost drilldown by TAC line item |
-| `profit_and_loss.csv` | ~624 | Full statutory P&L — every real TAC02 SoCI/SOC line |
-| `balance_sheet.csv` | ~624 | Full statutory Balance Sheet — all 40 TAC03 SoFP lines |
-| `sector_benchmarks.csv` | 30 | Aggregated sector benchmarks |
-
----
-
-## Reproduce from scratch
-
-**Prerequisites:** Python 3.11+ · MySQL 8.0+ · NHS TAC Excel files in `data/raw/`
-
-```bash
-# 1. Create schema and seed dimensions
-#    Run sql/schema/create_tables_mysql.sql in MySQL Workbench or DbVisualizer
-
-# 2. Ingest all 6 NHS TAC files (~10 minutes)
-python python/ingestion/load_tac_data.py
-
-# 3. Validate the load
-#    Run sql/views/v_validation_checks.sql — 10 queries with expected values
-
-# 4. Export for Power BI
-python python/reporting/export_for_powerbi.py
-#    Writes 11 CSVs to data/processed/powerbi_export/
-
-# 5. Build the dashboard
-#    Follow power_bi/setup_guide.md
-```
-
-**Python dependencies:** `pandas` · `sqlalchemy` · `pymysql` · `openpyxl`
-
----
-
-## Data notes
-
-- Source: [NHS England TAC publications](https://www.england.nhs.uk/financial-accounting-reporting-systems/nhs-england-finance-returns-publications-guidance/trust-accounts-consolidation-tac/) — publicly available, updated annually
-- Each annual file includes Prior Year (PY) rows; the pipeline retains Current Year (CY) only to prevent double-counting
-- Total WTE (`STA0410`) is the reliable workforce metric; WTE by staff group has subcode ambiguity in the TAC format
-- 2021/22 source files use slightly different column naming (`Organisation Name` with space; `Value number`) — handled in the ingestion layer
-
----
-
-*For full technical documentation, NHS background, data model detail, and analytical narrative: [PROJECT_DOCUMENTATION.md](PROJECT_DOCUMENTATION.md)*
+**Teslim Adeyanju** | [Portfolio](https://adeyanjuteslim.co.uk) | [LinkedIn](https://www.linkedin.com/in/adeyanjuteslimuthman)

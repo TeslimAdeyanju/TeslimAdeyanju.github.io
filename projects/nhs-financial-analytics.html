@@ -169,8 +169,10 @@
     <div class="container">
       <div class="content-block fade-in-up" style="text-align: center;">
         <h2 class="section-heading">Overview</h2>
+        <p><strong>What is driving NHS trusts in England into deficit, and which trusts are most affected?</strong></p>
+        <p>Pay is the main driver, because it has grown faster than income. Falls in the value of buildings and equipment add to it. Acute hospitals are the most affected, especially the smaller ones.</p>
         <p>NHS trusts in England moved from a £562 million surplus in 2021/22 to a £2.3 billion deficit in 2023/24. By 2025/26 the deficit was down to £501 million, but about one provider in three still spent more than it earned. These are NHS England's official figures, which leave out falls in the value of buildings and equipment.</p>
-        <p>NHS England publishes the accounts behind these figures as two Excel workbooks a year, listed by account code. This project brings five years of them, ten workbooks covering at least 200 trusts a year, into one MySQL database. It then rebuilds the four main financial statements in SQL, reconciles them to the official accounts and explains where the financial pressure sits. Every figure can be traced back to its source file, and a six page Power BI report is in progress.</p>
+        <p>NHS England publishes the accounts behind these figures as two Excel workbooks a year, listed by account code. This project brings five years of them, ten workbooks covering at least 200 trusts a year, into one MySQL database. It then rebuilds the four main financial statements in SQL, reconciles them to the official accounts and tests six hypotheses about what drives the deficits and where they fall. Every figure can be traced back to its source file, and a six page Power BI report is in progress.</p>
       </div>
     </div>
   </section>
@@ -211,7 +213,7 @@
       <div class="tech-grid">
         <div class="tech-col">
           <h3 class="tech-cat">Data Engineering</h3>
-          <p>Python pipeline loading ten Excel workbooks into MySQL in Bronze, Silver and Gold layers, then tested by a suite of 28 data checks</p>
+          <p>Python pipeline loading ten Excel workbooks into MySQL in Bronze, Silver and Gold layers, then tested by a suite of data checks</p>
         </div>
         <div class="tech-col">
           <h3 class="tech-cat">Dimensional Modelling &amp; SQL</h3>
@@ -234,7 +236,7 @@
     <div class="container">
       <div class="content-block block-center fade-in-up" style="text-align: center; max-width: 720px;">
         <h2 class="section-heading">Project README</h2>
-        <p>The business question: how healthy are the finances of NHS trusts, and where is the pressure greatest? The full answer is below.</p>
+        <p>The full findings, including the result of each of the six hypotheses, are below.</p>
       </div>
       <div class="readme-box">
         <div class="readme-content" data-readme-repo="TeslimAdeyanju/NHS-Trust-Financial-Analytics" data-readme-branch="main" data-readme-autoload></div>

@@ -2250,7 +2250,7 @@ a:hover { text-decoration: none; }
   opacity: 0;
   animation: fadeInUp 0.8s ease forwards;
   position: relative;
-  padding-left: 60px;
+  padding-left: 28px;
 }
 
 .diff-number {
@@ -2258,10 +2258,10 @@ a:hover { text-decoration: none; }
   left: 0;
   top: 0;
   font-family: 'EB Garamond', Garamond, Georgia, serif;
-  font-size: 2.5rem;
-  font-weight: 800;
-  color: rgba(59,130,246,.1);
-  line-height: 1;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--dark);
+  line-height: inherit;
 }
 
 .diff-card h3 {
@@ -2605,9 +2605,12 @@ a:hover { text-decoration: none; }
   color: #E2E8F0;
 }
 
-[data-theme="dark"] .impact-metric,
-[data-theme="dark"] .diff-number {
+[data-theme="dark"] .impact-metric {
   color: #60A5FA;
+}
+
+[data-theme="dark"] .diff-number {
+  color: #F1F5F9;
 }
 
 [data-theme="dark"] .impact-desc,
@@ -2711,10 +2714,6 @@ a:hover { text-decoration: none; }
 
   .contact-links {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .diff-number {
-    font-size: 2rem;
   }
 
   .cta-block h2 {
@@ -3364,7 +3363,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   /* What Makes Me Different: small number inline with the title, full-width text */
   .diff-cards { gap: 22px; margin-top: 24px; }
   .diff-cards .diff-card { padding-left: 0; }
-  .diff-number { position: static; display: inline-block; font-size: 1rem; color: var(--blue); margin-right: 8px; vertical-align: baseline; }
+  .diff-number { position: static; display: inline-block; font-size: 1.05rem; margin-right: 6px; vertical-align: baseline; }
   .diff-card h3 { display: inline; font-size: 1.05rem; }
   .diff-card p { margin-top: 8px; font-size: .95rem; line-height: 1.6; }
 
@@ -3648,10 +3647,8 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .post-takeaways { border-left-color: #8B5CF6; background: rgba(139,92,246,.07); margin-top: 34px; }
 .post-takeaways::before { content: "Key takeaways"; color: #6D28D9; }
 .post-summary > :last-child, .callout > :last-child, .post-takeaways > :last-child { margin-bottom: 0; }
-/* Steps */
-.post-article ol.steps { list-style: none; padding-left: 0; counter-reset: st; }
-.post-article ol.steps > li { counter-increment: st; position: relative; padding-left: 44px; margin-bottom: 14px; }
-.post-article ol.steps > li::before { content: counter(st); position: absolute; left: 0; top: 2px; width: 30px; height: 30px; border-radius: 50%; background: var(--blue); color: #fff; font: 700 .9rem/30px var(--font); text-align: center; }
+/* Steps: ordinary list numbers in the text colour, no coloured circles */
+.post-article ol.steps > li { margin-bottom: 12px; }
 /* Auto table of contents */
 .post-toc { border: 1px solid var(--gray-200); border-radius: 10px; background: var(--gray-50); padding: 12px 18px; margin: 0 0 28px; font-family: var(--font); font-size: .95rem; line-height: 1.5; }
 .post-toc summary { cursor: pointer; font-weight: 700; color: var(--dark); }
@@ -3678,7 +3675,6 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .post-wrap { padding: 0 12px; }
   .post-article { padding: 24px 18px; font-size: 1.02rem; line-height: 1.7; }
   .post-article h2 { font-size: 1.3rem; margin-top: 34px; }
-  .post-article ol.steps > li { padding-left: 40px; }
 }
 
 /* ── Blog index: subject tabs and card grid ── */

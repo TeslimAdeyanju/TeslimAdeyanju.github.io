@@ -1,0 +1,43 @@
+[
+  {
+    "title": "Which Decision Did Your Report Change?",
+    "text": "Answer three questions before you build a finance report:",
+    "points": [
+      ["1. The decision", "What will somebody do with it?"],
+      ["2. The person", "Who makes that decision?"],
+      ["3. The date", "When do they have to decide?"]
+    ]
+  },
+  {
+    "title": "Turn the report title into a decision",
+    "points": [
+      ["A subject", "“Overheads by cost centre”"],
+      ["A decision", "“Which cost centres need a spending freeze this month?”"],
+      ["Do this", "Write the decision at the top of the page, with one name and one date."]
+    ]
+  },
+  {
+    "title": "Page views do not show what changed",
+    "points": [
+      ["What views tell you", "Somebody opened the report."],
+      ["What they miss", "A pricing report can be opened once a month and still change a price."],
+      ["Ask the reader", "“What did you do differently because of this?”"]
+    ]
+  },
+  {
+    "title": "Keep a decision log after every month end",
+    "points": [
+      ["Write down", "The report, the decision, who made it and the date."],
+      ["If there is no decision", "Ask the reader what they need, or whether they still need it."],
+      ["Keep in any case", "Statutory, tax and control reports."]
+    ]
+  },
+  {
+    "title": "A price went up because of your report. How much of the gain can you claim?",
+    "text": "My blog post works through the figures and the wording to use.",
+    "points": [
+      ["Read More:", "Which Decision Did Your Report Change?"],
+      ["On my blog", "Tap the link in my profile."]
+    ]
+  }
+]

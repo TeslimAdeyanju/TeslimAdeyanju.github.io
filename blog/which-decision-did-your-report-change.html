@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-4DHPYHV2EH"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-4DHPYHV2EH');
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Which Decision Did Your Report Change? | Teslim Adeyanju</title>
+  <meta name="description" content="How a finance analyst or management accountant can tie each report to a decision, find the ones nobody acts on, and value the ones that help, with SQL." />
+  <meta name="author" content="Teslim Adeyanju" />
+  <meta property="og:title" content="Which Decision Did Your Report Change?" />
+  <meta property="og:description" content="How a finance analyst or management accountant can tie each report to a decision, find the ones nobody acts on, and value the ones that help, with SQL." />
+  <meta property="og:url" content="https://adeyanjuteslim.co.uk/blog/which-decision-did-your-report-change.html" />
+  <meta property="og:image" content="https://adeyanjuteslim.co.uk/assets/img/blog/which-decision-did-your-report-change.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:type" content="article" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://adeyanjuteslim.co.uk/assets/img/blog/which-decision-did-your-report-change.png" />
+  <link rel="canonical" href="https://adeyanjuteslim.co.uk/blog/which-decision-did-your-report-change.html" />
+  <link rel="icon" href="../favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="96x96" href="../assets/img/icons/icon-96.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="../assets/img/icons/icon-48.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/icons/icon-32.png" />
+  <link rel="apple-touch-icon" href="../assets/img/icons/apple-touch-icon.png" />
+  <script>(function(){var t=localStorage.getItem('theme')||'light';document.documentElement.setAttribute('data-theme',t);})();</script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Which Decision Did Your Report Change?",
+  "description": "How a finance analyst or management accountant can tie each report to a decision, find the ones nobody acts on, and value the ones that help, with SQL.",
+  "url": "https://adeyanjuteslim.co.uk/blog/which-decision-did-your-report-change.html",
+  "datePublished": "2026-12-29",
+  "author": { "@type": "Person", "name": "Teslim Adeyanju", "url": "https://adeyanjuteslim.co.uk" }
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/styles.css?v=20261226b" />
+  <style>
+    .gdpr-banner { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(30,30,30,0.95); color: #fff; padding: 20px; text-align: center; z-index: 9999; font-size: 14px; }
+    .gdpr-banner a { color: #60A5FA; text-decoration: none; margin: 0 5px; }
+    .gdpr-banner button { background: #3B82F6; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; margin-left: 15px; font-size: 14px; }
+    .gdpr-banner button:hover { background: #2563EB; }
+  </style>
+  <script>
+    if (!localStorage.getItem('gdpr-consent')) {
+      document.addEventListener('DOMContentLoaded', function() {
+        const banner = document.createElement('div');
+        banner.className = 'gdpr-banner';
+        banner.innerHTML = `We use analytics to understand your experience. By continuing, you accept our privacy policy. <button onclick="document.querySelector('.gdpr-banner').remove(); localStorage.setItem('gdpr-consent', 'true');">Got it</button>`;
+        document.body.appendChild(banner);
+      });
+    }
+  </script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- ══ NAV ══ -->
+  <header class="nav" id="site-header">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo" aria-label="Teslim Adeyanju, home"><span class="nl-name">Teslim Adeyanju</span></a>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu">☰</button>
+      <nav class="nav-links" id="nav-links">
+        <div class="nav-item">
+          <button type="button" class="nav-top" aria-expanded="false" aria-controls="nav-panel-about">About<svg class="nav-chev" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav-panel" id="nav-panel-about"><div class="nav-panel-in">
+            <div class="nav-col"><p class="nav-col-hd">Get to know me</p>
+              <a href="../index.html#about">About me</a>
+              <a href="../about.html">My full story</a>
+              <a href="../assets/files/Teslim_Adeyanju_Resume.pdf" target="_blank" rel="noopener">View resume</a>
+              <a href="https://coreinsightadvisory.co.uk/" target="_blank" rel="noopener">My consulting</a>
+            </div>
+            <div class="nav-col"><p class="nav-col-hd">Skills &amp; experience</p>
+              <a href="../index.html#skills">Tools</a>
+              <a href="../index.html#education">Education</a>
+              <a href="../index.html#certifications">Certifications</a>
+              <a href="../index.html#experience">Experience</a>
+            </div>
+          </div></div>
+        </div>
+        <div class="nav-item">
+          <button type="button" class="nav-top" aria-expanded="false" aria-controls="nav-panel-projects">Projects<svg class="nav-chev" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav-panel" id="nav-panel-projects"><div class="nav-panel-in">
+            <div class="nav-col"><p class="nav-col-hd">Featured case studies</p>
+              <a href="../projects/fda-toolkit.html">FDA Toolkit</a>
+              <a href="../projects/nhs-financial-analytics.html">NHS Trust Financial Analytics</a>
+              <a href="../projects/financial-report-intelligence-system.html">Financial Report Intelligence System</a>
+              <a href="../projects/hmrc-tax-rag-assistant.html">HMRC Tax RAG Assistant</a>
+              <a href="../projects/financial-forecasting-variance.html">Financial Forecasting &amp; Variance Analysis</a>
+            </div>
+            <div class="nav-col"><p class="nav-col-hd">More case studies</p>
+              <a href="../projects/stock-market-analysis.html">Stock Market Risk Analysis</a>
+              <a href="../projects/advanced-sql-analytics.html">Advanced SQL Analytics</a>
+              <a href="../projects/financial-performance-analytics-powerbi.html">Financial Performance Analytics Model</a>
+              <a href="../projects/superstore-sales-prediction.html">Superstore Sales &amp; Profit Prediction</a>
+              <a href="../projects/nhs-waiting-list-analytics.html">NHS Waiting List Analytics</a>
+            </div>
+            <div class="nav-col"><p class="nav-col-hd">Explore</p>
+              <a href="../index.html#projects">All featured projects</a>
+              <a href="../portfolio.html">Full portfolio</a>
+            </div>
+          </div></div>
+        </div>
+        <div class="nav-item">
+          <button type="button" class="nav-top" aria-expanded="false" aria-controls="nav-panel-blog">Blog<svg class="nav-chev" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav-panel" id="nav-panel-blog"><div class="nav-panel-in">
+            <div class="nav-col"><p class="nav-col-hd">Subjects</p>
+              <a href="../blog.html">All posts</a>
+              <a href="../blog.html#power-bi">Power BI &amp; DAX</a>
+              <a href="../blog.html#sql">SQL &amp; Databases</a>
+              <a href="../blog.html#python">Python &amp; Automation</a>
+              <a href="../blog.html#finance">Finance &amp; Accounting</a>
+              <a href="../blog.html#notes">Study notes</a>
+            </div>
+            <div class="nav-col"><p class="nav-col-hd">Latest post</p>
+              <a href="../blog/which-decision-did-your-report-change.html" aria-current="page">Which Decision Did Your Report Change?</a>
+              <a href="../blog/when-a-result-looks-too-good-look-again.html">When Revenue Looks Too Good, Look Again</a>
+              <a href="../blog/metric-tree-why-the-number-moved.html">Use a Metric Tree to Find Why the Number Moved</a>
+              <a href="../blog/prove-the-number-before-you-trust-the-report.html">Prove the Number Before You Trust the Report</a>
+              <a href="../blog/value-chain-and-value-system.html">Use the Value Chain to Find Where Value Is Created</a>
+              <a href="../blog/check-ai-confidence-before-you-trust-it.html">Check an AI Confidence Score Before You Trust It</a>
+            </div>
+          </div></div>
+        </div>
+        <a href="../index.html#connect">Contact</a>
+      </nav>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle colour theme"><svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"/></svg></button>
+    </div>
+  </header>
+
+  <!-- ══ HERO ══ -->
+  <section class="about-hero">
+    <div class="container">
+      <div class="hero-content hero-content-center fade-in">
+        <div class="post-tags"><span class="blog-tag" style="--ac:#F59E0B">Finance Business Partnering</span><span class="blog-tag" style="--ac:#F59E0B">Reporting</span></div>
+        <h1 class="hero-title">Which Decision Did Your Report Change?</h1>
+        <p class="hero-subtitle">Name the decision, the person and the date before you build it. Then ask what happened next.</p>
+        <p class="post-meta">By Teslim Adeyanju · <time datetime="2026-12-29">29 December 2026</time> · <span data-read-time>3 min read</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ POST ══ -->
+  <section class="about-section" id="main">
+    <div class="post-wrap">
+      <article class="post-article" data-subject="finance">
+        <div class="post-summary">
+          <p>The month end pack goes out on time and nobody asks a question. Did it help anyone decide anything? This post shows a finance analyst, management accountant or finance business partner how to tie each report to a decision, find the reports that nobody acts on, and put an honest figure on the ones that make a difference. It then covers what Christopher Fricker, who moved from finance to leading analytics teams, says about proving the value of that work.</p>
+        </div>
+
+        <div data-toc></div>
+
+        <h2>About the episode</h2>
+        <p>These are my own notes on "From financial analyst to director of analytics, how to get promoted quickly, 7 elements of influence - Christopher Fricker - The Data Scientist Show #085", from the podcast <strong>Daliana's Game</strong>. Daliana Liu is the host and Christopher Fricker is the guest.</p>
+        <p><strong>Show notes:</strong> Fricker is a senior director in analytics and business intelligence at Renaissance Learning. The notes say that Fricker started in finance and later worked as a data science consultant with Meta, Netflix and technology companies that were preparing to list. Fricker says in the episode that the views are personal and not those of Renaissance.</p>
+        <p>The next four sections are my own additions. They turn the main idea of the episode into something a finance team can use at month end. The notes on the episode follow them.</p>
+
+        <h2>Three questions to answer before you build a report</h2>
+        <p>Write the answers at the top of the page, or in the notes behind it. If you cannot answer them, speak to the person who asked for the report before you open Excel or Power BI.</p>
+        <ol class="steps">
+          <li><strong>What decision is it for?</strong> "Overheads by cost centre" is a subject. "Which cost centres need a spending freeze this month?" is a decision.</li>
+          <li><strong>Who makes that decision?</strong> Name one person. "Management" cannot reply to an email.</li>
+          <li><strong>When do they make it?</strong> A perfect figure on day ten is no use to somebody who decides on day five.</li>
+        </ol>
+
+        <h2>Page views tell you who looked, not what changed</h2>
+        <p>Fricker counts page views on dashboards, and wishes it were possible to see what people did next. You can get closer to that by keeping a short decision log beside the usage figures. After each month end, ask the owner of each report one question: "What did you do differently because of this?" Write down the decision, the owner and the date.</p>
+        <p>Here is an invented example with four finance reports:</p>
+        <table>
+          <thead><tr><th>Report</th><th>Hours a month</th><th>Views</th><th>Decisions</th></tr></thead>
+          <tbody>
+            <tr><td>Overheads by cost centre</td><td>16</td><td>25</td><td><strong>0</strong></td></tr>
+            <tr><td>Monthly results pack</td><td>30</td><td>42</td><td>1</td></tr>
+            <tr><td>Price and margin</td><td>6</td><td><strong>3</strong></td><td>1</td></tr>
+            <tr><td>Aged debtors</td><td>8</td><td>20</td><td>2</td></tr>
+          </tbody>
+        </table>
+        <p>On views alone, price and margin is the report to drop. It was opened three times. But one of those visits led to a price change, and the next section shows what that was worth. Overheads by cost centre looks healthy with 25 views, yet nobody could name anything they did with it, and it takes 16 hours a month.</p>
+        <p>This SQL builds the table. It counts views and decisions separately before joining them, because joining both logs directly to the reports would <a href="when-a-result-looks-too-good-look-again.html">count some rows more than once</a>:</p>
+<pre><code>-- One row per report: effort, views and decisions
+WITH views AS (
+    -- Count the views first, so there is one row per report
+    SELECT report, COUNT(*) AS views
+    FROM report_views
+    GROUP BY report
+),
+decisions AS (
+    -- Do the same for the decision log
+    SELECT report, COUNT(*) AS decisions
+    FROM decision_log
+    GROUP BY report
+)
+SELECT r.report,
+       r.hours_per_month,
+       COALESCE(v.views, 0)     AS views,
+       COALESCE(d.decisions, 0) AS decisions
+FROM reports AS r
+-- LEFT JOIN keeps a report that nobody opened or acted on
+LEFT JOIN views     AS v ON v.report = r.report
+LEFT JOIN decisions AS d ON d.report = r.report
+ORDER BY decisions, views DESC;</code></pre>
+        <p>I ran it in SQLite on the invented data and it returns the figures in the table. It is standard SQL, but test it on your own database first.</p>
+        <div class="callout warning"><p>No recorded decision does not mean that a report is useless. Statutory, tax and control reports exist because they must, and a review that finds nothing wrong still has value. Use the log to start a conversation with the reader, not to delete a report.</p></div>
+
+        <h2>How much of the result can your report claim?</h2>
+        <p>Suppose the commercial manager looks at the price and margin report and raises one price from £20.00 to £20.50. The figures are invented. The variable cost is £12.00 a unit. The forecast at the old price was 40,000 units, and 39,000 were sold at the new one.</p>
+        <p>The tempting claim is 50p on 40,000 units, or £20,000. That ignores the customers who bought less. Compare the contribution, which is the selling price less the variable cost, before and after:</p>
+        <table>
+          <thead><tr><th></th><th>Old price, forecast</th><th>New price, actual</th><th>Difference</th></tr></thead>
+          <tbody>
+            <tr><td>Units</td><td>40,000</td><td>39,000</td><td>1,000 fewer</td></tr>
+            <tr><td>Contribution per unit</td><td>£8.00</td><td>£8.50</td><td>£0.50 more</td></tr>
+            <tr><td><strong>Total contribution</strong></td><td><strong>£320,000</strong></td><td><strong>£331,500</strong></td><td><strong>£11,500 more</strong></td></tr>
+          </tbody>
+        </table>
+        <p>The higher price added £19,500 on the units sold, and the lost units cost £8,000. The decision was worth £11,500.</p>
+        <p>The report did not earn that £11,500. The commercial manager did, by noticing the point and taking the risk. So the answer is that your report can claim to have <strong>supported</strong> the decision, and the full value stays with the person who made it. Three rules keep that honest:</p>
+        <ol class="steps">
+          <li><strong>Agree the figure with the owner.</strong> If the person who made the decision does not accept the £11,500, do not use it.</li>
+          <li><strong>Say "supported", not "generated".</strong> For example: "The price and margin report supported a price change worth £11,500 in contribution, agreed with the commercial manager."</li>
+          <li><strong>Never add these figures to the company's results.</strong> The £11,500 is already in the sales figures. Sales, marketing and finance may all have supported the same decision, so adding up their claims counts it several times.</li>
+        </ol>
+
+        <h2>What each finance role can do</h2>
+        <p>Titles vary between companies, but the work often divides like this:</p>
+        <table>
+          <thead><tr><th>Role</th><th>What to do this month</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Management accountant</strong></td><td>Put the decision, the owner and the date at the top of each page in the month end pack</td></tr>
+            <tr><td><strong>Finance analyst</strong></td><td>End each variance comment with the choice it leads to, not only the reason for it</td></tr>
+            <tr><td><strong>Financial data analyst</strong></td><td>Keep the usage figures and the decision log together, so that both can be reviewed</td></tr>
+            <tr><td><strong>Finance business partner</strong></td><td>Ask each budget holder what they did differently, and record the answer in their words</td></tr>
+          </tbody>
+        </table>
+
+        <h2>Large company process and start-up speed</h2>
+        <p>Now to the episode. Fricker began at Johnson &amp; Johnson, which Fricker describes as more than 130 years old, and compares that with an average stay of about 24 years in the S&amp;P 500 index of large American companies. The lessons there were soft skills, running a large enterprise and developing talent.</p>
+        <p>Meta and Netflix showed Fricker a completely different way of working. The point is that the two sets of habits complement each other.</p>
+
+        <h2>Authority comes from a title, power comes from skill</h2>
+        <p>Training at Johnson &amp; Johnson taught Fricker the difference between authority and power. Authority comes with a title and a rank. Power most often comes from technical competence, and leaders who rely only on authority can end up in difficult positions. Fricker encourages managers to keep some time for building things and writing code.</p>
+        <p>Artificial intelligence changes what that competence is. Fricker expects the barrier to learning SQL to keep falling. It is hard to picture hiring ten SQL experts in five years, but easy to picture hiring ten people who really know accounting.</p>
+        <p><strong>In finance:</strong> this is encouraging for accountants who learn data tools. Knowing why an accrual reverses, or why profit and cash differ, is the part that Fricker expects to become more valuable.</p>
+
+        <h2>Start with the first question, then decide quickly</h2>
+        <p>Fricker was still a student when the economy collapsed in 2008, and economists could not explain why. That led to studying economics, which needed finance, which needed accounting, which needed an understanding of the systems that hold accounting data, and so of computers. Fricker calls this first principles thinking: question everything from the beginning, and treat finding a good question as step zero.</p>
+        <p>Fricker adds a limit. A business has to make decisions very quickly, so this is not an invitation to sit and ponder for hours.</p>
+
+        <h2>One day of delay costs more than people think</h2>
+        <p>Fricker starts from the cost of time, and says that studying finance helps you to see it, because a delay compounds over many years. Moving faster is therefore usually worth more than waiting for perfect information. Fricker recalls a rule of thumb from Jeff Bezos about deciding with 70 percent of the information you wish you had. It comes from the Amazon letter to shareholders for 2016, which adds that waiting for 90 percent usually means you are being slow.</p>
+        <p>Fricker also dislikes the habit of planning everything in two week blocks, because most things can be done much faster.</p>
+        <p><strong>In finance:</strong> this suits a flash result or a forecast, clearly labelled as an estimate. It does not suit the final accounts or a tax return, where the figure has to be right.</p>
+
+        <h2>Accounting was the original data science</h2>
+        <p>Fricker tells data scientists not to be afraid of finance, and calls accounting the original programming language of a company. The advice is to learn how the profit and loss account, the balance sheet and the cash flow statement work. Fricker thinks a couple of weeks and some free videos are enough to begin, without a degree. The reward is that you start to understand what motivates business leaders.</p>
+        <div class="callout note"><p><strong>A correction from me:</strong> in the episode Fricker says that Luca Pacioli invented double entry bookkeeping in the 1500s. Pacioli published the first printed description of it in Venice in 1494, and the method was already in use by merchants before then.</p></div>
+
+        <h2>A company is a computer made of people</h2>
+        <p>Fricker describes a business as a computer, or a network of people who exchange information. When Fricker worked in a manufacturing plant, walking around it was a way to gather information. On that view, anyone who exchanges information for a living is already a data analyst. The data team improves the speed and the quality of what is exchanged.</p>
+        <p>That is why Fricker dislikes being asked what return the team generated this year. Leaders either believe that better information is a good investment or they do not, and Fricker has met very few who do not.</p>
+
+        <h2>Measure use, then ask about the decision</h2>
+        <p>Fricker does measure page views. If somebody opens a dashboard every day, it is clearly valuable to them. The figure Fricker would like to have is different: what did that person do afterwards, and which decision or conversation did it change?</p>
+        <p>Fricker gives an imagined case. A pricing dashboard is opened once a month. One day it influences a decision that adds $3 million. The data team never finds out, because the person who made the decision takes the credit. Fricker thinks that is fair, since that person did the hard thinking, but says this is the real return on a data team.</p>
+        <p><strong>In finance:</strong> this is where the decision log helps. You will not hear about the result unless you ask, and it is easier to ask within the month than at your annual review.</p>
+
+        <h2>In practice for finance work</h2>
+        <p>These are my own illustrations, built on the discussion. They are not claims the speakers made or results I have tested.</p>
+        <table>
+          <thead><tr><th>Finance task</th><th>Question to ask</th><th>What to write down</th></tr></thead>
+          <tbody>
+            <tr><td>Month end pack</td><td>Which page would you miss if we left it out?</td><td>The page, the reader and the decision it supports</td></tr>
+            <tr><td>Variance commentary</td><td>What will you do about this variance?</td><td>The action, who owns it and by when</td></tr>
+            <tr><td>Forecast</td><td>What would you change if the forecast fell by 5 percent?</td><td>The figure at which the plan changes</td></tr>
+            <tr><td>New report request</td><td>What will you decide with it, and when?</td><td>The decision and the deadline, before any work starts</td></tr>
+            <tr><td>Annual review</td><td>Which decisions did my work support this year?</td><td>Each decision, with a value the owner has agreed</td></tr>
+          </tbody>
+        </table>
+
+        <div class="post-takeaways">
+          <ul>
+            <li>Name the decision, the person and the date before you build a report.</li>
+            <li>Views show that somebody looked. Ask what they did next.</li>
+            <li>A report opened three times can matter more than one opened 25 times.</li>
+            <li>Value a decision on contribution after lost sales, not on the headline price rise.</li>
+            <li>Say that your work supported the decision, and leave the credit with the person who made it.</li>
+          </ul>
+        </div>
+
+        <h2>Source and credits</h2>
+        <p>This post is based on the podcast episode below. All ideas, discussion and spoken content belong to the people named here and to the podcast's owners and producers.</p>
+        <ul>
+          <li><strong>Podcast:</strong> Daliana's Game</li>
+          <li><strong>Episode:</strong> From financial analyst to director of analytics, how to get promoted quickly, 7 elements of influence - Christopher Fricker - The Data Scientist Show #085</li>
+          <li><strong>Owner and producer:</strong> not named separately in the show notes I have</li>
+          <li><strong>Host:</strong> Daliana Liu</li>
+          <li><strong>Guest:</strong> Christopher Fricker, Renaissance Learning</li>
+          <li><strong>Original episode:</strong> <a href="https://share.snipd.com/episode/a4a57f28-8a02-4a11-8504-eabff345b17e" target="_blank" rel="noopener">Listen to the full episode</a></li>
+          <li><strong>Show notes:</strong> <a href="https://podcasters.spotify.com/pod/show/dalianaliu/episodes/From-financial-analyst-to-director-of-analytics--how-to-get-promoted-quickly--7-elements-of-influence---Christopher-Fricker---The-Data-Scientist-Show-085-e2h0gm9" target="_blank" rel="noopener">Daliana's Game episode page</a></li>
+        </ul>
+        <p>Sources for the parts I added:</p>
+        <ul>
+          <li>Inc., <a href="https://www.inc.com/don-reisinger/all-companies-should-live-by-jeff-bezos-70-percent-rule.html" target="_blank" rel="noopener">All Companies Should Live by the Jeff Bezos 70 Percent Rule</a>, for the Amazon shareholder letter.</li>
+          <li>Institute of Chartered Accountants in England and Wales, <a href="https://www.icaew.com/library/library-collection/historical-accounting-literature/earliest-books-on-bookkeeping" target="_blank" rel="noopener">Earliest books on bookkeeping</a>, for Pacioli and the earlier use of double entry.</li>
+        </ul>
+        <div class="callout note"><p>This page is my own summary and learning notes, written in my own words for education. It is not the podcast, it contains no audio or transcript, and any short phrases quoted are credited to the speaker. All rights in the podcast and its content belong to their owners. I am not affiliated with or endorsed by the podcast, its speakers or its owners. Please listen to the original episode. If an owner would like a credit changed or this page removed, please contact me.</p></div>
+      </article>
+
+      <div class="post-share" aria-label="Share this post">
+        <span>Share this post</span>
+        <a class="gh-pill" data-share="linkedin" href="#" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="gh-pill" data-share="facebook" href="#" target="_blank" rel="noopener">Facebook</a>
+        <button class="gh-pill" data-share="copy" type="button">Copy link</button>
+      </div>
+
+      <aside class="post-author">
+        <strong>Teslim Adeyanju</strong>
+        <p>Financial Data Analyst and Associate Chartered Accountant, building Power BI, SQL and Python solutions for finance teams. I share short technical notes like this one on LinkedIn.</p>
+        <p><a href="../blog.html">More posts</a> · <a href="../index.html#connect">Get in touch</a></p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="connect" class="section connect-end">
+    <div class="container">
+      <div class="connect-hd">
+        <p class="eyebrow">Get In Touch</p>
+        <h2 class="s-title">Let's Build Better Analytics Together</h2>
+        <p class="s-sub">Interested in discussing Finance Analytics, Data Engineering, Power BI implementation, or Python-based financial solutions? I'm based in the UK and available for immediate engagement.</p>
+        <a href="mailto:info@adeyanjuteslim.co.uk" class="btn btn-primary btn-lg">Start a Conversation</a>
+      </div>
+      <nav class="social-line" aria-label="Contact links">
+        <a href="../blog.html">Blog</a>
+        <a href="https://www.linkedin.com/in/adeyanjuteslimuthman" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/TeslimAdeyanju" target="_blank" rel="noopener">GitHub</a>
+        <a href="../assets/files/Teslim_Adeyanju_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+        <a href="mailto:info@adeyanjuteslim.co.uk">Email</a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ══ -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>© 2026 Teslim Adeyanju · Associate Chartered Accountant &amp; Financial Data Analyst</span>
+    </div>
+  </footer>
+
+
+  <script>
+    const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -100px 0px' };
+    const observer = new IntersectionObserver(function(entries) {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+    document.querySelectorAll('.fade-in-up, .fade-in').forEach(el => observer.observe(el));
+
+    const menuToggle = document.getElementById('menu-toggle');
+    const navLinks = document.getElementById('nav-links');
+    if (menuToggle) {
+      menuToggle.addEventListener('click', function() { navLinks.classList.toggle('active'); });
+      navLinks.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', function() { navLinks.classList.remove('active'); });
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      const header = document.getElementById('site-header');
+      window.addEventListener('scroll', function() {
+        if (window.scrollY > 0) header.classList.add('scrolled');
+        else header.classList.remove('scrolled');
+      });
+    });
+
+    const themeToggle = document.getElementById('theme-toggle');
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      if (themeToggle) themeToggle.innerHTML = theme === 'dark' ? '<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"/></svg>' : '<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg>';
+    }
+    if (themeToggle) {
+      themeToggle.addEventListener('click', function() {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        localStorage.setItem('theme', next);
+        applyTheme(next);
+      });
+      applyTheme(document.documentElement.getAttribute('data-theme') || 'light');
+    }
+  </script>
+
+  <script src="../assets/js/blog-post.js?v=20261118b"></script>
+  <script src="../assets/js/network-bg.js?v=20261118b"></script>
+  <script src="../assets/js/nav-menu.js?v=20261118b"></script>
+</body>
+</html>

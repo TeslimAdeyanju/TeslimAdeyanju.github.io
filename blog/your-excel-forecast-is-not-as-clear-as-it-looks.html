@@ -13,10 +13,10 @@
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Your Excel Forecast Is Not as Clear as It Looks | Teslim Adeyanju</title>
-  <meta name="description" content="How a finance analyst or management accountant can test an Excel forecast with three checks and a short Python script, and what to do when a new model disagrees." />
+  <meta name="description" content="How a finance analyst or management accountant can test an Excel forecast with three simple checks, and what to fix before asking artificial intelligence to help." />
   <meta name="author" content="Teslim Adeyanju" />
   <meta property="og:title" content="Your Excel Forecast Is Not as Clear as It Looks" />
-  <meta property="og:description" content="How a finance analyst or management accountant can test an Excel forecast with three checks and a short Python script, and what to do when a new model disagrees." />
+  <meta property="og:description" content="How a finance analyst or management accountant can test an Excel forecast with three simple checks, and what to fix before asking artificial intelligence to help." />
   <meta property="og:url" content="https://adeyanjuteslim.co.uk/blog/your-excel-forecast-is-not-as-clear-as-it-looks.html" />
   <meta property="og:image" content="https://adeyanjuteslim.co.uk/assets/img/blog/your-excel-forecast-is-not-as-clear-as-it-looks.png" />
   <meta property="og:image:width" content="1200" />
@@ -36,7 +36,7 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "Your Excel Forecast Is Not as Clear as It Looks",
-  "description": "How a finance analyst or management accountant can test an Excel forecast with three checks and a short Python script, and what to do when a new model disagrees.",
+  "description": "How a finance analyst or management accountant can test an Excel forecast with three simple checks, and what to fix before asking artificial intelligence to help.",
   "url": "https://adeyanjuteslim.co.uk/blog/your-excel-forecast-is-not-as-clear-as-it-looks.html",
   "datePublished": "2026-12-31",
   "author": { "@type": "Person", "name": "Teslim Adeyanju", "url": "https://adeyanjuteslim.co.uk" }
@@ -145,7 +145,7 @@
       <div class="hero-content hero-content-center fade-in">
         <div class="post-tags"><span class="blog-tag" style="--ac:#F59E0B">Forecasting</span><span class="blog-tag" style="--ac:#F59E0B">Excel</span></div>
         <h1 class="hero-title">Your Excel Forecast Is Not as Clear as It Looks</h1>
-        <p class="hero-subtitle">Three checks for a finance workbook, a Python script that runs one on every row, and what to do when the new model and the old one disagree.</p>
+        <p class="hero-subtitle">Three simple checks for a finance forecast, and what to fix before you ask artificial intelligence to help.</p>
         <p class="post-meta">By Teslim Adeyanju · <time datetime="2026-12-31">31 December 2026</time> · <span data-read-time>3 min read</span></p>
       </div>
     </div>
@@ -156,157 +156,112 @@
     <div class="post-wrap">
       <article class="post-article" data-subject="finance">
         <div class="post-summary">
-          <p>Everybody in finance can open the forecast workbook, so everybody assumes that somebody has checked it. This post gives a finance analyst, management accountant or finance business partner three checks that show whether a workbook really does what it seems to do, a short Python script that runs one of them on every row, and a safe way to move the calculation somewhere better. It then covers what the actuary Thomas Holmes says about replacing Excel with artificial intelligence that people can explain.</p>
+          <p>Everybody in finance can open the forecast workbook, so everybody assumes that somebody has checked it. This post shows a finance analyst, management accountant or finance business partner how to test a forecast in a few minutes, and what to fix before asking artificial intelligence to help. It uses ideas from the actuary Thomas Holmes, who sets out why companies struggle to move on from Excel.</p>
         </div>
 
         <div data-toc></div>
 
         <h2>About the episode</h2>
-        <p>These are my own notes on "Modernizing Insurance Pricing From Excel to Explainable AI - Thomas Holmes of Akur8", from <strong>The AI in Business Podcast</strong>. Matthew DeMello, Editorial Director at Emerj, is the host and Thomas Holmes is the guest.</p>
-        <p><strong>Show notes:</strong> Holmes is Chief Actuary for North America at Akur8, and works on how actuarial teams can modernise pricing and reserving with automation and artificial intelligence while keeping governance and actuarial soundness. The notes also say that Akur8 sponsored the episode. Akur8 sells pricing software to insurers, so keep that in mind when the discussion turns to replacing Excel.</p>
-        <p>An actuary setting an insurance price and an accountant building a forecast have the same problem: a large workbook, many assumptions and a result that other people rely on. The next four sections are my own additions for finance work. The notes on the episode follow them.</p>
+        <p>These are my own notes on "Modernizing Insurance Pricing From Excel to Explainable AI - Thomas Holmes of Akur8", from <strong>The AI in Business Podcast</strong>. Matthew DeMello, Editorial Director at Emerj, is the host. Thomas Holmes, Chief Actuary for North America at Akur8, is the guest.</p>
+        <p><strong>Show notes:</strong> Akur8 sponsored the episode. It sells pricing software to insurers, so keep that in mind when the discussion turns to replacing Excel.</p>
+        <p>The episode is about insurance prices, but the problem is the same in finance: a large workbook, many assumptions and a total that other people rely on. Each section below gives the idea first and then how I would apply it to financial analysis. The finance examples are mine, not the speakers'.</p>
 
-        <h2>A forecast that looks right and is £9,450 out</h2>
-        <p>Here is an invented overhead forecast for six months. Each month should be the monthly base plus an uplift of 5 percent, which sits in one input cell, B1.</p>
+        <h2>Seeing every cell is not the same as checking it</h2>
+        <p>People like Excel because it looks open, flexible and easy to learn. Holmes disagrees, and calls it "surprisingly opaque", which means hard to see through. It feels easy only because actuaries have used it for decades, and people are not good at judging the tools they already use.</p>
+        <p><strong>In financial analysis:</strong> here is a made-up overhead forecast. Every month should be the base cost plus 5 percent.</p>
         <table>
-          <thead><tr><th>Cost</th><th>Base</th><th>Jan</th><th>Feb</th><th>Mar</th><th>Apr</th><th>May</th><th>Jun</th></tr></thead>
+          <thead><tr><th>Cost</th><th>March</th><th>April</th><th>June</th></tr></thead>
           <tbody>
-            <tr><td>Salaries</td><td>80,000</td><td>84,000</td><td>84,000</td><td>84,000</td><td><strong>80,000</strong></td><td>84,000</td><td>84,000</td></tr>
-            <tr><td>Rent</td><td>20,000</td><td>21,000</td><td>21,000</td><td>21,000</td><td>21,000</td><td>21,000</td><td>21,000</td></tr>
-            <tr><td>Software</td><td>10,000</td><td>10,500</td><td>10,500</td><td><strong>10,300</strong></td><td>10,500</td><td>10,500</td><td>10,500</td></tr>
-            <tr><td>Travel</td><td>5,000</td><td>5,250</td><td>5,250</td><td>5,250</td><td>5,250</td><td>5,250</td><td>5,250</td></tr>
-            <tr><td><strong>Total</strong></td><td>115,000</td><td>120,750</td><td>120,750</td><td>120,550</td><td>116,750</td><td>120,750</td><td><strong>115,500</strong></td></tr>
+            <tr><td>Salaries</td><td>84,000</td><td><strong>80,000</strong></td><td>84,000</td></tr>
+            <tr><td>Rent</td><td>21,000</td><td>21,000</td><td>21,000</td></tr>
+            <tr><td>Software</td><td><strong>10,300</strong></td><td>10,500</td><td>10,500</td></tr>
+            <tr><td>Travel</td><td>5,250</td><td>5,250</td><td>5,250</td></tr>
+            <tr><td><strong>Total</strong></td><td>120,550</td><td>116,750</td><td><strong>115,500</strong></td></tr>
           </tbody>
         </table>
-        <p>The six totals add up to £715,050. If every cell followed the rule, they would add up to £724,500. Three cells cause the difference, and none of them shows an error:</p>
+        <p>Nothing here looks wrong, and Excel shows no error. But the three figures in bold do not follow the rule:</p>
         <ul>
-          <li><strong>April salaries</strong> is a typed number, 80,000, where a formula should be.</li>
-          <li><strong>March software</strong> has 3 percent written inside the formula, so it ignores the input cell.</li>
-          <li><strong>The June total</strong> adds three cost lines instead of four and leaves out travel.</li>
+          <li><strong>April salaries:</strong> somebody typed 80,000 over the formula.</li>
+          <li><strong>March software:</strong> somebody used 3 percent for that month instead of 5.</li>
+          <li><strong>The June total:</strong> travel was left out of the sum.</li>
         </ul>
-        <p>I have marked them in bold. In a real workbook nothing would mark them, and there might be thousands of cells.</p>
+        <p>Over January to June, the forecast says £715,050. If every figure followed the rule, it would say £724,500. The difference is £9,450.</p>
 
-        <h2>Three checks to run on your workbook today</h2>
+        <h2>Three checks to run before you send a forecast</h2>
+        <p>These are my own suggestions. Work on a copy of the file.</p>
         <ol class="steps">
-          <li><strong>Change one input and predict the answer.</strong> Write down what the total should become before you change anything. Raising the uplift from 5 to 8 percent should add 3 percent of £115,000 for six months, which is £20,700. This workbook moves by only £17,850. Some cells are not listening to the input.</li>
-          <li><strong>Ask Excel which formulas break the pattern.</strong> Select the months in one row, press Ctrl and G, choose Special, then Row differences. Excel selects the cells that differ from the active cell, which is the first one you selected. Repeat it for the total row.</li>
-          <li><strong>Find the typed numbers.</strong> Select the whole calculation area, open the same box and choose Constants. Any number it selects was typed by somebody. Ask who, when and why.</li>
+          <li><strong>Change one input and predict the answer.</strong> Raise the pay increase, for example, and write down what the new total should be before you look. If it moves by less than you expected, some figures are not following the input.</li>
+          <li><strong>Look for the month that is different.</strong> Select the months in one row, press Ctrl and G, choose Special, then Row differences. Excel highlights the cells that do not match the first month.</li>
+          <li><strong>Look for typed numbers.</strong> Open the same box and choose Constants. Excel highlights the numbers that somebody typed. Ask who typed each one, and why.</li>
         </ol>
-        <p>These follow published guidance. The Institute of Chartered Accountants in England and Wales has 20 principles for good spreadsheet practice, and they include keeping formulas consistent across a range, avoiding fixed values inside formulas and building in checks from the start.</p>
-        <div class="callout tip"><p>Work on a copy when you change an input, so that nobody picks up the test figures as the forecast.</p></div>
-
-        <h2>Check every row at once with Python</h2>
-        <p>Checking row by row is slow in a large workbook. This script takes the January formula in each row, works out what it should become in every other month, and prints each cell that is different:</p>
-<pre><code>from openpyxl import load_workbook
-from openpyxl.formula.translate import Translator
-
-# Open the workbook with its formulas, not its results
-sheet = load_workbook("overheads.xlsx")["Forecast"]
-
-# Rows 4 to 8 hold the forecast, columns C to H hold January to June
-for row in sheet["C4:H8"]:
-    first = row[0]                      # January sets the pattern for the row
-    for cell in row[1:]:
-        # Work out what January's formula becomes when copied to this month
-        expected = Translator(first.value, first.coordinate).translate_formula(cell.coordinate)
-        if cell.value != expected:
-            line = sheet.cell(cell.row, 1).value
-            print(f"{cell.coordinate} {line}: found {cell.value}, expected {expected}")</code></pre>
-        <p>I ran it on the invented workbook and it found all three cells:</p>
-<pre><code>F4 Salaries: found 80000, expected =$B4*(1+$B$1)
-E6 Software: found =$B6*1.03, expected =$B6*(1+$B$1)
-H8 Total: found =SUM(H4:H6), expected =SUM(H4:H7)</code></pre>
-        <div class="callout warning"><p>The script trusts the first month. If January is wrong, every other month is listed instead. It also needs a formula in the first column, and it cannot tell you whether the 5 percent is a sensible assumption. That is still your job.</p></div>
-
-        <h2>The new model and the old workbook disagree. Which one is right?</h2>
-        <p>Suppose you rebuild the forecast in Python, Power Query or a planning system. The new model says £724,500 and the workbook says £715,050. It is tempting to trust the new one because it is clean, or the old one because it is familiar. Do neither until you have explained the whole difference, one cause at a time:</p>
-        <table>
-          <thead><tr><th>Cause of the difference</th><th>Amount</th><th>What you find when you ask</th></tr></thead>
-          <tbody>
-            <tr><td>Travel missing from the June total</td><td>£5,250</td><td>A mistake in the workbook</td></tr>
-            <tr><td>April salaries typed as 80,000</td><td>£4,000</td><td><strong>A real decision:</strong> a post is vacant in April</td></tr>
-            <tr><td>Software at 3 percent in March</td><td>£200</td><td>A mistake in the workbook</td></tr>
-            <tr><td><strong>Total difference</strong></td><td><strong>£9,450</strong></td><td>Fully explained</td></tr>
-          </tbody>
-        </table>
-        <p>So the answer is that <strong>neither was right</strong>. The workbook was £5,450 too low because of two mistakes. The new model was £4,000 too high because it dropped something that a person knew and never wrote down. The correct forecast is £720,500.</p>
-        <p>That typed number was bad practice and good information at the same time. Keep the information and change where it lives: put the £4,000 on its own adjustment line, with a reason, a name and a date. Then run both versions side by side for a month end or two, and retire the workbook only when each difference has a cause.</p>
-
-        <h2>What each finance role can do</h2>
-        <p>Titles vary between companies, but the work often divides like this:</p>
-        <table>
-          <thead><tr><th>Role</th><th>What to do this month</th></tr></thead>
-          <tbody>
-            <tr><td><strong>Management accountant</strong></td><td>Run the three checks on the forecast before the next month end, and log every typed number</td></tr>
-            <tr><td><strong>Finance analyst</strong></td><td>Move each fixed value out of the formulas and into one labelled input area</td></tr>
-            <tr><td><strong>Financial data analyst</strong></td><td>Rebuild one calculation outside the workbook and explain the difference between the two</td></tr>
-            <tr><td><strong>Finance business partner</strong></td><td>Ask budget holders which adjustments they know about that the workbook does not explain</td></tr>
-          </tbody>
-        </table>
-
-        <h2>Excel is more opaque than it feels</h2>
-        <p>Now to the episode. Holmes says that changing the status quo at an insurance company is very difficult, and that two things cause the friction: putting in a modern tool, and doing it with proper governance.</p>
-        <p>Excel is popular because people see it as transparent, flexible and easy to learn. Holmes questions all three. People are not good at judging the tools they already use, and Excel is "surprisingly opaque". It lacks flexibility, and it feels easy to learn only because actuaries have used it for decades. A new tool therefore has to be clearly better, and new methods are often complicated enough to fail the governance test.</p>
-        <p><strong>In finance:</strong> replace "actuaries" with "accountants" and the point still holds. Being able to click on a cell is not the same as knowing what thousands of cells do together.</p>
 
         <h2>Sometimes the data lies to you</h2>
-        <p>Holmes thinks that some doubt about artificial intelligence is justified. Many algorithms are generic, and they fail on insurance problems because of the nuance and the real world considerations. There are many situations where, in Holmes's words, "the data lies to you". Part of an actuary's job is to point out where that happens and adjust the model.</p>
-        <p>When everything happens inside an artificial intelligence tool, actuaries become sceptical. It is tempting to add such a tool on top of the current systems, or to point it at Excel and see what it can do. The show notes call these generic "bolt-on" approaches, and list them as something to avoid.</p>
-        <p><strong>In finance:</strong> a one-off credit, a late invoice or a change of cost centre can each make a trend that is not real. A tool that reads only the numbers will carry on the trend.</p>
+        <p>Holmes says that general purpose artificial intelligence often fails on insurance work, because there are many situations where "the data lies to you". Part of an actuary's job is to notice where that happens and correct for it. That is why it is risky to add a tool on top of your current files and hope for the best.</p>
+        <p><strong>In financial analysis:</strong> suppose a supplier gives you a one-off refund in May. The cost drops that month, and a tool that reads only the numbers may expect the lower cost to continue. You know that it will not. Write a short note beside every unusual figure, so that the reason travels with the number.</p>
 
-        <h2>Give the tool a path to follow</h2>
-        <p>Artificial intelligence is extremely flexible, complex and powerful, and Holmes says that this combination is a governance nightmare. It opens the door to mistakes and a lack of oversight, and Holmes finds the fear of that completely valid.</p>
-        <p>The answer Holmes gives is an "opinionated" framework. In plain words, the tool should have a set path with limits, instead of being free to do anything.</p>
-        <p><strong>In finance:</strong> let the tool draft a variance comment from approved figures. Do not let it change the figures.</p>
-
-        <h2>Fear of missing out is not a problem statement</h2>
-        <p>Successful work starts with a very clear problem statement. Holmes has spoken to many insurers whose real reason was the fear of being left behind. Those conversations achieve nothing, because there is no goal. If you cannot point to something that is going wrong, the project will fail.</p>
-        <p>Holmes recommends small improvements and early wins, because starting small also lets you check that you have chosen the right kind of tool.</p>
-
-        <h2>Match the tool to the question</h2>
-        <p>Take a change in prices, where you want to know which customers face the largest increases. A language model can answer in words. Holmes suggests that a set of charts you can click through may work much better here, and that the language model can be saved for a more specialised task.</p>
-        <p>The foundation matters as well. Artificial intelligence turns inputs into outputs, so the data going in has to be correct.</p>
-        <p><strong>In finance:</strong> a Power BI report with drill through suits "which cost centres moved?". A language model suits "summarise these 40 budget holder comments".</p>
-
-        <h2>Reinvent the wheel, and keep the idea of a wheel</h2>
-        <p>Holmes turns a familiar saying around and advises people to reinvent the wheel. It has gone from stone to wood to rubber, and there are wheels on Mars rovers. The idea stayed the same and each version did more.</p>
-        <p>Adopting artificial intelligence does not mean removing your current process, or starting from nothing with everything in code. It means finding a better way to do the same job. Once the pricing calculation leaves Excel for something better, you can compare versions more easily, use more tools and have better governance.</p>
-
-        <h2>Three groups need three different answers</h2>
-        <p>Holmes says that the companies doing this well listen openly to every group involved, and that each has its own concern:</p>
+        <h2>Name the problem before you choose the tool</h2>
+        <p>Holmes has met many insurers whose only reason for adopting artificial intelligence was the fear of being left behind. Those projects have no goal. Holmes says that if you cannot point to something that is going wrong, the project will fail. The advice is to start with a clear problem, and to aim for small wins first.</p>
+        <p><strong>In financial analysis:</strong> turn the wish into a problem that you could measure.</p>
         <table>
-          <thead><tr><th>Group in the episode</th><th>What they need</th><th>My finance equivalent</th></tr></thead>
+          <thead><tr><th>A wish</th><th>A problem</th></tr></thead>
           <tbody>
-            <tr><td><strong>Actuaries</strong></td><td>Actuarial soundness. Speed and good test statistics will not rescue a method that breaks professional standards</td><td>Finance and audit: can you show how the number was made?</td></tr>
-            <tr><td><strong>Leadership</strong></td><td>A specific benefit in numbers. "This is cool" is not enough</td><td>Finance director: which days or errors does it save?</td></tr>
-            <tr><td><strong>Information technology</strong></td><td>How it scales, who maintains it and how it fits current processes</td><td>Systems team: who fixes it on day one of month end?</td></tr>
+            <tr><td>We should use artificial intelligence for the budget</td><td>We spend days joining department files, and find errors afterwards</td></tr>
+            <tr><td>Excel is out of date</td><td>Nobody knows which forecast figures were typed over last month</td></tr>
+            <tr><td>Let the tool write the commentary</td><td>Comments are late because the figures come from three files</td></tr>
           </tbody>
         </table>
 
-        <h2>Why large companies go back to the old way</h2>
-        <p>How fast a company changes depends on its leadership team. Newer insurers can be flexible because they have no old systems to replace, and no premiums going back 50 or 100 years.</p>
-        <p>Very large companies with established processes are often enthusiastic at first. Then the practical question arrives: how do you actually do it? Holmes adds that the benefit is much harder to measure when you are replacing a process that already works.</p>
-        <p><strong>In finance:</strong> measure the old process before you change it. Record the hours it takes and the corrections made after the first version, for two or three month ends. Without that, you cannot show that the new way is better.</p>
+        <h2>Choose the right kind of help, and set limits</h2>
+        <p>Artificial intelligence is not one thing. When you want to see which customers face the largest price increase, Holmes suggests that charts you can click through may work better than a written answer. A chat tool is better kept for other jobs.</p>
+        <p>Holmes also warns that a tool which can do anything is hard to control. It should follow a set path, with limits that people have agreed.</p>
+        <p><strong>In financial analysis:</strong></p>
+        <ul>
+          <li>To find which cost centres moved, use a Power BI report.</li>
+          <li>To summarise 40 comments from budget holders, use a chat tool that your company has approved.</li>
+          <li>Let it draft words from approved figures. Do not let it change the figures.</li>
+        </ul>
 
-        <h2>In practice for finance work</h2>
-        <p>These are my own illustrations, built on the discussion. They are not claims the speakers made or results I have tested in a company.</p>
+        <h2>Improve the process, do not throw it away</h2>
+        <p>People say "don't reinvent the wheel". Holmes says the opposite. Wheels have gone from stone to wood to rubber, and there are wheels on Mars rovers. The idea stayed and each version did more. In the same way, a new tool does not mean starting again. It means doing the same job in a better way, with more control.</p>
+        <p><strong>In financial analysis:</strong> move one calculation first, such as salaries. Keep the old workbook running beside it for a month end or two, and compare the totals.</p>
+
+        <h2>The new model and the old workbook disagree. Which one is right?</h2>
+        <p>This will happen, so decide now how you will handle it. In my example the new model says £724,500 and the old workbook says £715,050. Do not pick the one you like. Ask what causes each part of the difference:</p>
         <table>
-          <thead><tr><th>Finance task</th><th>Unclear request</th><th>Clear problem statement</th></tr></thead>
+          <thead><tr><th>Cause</th><th>Amount</th><th>What you find when you ask</th></tr></thead>
           <tbody>
-            <tr><td>Budget</td><td>We should use artificial intelligence for the budget</td><td>Merging the department files takes too long, and errors appear after the first version</td></tr>
-            <tr><td>Forecast</td><td>Excel is out of date</td><td>Nobody can say which cells were typed over since last month</td></tr>
-            <tr><td>Variance commentary</td><td>Let the tool write it</td><td>Comments arrive late because the figures come from three files</td></tr>
-            <tr><td>Management accounts</td><td>We need a new system</td><td>One person understands the workbook, and the close stops when they are on leave</td></tr>
+            <tr><td>Travel missing in June</td><td>£5,250</td><td>A mistake in the workbook</td></tr>
+            <tr><td>April salaries typed in</td><td>£4,000</td><td><strong>A real decision:</strong> a post is empty in April</td></tr>
+            <tr><td>Software at 3 percent</td><td>£200</td><td>A mistake in the workbook</td></tr>
+            <tr><td><strong>Total</strong></td><td><strong>£9,450</strong></td><td>Fully explained</td></tr>
+          </tbody>
+        </table>
+        <p>So <strong>neither was right</strong>. The workbook had two mistakes. The new model lost something that a person knew and never wrote down. The correct forecast is £720,500.</p>
+        <p>That is the lesson for finance. A typed number can be a mistake, or it can be the most useful information in the file. Ask before you delete it, then record it on its own line with a reason, a name and a date.</p>
+
+        <h2>Give each group the answer it needs</h2>
+        <p>Holmes says that the companies doing this well listen to everybody involved. Actuaries need the method to be sound, however fast it is. Leaders need a clear benefit in numbers, because "this is cool" is not enough. The technology team needs to know how it will be maintained and how it fits with everything else.</p>
+        <p>Large companies often start with enthusiasm and then return to the old way, because the benefit is hard to measure when the current process already works.</p>
+        <p><strong>In financial analysis:</strong> write down how long the forecast takes today, and how many corrections follow the first version. Do that before you change anything, or you will not be able to show that the new way is better.</p>
+
+        <h2>In practice: what to do this month</h2>
+        <p>These are my own suggestions, not claims the speakers made or results I have tested in a company.</p>
+        <table>
+          <thead><tr><th>Role</th><th>One thing to do</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Management accountant</strong></td><td>Run the three checks before the next forecast goes out</td></tr>
+            <tr><td><strong>Finance analyst</strong></td><td>Write a reason beside every number that was typed in</td></tr>
+            <tr><td><strong>Financial data analyst</strong></td><td>Move one calculation and compare it with the old workbook</td></tr>
+            <tr><td><strong>Finance business partner</strong></td><td>Ask budget holders what they know that the forecast does not show</td></tr>
           </tbody>
         </table>
 
         <div class="post-takeaways">
           <ul>
-            <li>Being able to open a workbook is not the same as being able to explain it.</li>
-            <li>Change one input and predict the new total first. If it moves by a different amount, find out why.</li>
-            <li>A typed number can be a mistake or an undocumented decision. Ask before you delete it.</li>
-            <li>When two models disagree, explain the whole difference before you trust either one.</li>
-            <li>Name what is going wrong today before you add artificial intelligence.</li>
+            <li>Being able to open a forecast is not the same as being able to explain it.</li>
+            <li>Change one input and predict the new total before you look.</li>
+            <li>Say what is going wrong today before you add artificial intelligence.</li>
+            <li>When two totals disagree, explain the whole difference before you trust either one.</li>
           </ul>
         </div>
 
@@ -322,9 +277,8 @@ H8 Total: found =SUM(H4:H6), expected =SUM(H4:H7)</code></pre>
           <li><strong>Original episode:</strong> <a href="https://share.snipd.com/episode/0f4b15c4-fb07-40e1-bb80-d7bb780ed55b" target="_blank" rel="noopener">Listen to the full episode</a></li>
           <li><strong>Show notes:</strong> <a href="https://podcast.emerj.com/modernizing-insurance-pricing-from-excel-to-explainable-ai-thomas-holmes-of-akur8" target="_blank" rel="noopener">The AI in Business Podcast episode page</a></li>
         </ul>
-        <p>Sources for the parts I added:</p>
+        <p>Source for the Excel steps I added:</p>
         <ul>
-          <li>Institute of Chartered Accountants in England and Wales, <a href="https://www.icaew.com/technical/technology/excel-community/20-principles-for-good-spreadsheet-practice-2024-edition" target="_blank" rel="noopener">20 principles for good spreadsheet practice, 2024 edition</a>.</li>
           <li>Microsoft, <a href="https://support.microsoft.com/en-gb/office/find-and-select-cells-that-meet-specific-conditions-2d686424-6150-4015-a8e4-a5990f4d7e3a" target="_blank" rel="noopener">Find and select cells that meet specific conditions</a>, for Row differences and Constants.</li>
         </ul>
         <div class="callout note"><p>This page is my own summary and learning notes, written in my own words for education. It is not the podcast, it contains no audio or transcript, and any short phrases quoted are credited to the speaker. All rights in the podcast and its content belong to their owners. I am not affiliated with or endorsed by the podcast, its speakers, its sponsor or its owners. Please listen to the original episode. If an owner would like a credit changed or this page removed, please contact me.</p></div>

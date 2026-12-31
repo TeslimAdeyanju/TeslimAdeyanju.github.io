@@ -4,7 +4,7 @@
     "text": "Three checks to run today:",
     "points": [
       ["1. Change one input", "Does the total move as you predicted?"],
-      ["2. Compare each row", "Does every month use the same formula?"],
+      ["2. Compare the months", "Is one worked out differently?"],
       ["3. Find typed numbers", "Who typed them, and why?"]
     ]
   },
@@ -12,28 +12,28 @@
     "title": "Change one input and predict the total first",
     "points": [
       ["Do this", "On a copy, work out what the new total should be. Then change the input."],
-      ["If it moves too little", "Some cells ignore the input. Look for typed numbers and rates written inside formulas."],
+      ["If it moves too little", "Some figures ignore the input. Somebody may have typed over a formula."],
       ["If it matches", "Test the next input."]
     ]
   },
   {
-    "title": "Let Excel find the formula that breaks the pattern",
+    "title": "Let Excel find the month that is different",
     "points": [
       ["Select one row of months", "Press Ctrl and G, then choose Special."],
-      ["Choose Row differences", "Excel selects the cells that differ from the first month."],
-      ["Choose Constants", "Excel selects the numbers that somebody typed."]
+      ["Choose Row differences", "Excel highlights the months that do not match the first."],
+      ["Choose Constants", "Excel highlights the numbers that somebody typed."]
     ]
   },
   {
-    "title": "Do not put AI on top of a workbook nobody can explain",
+    "title": "Fix the forecast before you ask AI to help",
     "points": [
       ["Name the problem", "Say what goes wrong today, in one sentence."],
-      ["Move one calculation", "Start small, not with the whole workbook."],
+      ["Start with one calculation", "Try salaries first, not the whole workbook."],
       ["Run both versions", "Compare the old and new totals at month end."]
     ]
   },
   {
-    "title": "Your new model and the old workbook disagree. Which one is right?",
+    "title": "Your new forecast and the old one disagree. Which one is right?",
     "text": "My blog post works through an example, one cause at a time.",
     "points": [
       ["Read More:", "Your Excel Forecast Is Not as Clear as It Looks"],

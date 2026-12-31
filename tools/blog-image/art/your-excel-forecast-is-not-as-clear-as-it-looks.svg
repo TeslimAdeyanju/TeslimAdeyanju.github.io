@@ -1,0 +1,13 @@
+<svg viewBox="0 0 560 470" xmlns="http://www.w3.org/2000/svg">
+<rect x="24" y="30" width="440" height="372" rx="16" fill="var(--paper)" stroke="var(--ink)" stroke-width="12" />
+<path d="M40 30H448a16 16 0 0 1 16 16V96H24V46a16 16 0 0 1 16-16z" fill="var(--ink)" />
+<g fill="var(--mid)">
+<rect x="54" y="122" width="82" height="44" rx="6" /><rect x="152" y="122" width="82" height="44" rx="6" /><rect x="250" y="122" width="82" height="44" rx="6" /><rect x="348" y="122" width="82" height="44" rx="6" />
+<rect x="54" y="188" width="82" height="44" rx="6" /><rect x="152" y="188" width="82" height="44" rx="6" /><rect x="348" y="188" width="82" height="44" rx="6" />
+<rect x="54" y="254" width="82" height="44" rx="6" /><rect x="152" y="254" width="82" height="44" rx="6" /><rect x="54" y="320" width="82" height="44" rx="6" /><rect x="152" y="320" width="82" height="44" rx="6" />
+</g>
+<path d="M418 344L520 440" stroke="var(--ink)" stroke-width="34" stroke-linecap="round" />
+<circle cx="336" cy="262" r="112" fill="var(--paper)" stroke="var(--ink)" stroke-width="18" />
+<rect x="266" y="218" width="140" height="88" rx="12" fill="var(--ac)" />
+<path d="M336 236V268M336 288V289" stroke="var(--paper)" stroke-width="15" stroke-linecap="round" />
+</svg>

@@ -1,0 +1,51 @@
+[
+  {
+    "title": "AI Can See Your Variance, but Not the Reason",
+    "text": "Keep three short notes at month end, and AI can help you explain the number:",
+    "points": [
+      ["1. The cause", "What really happened."],
+      ["2. The future", "Will it happen again?"],
+      ["3. The proof", "Who confirmed it, and when to check."]
+    ]
+  },
+  {
+    "title": "Note 1: what caused it?",
+    "points": [
+      ["How to do it", "Name the event: “The boiler repair was done in March, not June.”"],
+      ["What it tells you", "“Costs were higher” only repeats the variance. An event explains it."],
+      ["What you gain", "Your commentary answers the first question a manager will ask."]
+    ]
+  },
+  {
+    "title": "Note 2: will it happen again?",
+    "points": [
+      ["How to do it", "Choose one answer: one time only, continuing, or timing."],
+      ["What it tells you", "Timing will reverse in a later month. A continuing cost will not."],
+      ["What you gain", "You know whether the full year forecast needs to change."]
+    ]
+  },
+  {
+    "title": "Note 3: who confirmed it?",
+    "points": [
+      ["How to do it", "Add the person’s role and the month when you will check again."],
+      ["What it tells you", "A reason with no source is only a guess."],
+      ["What you gain", "You can defend every sentence, even when AI wrote the first draft."]
+    ]
+  },
+  {
+    "title": "Make it a habit, or the notes go out of date",
+    "points": [
+      ["After each budget meeting", "Take five minutes to write what was promised, and by when."],
+      ["At the start of each close", "Read the notes that are due, and ask if they are still true."],
+      ["When a note is finished", "Close it, or AI may repeat an old reason."]
+    ]
+  },
+  {
+    "title": "Which note should you never put in the file?",
+    "text": "My blog post shows what to keep out, and what to write in its place.",
+    "points": [
+      ["Read More:", "AI Can See Your Variance, but Not the Reason"],
+      ["On my blog", "Tap the link in my profile."]
+    ]
+  }
+]

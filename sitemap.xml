@@ -14,7 +14,7 @@
   </url>
   <url>
     <loc>https://adeyanjuteslim.co.uk/blog.html</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -229,6 +229,12 @@
   <url>
     <loc>https://adeyanjuteslim.co.uk/blog/your-excel-forecast-is-not-as-clear-as-it-looks.html</loc>
     <lastmod>2026-12-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://adeyanjuteslim.co.uk/blog/ai-can-see-your-variance-not-the-reason.html</loc>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

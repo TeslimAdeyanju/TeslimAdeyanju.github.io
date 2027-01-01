@@ -14,8 +14,6 @@ There is no build, lint, or test tooling. To preview, serve the directory static
 python3 -m http.server 8000
 ```
 
-`.vscode/launch.json` attaches VS Code's debugger to Chrome on port 9222.
-
 ## Pages
 
 - `index.html`: the main single-page site. Sections are linked by in-page anchors (`#hero`, `#skills`, …). The homepage section order is hero → About (`#about`) → Tools (`#skills`) → Projects → Experience → Certifications (`#certifications`) → Education → Contact (certifications first on purpose: they carry more weight for finance/data roles) (`#connect`); the nav mirrors it, except that Education has no menu link: the Certifications link covers both sections and the scrollspy keeps it active while Education is in view.
@@ -38,7 +36,7 @@ python3 -m http.server 8000
 
 Only `index.html` loads `assets/js/script.js`. It covers the sticky header shadow, mobile hamburger menu, theme toggle, count-up stats via `IntersectionObserver`, and the typed role line. **Every other site page (about, blog, study-notes, all `projects/*.html`) has its own inline `<script>` at the bottom.** That script duplicates the header-scroll, mobile-menu and theme-toggle logic, including the inline sun/moon SVGs. The count-up and typing effects belong to the index page only and exist only in `script.js`. To change shared behavior, update `script.js` **and** the inline script in each page.
 
-One piece of shared behaviour lives in its own file: `assets/js/nav-menu.js`, loaded by all 13 pages after `network-bg.js`. It watches the `.active` class that each page's own script toggles on `#nav-links`, then keeps `aria-expanded` and the ☰/✕ icon in step, and closes the mobile menu on an outside tap, Escape, scrolling more than 40px, or widening past 920px. The menu is 4 items (About, Projects, Blog, Contact). The hamburger shows at 920px and below (the full menu tightens between 921 and 1100px).
+One piece of shared behaviour lives in its own file: `assets/js/nav-menu.js`, loaded by every site page after `network-bg.js`. It watches the `.active` class that each page's own script toggles on `#nav-links`, then keeps `aria-expanded` and the ☰/✕ icon in step, and closes the mobile menu on an outside tap, Escape, scrolling more than 40px, or widening past 920px. The menu is 4 items (About, Projects, Blog, Contact). The hamburger shows at 920px and below (the full menu tightens between 921 and 1100px).
 
 The `<head>` is duplicated in the same way. Every site page inlines:
 

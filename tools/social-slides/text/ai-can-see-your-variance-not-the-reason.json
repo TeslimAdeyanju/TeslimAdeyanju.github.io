@@ -1,48 +1,79 @@
 [
   {
     "title": "AI Can See Your Variance, but Not the Reason",
-    "text": "Keep three short notes at month end, and AI can help you explain the number:",
+    "detail": true,
+    "text": "Without your notes, AI can only say that “costs were higher”. Do this at your next month end:",
     "points": [
-      ["1. The cause", "What really happened."],
-      ["2. The future", "Will it happen again?"],
-      ["3. The proof", "Who confirmed it, and when to check."]
+      ["Steps 1 to 3: write the note", "What caused it, will it happen again, and who confirmed it."],
+      ["Step 4: use the finished example", "Copy the layout and put your own variance in it."],
+      ["Step 5: give your notes to AI", "Copy the prompt, so that it uses your reasons and does not guess."],
+      ["Step 6: check the draft", "Know what to agree before you send the report."]
     ]
   },
   {
-    "title": "Note 1: what caused it?",
+    "title": "Step 1: write what caused it",
+    "detail": true,
     "points": [
-      ["How to do it", "Name the event: “The boiler repair was done in March, not June.”"],
-      ["What it tells you", "“Costs were higher” only repeats the variance. An event explains it."],
-      ["What you gain", "Your commentary answers the first question a manager will ask."]
+      ["Do this", "Start with your largest variance. Find the entry that made the difference, then ask the budget holder."],
+      ["Ask this", "“What happened here that was not in the budget?”"],
+      ["Write this", "“The boiler repair was done in March. The budget had it in June.”"],
+      ["Do not write this", "“Maintenance costs were higher than planned.” That repeats the number and explains nothing."]
     ]
   },
   {
-    "title": "Note 2: will it happen again?",
+    "title": "Step 2: write if it will happen again",
+    "detail": true,
+    "text": "Ask: “Should I expect this cost again?” Then choose one answer and update the forecast.",
     "points": [
-      ["How to do it", "Choose one answer: one time only, continuing, or timing."],
-      ["What it tells you", "Timing will reverse in a later month. A continuing cost will not."],
-      ["What you gain", "You know whether the full year forecast needs to change."]
+      ["One time only", "It will not come back, but the money is spent. Add it to the full year forecast once."],
+      ["Continuing", "It will come back. Add it to each month that is left, until the month when it ends."],
+      ["Timing", "It was budgeted in another month. Move it in the forecast. The full year total stays the same."]
     ]
   },
   {
-    "title": "Note 3: who confirmed it?",
+    "title": "Step 3: write who confirmed it",
+    "detail": true,
     "points": [
-      ["How to do it", "Add the person’s role and the month when you will check again."],
-      ["What it tells you", "A reason with no source is only a guess."],
-      ["What you gain", "You can defend every sentence, even when AI wrote the first draft."]
+      ["Who told you", "Write the role: “Confirmed by the facilities manager.”"],
+      ["Where the proof is", "Add the invoice or purchase order number, so that anybody in the team can find it."],
+      ["When to check again", "Name a month. For timing, choose the month when the variance should reverse."],
+      ["If nobody has confirmed it", "Write “reason not confirmed” and who you will ask. Do not send a guess."]
     ]
   },
   {
-    "title": "Make it a habit, or the notes go out of date",
+    "title": "Step 4: copy this note",
+    "detail": true,
     "points": [
-      ["After each budget meeting", "Take five minutes to write what was promised, and by when."],
-      ["At the start of each close", "Read the notes that are due, and ask if they are still true."],
-      ["When a note is finished", "Close it, or AI may repeat an old reason."]
+      ["Variance", "Building maintenance, March, over budget."],
+      ["Cause", "The boiler repair was done in March. It was budgeted in June."],
+      ["Will it happen again?", "No, it is timing. June should be under budget."],
+      ["Confirmed by", "Facilities manager. Invoice number added."],
+      ["Action", "Move the repair from June to March in the forecast."],
+      ["Check again", "At the June month end."]
+    ]
+  },
+  {
+    "title": "Step 5: give AI your notes with this prompt",
+    "detail": true,
+    "points": [
+      ["Copy this", "“Write one comment for each variance. Use only the figures and notes below. Say what caused it, whether it will happen again, and what it means for the full year. If a variance has no note, write ‘reason needed’. Do not guess.”"],
+      ["Then add", "Your variance table, with your notes under it."],
+      ["Before you paste", "Use only an AI tool that your company has approved for this information."]
+    ]
+  },
+  {
+    "title": "Step 6: check the draft before you send it",
+    "detail": true,
+    "points": [
+      ["Every figure", "Agree it to the closed ledger or the approved budget."],
+      ["Every reason", "Find it in your notes. If it is not there, take it out or ask for the evidence."],
+      ["Every “reason needed”", "Ask the budget holder today, and add the answer to your notes."],
+      ["Every old note", "Close it when it is finished, or AI may repeat last month’s reason."]
     ]
   },
   {
     "title": "Which note should you never put in the file?",
-    "text": "My blog post shows what to keep out, and what to write in its place.",
+    "text": "It can look useful and still cause a problem. My blog post shows what to keep out, and what to write in its place.",
     "points": [
       ["Read More:", "AI Can See Your Variance, but Not the Reason"],
       ["On my blog", "Tap the link in my profile."]

@@ -8,6 +8,8 @@ Slide text is tools/social-slides/text/<slug>.json, a list of 2 to 8 slides abou
 post's one key point (4 is the usual length, more when the detail needs it), the last one sending people to the
 website. No podcast details: those are in the post.
   {"title": "...", "text": "...", "points": [["Lead", "detail"], ...], "art": "<name>"}
+Add "detail": true for a slide of full notes: smaller text, so that steps, examples and wording
+to copy all fit (he asked for detailed notes that people can act on, 2 January 2027).
 All but "title" are optional. "text" can also be a list of paragraphs. The slides are mainly
 written information, at Teslim's request: use at most one small drawing in the whole set, and
 only where it explains the fact. "art" is a drawing in tools/blog-image/art/ (without .svg).
@@ -40,6 +42,16 @@ FONTS = font(400) + font(600)
 # number under it so that he can upload the slides in the right order.
 SIGNATURE = "adeyanjuteslim.co.uk"
 
+# Smaller type for slides of full notes ("detail": true), still about 15px on a phone screen
+DETAIL = """
+main{gap:30px}
+h1{font-size:76px}
+p{font-size:43px;line-height:1.27}
+section{padding-top:18px}
+section+section{margin-top:-8px}
+h2{font-size:47px;margin-bottom:4px}
+"""
+
 def page(slide, number, colours):
     bg, mid, ac = colours
     art = (BLOG / f"art/{slide['art']}.svg").read_text() if slide.get("art") else ""
@@ -66,17 +78,17 @@ svg{{width:540px;height:453px;flex:none;overflow:visible;font-family:G;font-weig
 i{{display:block;width:120px;height:12px;background:var(--ac)}}
 footer{{position:absolute;left:0;width:1080px;top:1450px;text-align:center;font-size:42px;font-weight:600}}
 footer b{{display:block;margin-top:14px;font-size:56px;line-height:1;color:var(--ac)}}
-</style><main><i></i><h1>{html.escape(slide['title'])}</h1>{text}{points}{art}</main>
+{DETAIL if slide.get("detail") else ""}</style><main><i></i><h1>{html.escape(slide['title'])}</h1>{text}{points}{art}</main>
 <footer>{SIGNATURE}<b>{number}</b></footer>"""
 
 # Text of one or two lines is centred. Longer text is justified, at the size (up to 12px
-# smaller) that leaves the smallest gaps between words.
+# smaller, or 3px on slides of full notes) that leaves the smallest gaps between words.
 ALIGN = """() => document.querySelectorAll('p').forEach(p => {
   const full = parseFloat(getComputedStyle(p).fontSize), node = p.firstChild;
   if (p.offsetHeight < 2.5 * 1.3 * full) { p.className = 'short'; return; }
   p.style.textAlign = p.style.textAlignLast = 'left';
   let best = [Infinity, full];
-  for (let size = full; size >= full - 12; size--) {
+  for (let size = full; size >= full - (full < 45 ? 3 : 12); size--) {
     p.style.fontSize = size + 'px';
     const lines = {};  // top of the line: [right edge, spaces]
     for (const m of node.data.matchAll(/\\S+/g)) {

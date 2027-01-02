@@ -1,103 +1,88 @@
 #!/usr/bin/env python3
 """Make the TikTok picture slides for a blog post.
 
-Run from the repository root, after the post and its drawing exist:
+Run from the repository root, after the post exists:
   python3 tools/social-slides/make_slides.py <slug>
 
-Slide text is tools/social-slides/text/<slug>.json, a list of 2 to 8 slides about the
-post's one key point (4 is the usual length, more when the detail needs it), the last one sending people to the
-website. No podcast details: those are in the post.
-  {"title": "...", "text": "...", "points": [["Lead", "detail"], ...], "art": "<name>"}
-All but "title" are optional. "text" can also be a list of paragraphs. The slides are mainly
-written information, at Teslim's request: use at most one small drawing in the whole set, and
-only where it explains the fact. "art" is a drawing in tools/blog-image/art/ (without .svg).
+Slide text is tools/social-slides/text/<slug>.json, a list of 2 to 6 slides (six at most, at
+Teslim's request) that summarise the action points and the plan of the post in flowing
+sentences, the last one sending people to the website. No podcast details: those are in the post.
+  {"title": "...", "text": ["paragraph", "paragraph"], "points": [["Lead", "detail"], ...], "art": "<name>"}
+All but "title" are optional. Write in "text" paragraphs. Use "points" (short paragraphs that
+start with a bold lead) only where a list is clearly needed, such as "Read More:" on the last
+slide. A \\n in any text starts a new line. "art" is a drawing in tools/blog-image/art/
+(without .svg): at most one small drawing in the whole set.
+
+The style is the one Teslim chose on 2 January 2027: warm textured paper, a small "#1." above
+a centred bold heading that is not too big, black text aligned to the left with generous
+space, and a thin line at the foot with the website address in italics on the left and the
+slide count, such as (03/06), on the right. He asked for Avenir, which is a commercial font
+that cannot be kept here, so the slides use Nunito Sans, the free font that the website also
+uses in its place. The first slide (the title) and the last one (the way to the blog) have no
+"#" number, so slide 2 is "#1.". Set "number" on a slide to use another number, or "" for none.
+
 It writes 1080 x 1920 JPG files to assets/img/social/<slug>/1.jpg, 2.jpg and so on.
-Everything is centred and longer text is justified, at Teslim's request.
-JPG, because TikTok does not take PNG. Colours follow the post's subject.
+JPG, because TikTok does not take PNG. The paper is paper.jpg, drawn by make_paper.py.
 Needs Python Playwright with Chromium, and Pillow.
 """
-import base64, html, json, pathlib, re, sys
+import base64, html, json, pathlib, sys
 from playwright.sync_api import sync_playwright
 from PIL import Image
 
-BLOG = pathlib.Path("tools/blog-image")
-# subject: (background, quiet shapes, accent), the same as make_post_images.py
-COLOURS = {
-    "career":   ("#FDEEEC", "#F3CDC9", "#BE123C"),
-    "power-bi": ("#FDF5DC", "#EEDCA3", "#B45309"),
-    "python":   ("#E8F6EF", "#BBDFCD", "#047857"),
-    "finance":  ("#F0ECFC", "#D3C8F2", "#6D28D9"),
-    "sql":      ("#E8F0FD", "#BFD3F5", "#1D4ED8"),
-}
-
-def font(w):
-    data = base64.b64encode((BLOG / f"fonts/eb-garamond-latin-{w}-normal.woff2").read_bytes()).decode()
-    return f"@font-face{{font-family:G;font-weight:{w};src:url(data:font/woff2;base64,{data})}}"
-
-FONTS = font(400) + font(600)
-
-# The foot of every slide: only the website address, at Teslim's request, with the slide
-# number under it so that he can upload the slides in the right order.
+HERE = pathlib.Path("tools/social-slides")
+# The foot of every slide: only the website address, at Teslim's request
 SIGNATURE = "adeyanjuteslim.co.uk"
 
-def page(slide, number, colours):
-    bg, mid, ac = colours
-    art = (BLOG / f"art/{slide['art']}.svg").read_text() if slide.get("art") else ""
+def data(path):
+    return base64.b64encode((HERE / path).read_bytes()).decode()
+
+def font(family, file, weight, style="normal"):
+    return f"@font-face{{font-family:{family};font-weight:{weight};font-style:{style};src:url(data:font/woff2;base64,{data('fonts/' + file)})}}"
+
+FONTS = (font("Body", "nunito-sans-latin-400-normal.woff2", 400) + font("Body", "nunito-sans-latin-700-normal.woff2", 700)
+         + font("Body", "nunito-sans-latin-400-italic.woff2", 400, "italic"))
+PAPER = data("paper.jpg")
+
+def words(text):
+    return html.escape(text).replace("\n", "<br>")
+
+def page(slide, number, count):
+    art = pathlib.Path(f"tools/blog-image/art/{slide['art']}.svg").read_text() if slide.get("art") else ""
     paragraphs = slide.get("text", [])
     if isinstance(paragraphs, str):
         paragraphs = [paragraphs]
-    text = "".join(f"<p>{html.escape(t)}</p>" for t in paragraphs)
-    # Each point is a bold lead with its detail under it, separated by hairlines
-    points = "".join(f"<section><h2>{html.escape(a)}</h2><p>{html.escape(b)}</p></section>"
-                     for a, b in slide.get("points", []))
+    body = "".join(f"<p>{words(t)}</p>" for t in paragraphs)
+    for lead, detail in slide.get("points", []):
+        lead = lead if lead[-1] in ":?.!" else lead + ":"
+        body += f"<p><b>{words(lead)}</b> {words(detail)}</p>"
+    tip = slide.get("number", "" if number in (1, count) else str(number - 1))
+    tip = f"<small>#{html.escape(str(tip))}.</small>" if tip != "" else ""
     # TikTok covers the right edge and the bottom of the screen with its own buttons and
-    # caption, so the content box keeps clear of both
+    # caption, so the text and the foot keep clear of both
     return f"""<!doctype html><meta charset="utf-8"><style>{FONTS}
 *{{margin:0;box-sizing:border-box}}
-body{{--ink:#0F172A;--paper:#FFFFFF;--mid:{mid};--ac:{ac};width:1080px;height:1920px;background:{bg};color:var(--ink);font-family:G;overflow:hidden}}
-main{{position:absolute;left:130px;top:190px;width:820px;height:1180px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:44px}}
-h1{{font-size:{100 if number == 1 else 84}px;line-height:1.05;font-weight:600;letter-spacing:-.015em;text-align:center;text-wrap:balance}}
-p{{font-size:{50 if art or points else 58}px;line-height:1.3;width:100%;text-align:justify;text-align-last:center;text-wrap:pretty}}
-p.short{{text-align:center;text-wrap:balance}}
-section{{width:100%;border-top:3px solid var(--mid);padding-top:26px}}
-section+section{{margin-top:-8px}}
-h2{{font-size:56px;line-height:1.15;font-weight:600;color:var(--ac);text-align:center;margin-bottom:8px}}
-svg{{width:540px;height:453px;flex:none;overflow:visible;font-family:G;font-weight:600}}
-i{{display:block;width:120px;height:12px;background:var(--ac)}}
-footer{{position:absolute;left:0;width:1080px;top:1450px;text-align:center;font-size:42px;font-weight:600}}
-footer b{{display:block;margin-top:14px;font-size:56px;line-height:1;color:var(--ac)}}
-</style><main><i></i><h1>{html.escape(slide['title'])}</h1>{text}{points}{art}</main>
-<footer>{SIGNATURE}<b>{number}</b></footer>"""
+body{{--ink:#0B0B0B;--paper:#FBF7EC;--mid:#CFC4AC;--ac:#5B5344;--gap:46px;width:1080px;height:1920px;background:url(data:image/jpeg;base64,{PAPER});color:var(--ink);font:41px/1.42 Body;overflow:hidden}}
+main{{position:absolute;left:92px;top:210px;width:828px;height:1210px;display:flex;flex-direction:column;justify-content:center}}
+small{{display:block;font-size:38px;line-height:1.3;margin-bottom:8px;text-align:center}}
+h1{{font:700 {62 if number == 1 else 56}px/1.22 Body;letter-spacing:-.01em;text-align:center;text-wrap:balance}}
+p{{margin-top:var(--gap);text-wrap:pretty}}
+svg{{display:block;width:420px;height:352px;margin-top:var(--gap);flex:none;overflow:visible}}
+footer{{position:absolute;left:92px;width:838px;top:1484px;padding-top:16px;border-top:2px solid rgba(70,60,40,.28);display:flex;justify-content:space-between;font-size:32px;color:#4A453A}}
+</style><main>{tip}<h1>{words(slide['title'])}</h1>{body}{art}</main>
+<footer><i>{SIGNATURE}</i><span>({number:02}/{count:02})</span></footer>"""
 
-# Text of one or two lines is centred. Longer text is justified, at the size (up to 12px
-# smaller) that leaves the smallest gaps between words.
-ALIGN = """() => document.querySelectorAll('p').forEach(p => {
-  const full = parseFloat(getComputedStyle(p).fontSize), node = p.firstChild;
-  if (p.offsetHeight < 2.5 * 1.3 * full) { p.className = 'short'; return; }
-  p.style.textAlign = p.style.textAlignLast = 'left';
-  let best = [Infinity, full];
-  for (let size = full; size >= full - 12; size--) {
-    p.style.fontSize = size + 'px';
-    const lines = {};  // top of the line: [right edge, spaces]
-    for (const m of node.data.matchAll(/\\S+/g)) {
-      const r = document.createRange();
-      r.setStart(node, m.index); r.setEnd(node, m.index + m[0].length);
-      const b = r.getBoundingClientRect(), k = Math.round(b.top);
-      lines[k] = [b.right, k in lines ? lines[k][1] + 1 : 0];
-    }
-    const right = p.getBoundingClientRect().right;
-    const gaps = Object.values(lines).slice(0, -1).map(([x, n]) => (right - x) / Math.max(n, 1) / size);
-    const worst = Math.max(...gaps);
-    if (worst < best[0] - 0.02) best = [worst, size];
-  }
-  p.style.fontSize = best[1] + 'px';
-  p.style.textAlign = p.style.textAlignLast = '';
-})"""
+# A full slide first gives up some of the space between its paragraphs, then a little size
+FIT = """() => {
+  const main = document.querySelector('main'), body = document.body;
+  const fits = () => [...main.children].reduce((h, e) => h + e.offsetHeight + parseFloat(getComputedStyle(e).marginTop) + parseFloat(getComputedStyle(e).marginBottom), 0) <= main.clientHeight;
+  for (let gap = 46; gap >= 32 && !fits(); gap -= 2) body.style.setProperty('--gap', gap + 'px');
+  for (let size = 41; size >= 38 && !fits(); size--) body.style.fontSize = size + 'px';
+  return [fits() ? 1 : 0];
+}"""
 
 slug = sys.argv[1]
-subject = re.search(r'data-subject="([a-z-]+)"', pathlib.Path(f"blog/{slug}.html").read_text()).group(1)
-slides = json.loads(pathlib.Path(f"tools/social-slides/text/{slug}.json").read_text())
-assert 2 <= len(slides) <= 8, "use 2 to 8 slides"
+slides = json.loads((HERE / f"text/{slug}.json").read_text())
+assert 2 <= len(slides) <= 6, "use 2 to 6 slides"
 out = pathlib.Path(f"assets/img/social/{slug}")
 out.mkdir(parents=True, exist_ok=True)
 for old in out.glob("*.jpg"):  # a shorter new set must not leave old slides behind
@@ -106,11 +91,9 @@ with sync_playwright() as p:
     b = p.chromium.launch()
     pg = b.new_page(viewport={"width": 1080, "height": 1920})
     for n, slide in enumerate(slides, 1):
-        pg.set_content(page(slide, n, COLOURS[subject]))
+        pg.set_content(page(slide, n, len(slides)))
         pg.evaluate("document.fonts.ready")
-        pg.evaluate(ALIGN)
-        fits = pg.evaluate("(()=>{const m=document.querySelector('main');return m.scrollHeight<=m.clientHeight&&m.firstElementChild.getBoundingClientRect().top>=189})()")
-        assert fits, f"slide {n}: too much text"
+        assert pg.evaluate(FIT)[0], f"slide {n}: too much text"
         png = out / f"{n}.png"
         pg.screenshot(path=str(png))
         Image.open(png).convert("RGB").save(out / f"{n}.jpg", quality=90)

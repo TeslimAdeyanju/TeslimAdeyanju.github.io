@@ -1,0 +1,51 @@
+[
+  {
+    "title": "Your Excel Forecast Is Not as Clear as It Looks",
+    "text": "Three quick checks help you find hidden mistakes before your manager does:",
+    "points": [
+      ["1. Change one input", "See if the total really updates."],
+      ["2. Compare the months", "Find the one that is different."],
+      ["3. Find typed numbers", "See where a formula was replaced."]
+    ]
+  },
+  {
+    "title": "Check 1: change one input",
+    "points": [
+      ["How to do it", "Copy the file. Predict the new total, then change the pay increase and look."],
+      ["What it tells you", "If the total moves by less than you expected, some months are not using the new figure."],
+      ["What you gain", "You know that the forecast follows your assumptions before anybody asks."]
+    ]
+  },
+  {
+    "title": "Check 2: compare the months",
+    "points": [
+      ["How to do it", "Select one row of months. Press Ctrl and G, then choose Special and Row differences."],
+      ["What it tells you", "Excel highlights any month that is not worked out like the first one."],
+      ["What you gain", "You go straight to the odd month, without clicking on every cell."]
+    ]
+  },
+  {
+    "title": "Check 3: find the typed numbers",
+    "points": [
+      ["How to do it", "Select your forecast months. Press Ctrl and G, then choose Special and Constants."],
+      ["What it tells you", "Excel highlights each number that somebody typed in place of a formula."],
+      ["What you gain", "You can ask who changed it and why, and have the answer ready for the review."]
+    ]
+  },
+  {
+    "title": "Do this before you ask AI to help with the forecast",
+    "points": [
+      ["Name the problem", "“Our comments are late every month” is a problem. “We need AI” is not."],
+      ["Write down the reasons", "AI cannot know that a refund happens only once unless you tell it."],
+      ["What you gain", "The tool works from figures that you can explain."]
+    ]
+  },
+  {
+    "title": "Your new forecast and the old one disagree. Which one is right?",
+    "text": "My blog post works through an example, with one action for each finance role.",
+    "points": [
+      ["Read More:", "Your Excel Forecast Is Not as Clear as It Looks"],
+      ["On my blog", "Tap the link in my profile."]
+    ]
+  }
+]

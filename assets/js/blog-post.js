@@ -27,6 +27,16 @@
     slot.replaceWith(d);
   } else if (slot) { slot.remove(); }
 
+  // Tables too wide for the screen scroll sideways, so let keyboard users focus them
+  function setTableFocus() {
+    art.querySelectorAll('table').forEach(function (t) {
+      if (t.scrollWidth > t.clientWidth) t.setAttribute('tabindex', '0'); else t.removeAttribute('tabindex');
+    });
+  }
+  setTableFocus();
+  window.addEventListener('load', setTableFocus);
+  window.addEventListener('resize', setTableFocus);
+
   // Share links use the page's own address
   var url = encodeURIComponent((document.querySelector('link[rel="canonical"]') || {}).href || location.href);
   var li = document.querySelector('[data-share="linkedin"]');

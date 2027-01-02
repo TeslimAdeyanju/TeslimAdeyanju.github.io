@@ -4193,3 +4193,20 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 @media (max-width: 700px) {
   .post-article th, .post-article td { padding: 9px 10px; }
 }
+
+/* ── Blog posts: matching case study and About links ── */
+.post-next { margin: 34px 0 0; padding: 22px 0 0; border-top: 1px solid var(--gray-200); text-align: center; font-family: var(--font); }
+.post-next p { margin: 0 auto; max-width: 620px; }
+.post-next-label { font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--gray-500); }
+.post-next .post-next-title { margin-top: 6px; font-size: 1.3rem; font-weight: 700; line-height: 1.3; }
+.post-next-title a { color: var(--dark); text-decoration: none; }
+.post-next-title a:hover { text-decoration: underline; }
+.post-next .post-next-why { margin-top: 8px; line-height: 1.6; color: var(--dark3); text-align: justify; text-align-last: center; }
+.post-next .post-next-links { margin-top: 8px; display: flex; flex-wrap: wrap; justify-content: center; }
+.post-next-links a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; font-weight: 600; color: var(--blue-d, #2563EB); }
+.post-next-links a + a { border-left: 1px solid var(--gray-300, #cbd2d9); }
+[data-theme="dark"] .post-next { border-color: #334155; }
+[data-theme="dark"] .post-next-title a { color: #F1F5F9; }
+[data-theme="dark"] .post-next-why { color: #CBD5E1; }
+[data-theme="dark"] .post-next-label { color: #94A3B8; }
+[data-theme="dark"] .post-next-links a { color: #93C5FD; }

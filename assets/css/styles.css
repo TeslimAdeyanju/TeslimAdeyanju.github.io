@@ -3977,7 +3977,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .bl-grid.is-list .bl-desc, .bl-grid.is-list .bl-points { display: block; -webkit-line-clamp: unset; overflow: visible; text-align: justify; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto; }
 .bl-grid.is-list .bl-points li { display: inline; text-align: inherit; }
 .bl-grid.is-list .bl-body { min-width: 0; }
-.ap-card li, .ap-card .ap-facts li, .post-article td { text-align: justify; hyphens: auto; }
+.ap-card li, .ap-card .ap-facts li { text-align: justify; hyphens: auto; }
 .bl-grid.is-list .bl-points { line-height: 1.55; font-size: .86rem; }
 .bl-grid.is-list .bl-points li { line-height: inherit; }
 
@@ -4184,3 +4184,12 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .bl-pic { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; display: block; }
 .bl-grid:not(.is-list) .bl-cover { aspect-ratio: 1200 / 630; }
 .bl-cover:has(.bl-pic) .bl-tags { display: none; }
+
+/* ── Blog tables: readable columns ── */
+/* Cells are left aligned from the top with whole words: justified text and hyphens squeeze narrow columns. */
+.post-article th, .post-article td { text-align: left; vertical-align: top; hyphens: manual; -webkit-hyphens: manual; }
+/* The label column keeps a sensible width, so a long second column cannot crush it on phones. */
+.post-article tr > :first-child:nth-last-child(2) { min-width: 7.25rem; }
+@media (max-width: 700px) {
+  .post-article th, .post-article td { padding: 9px 10px; }
+}

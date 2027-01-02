@@ -71,3 +71,18 @@
     window.addEventListener('scroll', function () { up.classList.toggle('is-shown', window.scrollY > 700); }, { passive: true });
   }
 })();
+
+// Contact tracking: tells Google Analytics when a visitor opens the CV or a contact link, on every page.
+//  - cv_download    any link to the CV PDF
+//  - contact_click  email or LinkedIn profile links; contact_method says which one
+// The page is recorded by Analytics itself. Mark both as key events in Analytics (Admin > Key events).
+(function () {
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || typeof window.gtag !== 'function') return;
+    var href = a.href;
+    if (/\/Teslim_Adeyanju_Resume\.pdf([?#]|$)/i.test(href)) window.gtag('event', 'cv_download');
+    else if (/^mailto:/i.test(href)) window.gtag('event', 'contact_click', { contact_method: 'email' });
+    else if (/linkedin\.com\/in\/adeyanjuteslimuthman/i.test(href)) window.gtag('event', 'contact_click', { contact_method: 'linkedin' });
+  });
+})();
